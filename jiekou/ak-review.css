@@ -1,0 +1,358 @@
+/* ==========================================================================
+   Jiekou Review Site — ZERO-BLUR ULTRA-SHARP 1080P + LIVE CHIBI HOVER UI
+   World: 阿戈尔/哥伦比亚 · 深海青铜示波台 (RIGHT-ALIGNED Deck + OPEN LEFT 1080P Stage!)
+   ========================================================================== */
+
+:root {
+  --ak-teal: #2dd4bf;
+  --ak-amber: #f5b041;
+  --bg: transparent !important;
+  --surface: rgba(8, 22, 28, 0.78) !important;
+  --surface-alt: rgba(14, 36, 44, 0.84) !important;
+  --border: rgba(45, 212, 191, 0.34) !important;
+  --text: #ecfeff !important;
+  --muted: #b0dbdd !important;
+  --primary: #2dd4bf !important;
+  --primary-dark: #5eead4 !important;
+  --primary-soft: rgba(45, 212, 191, 0.18) !important;
+  --accent: #f5b041 !important;
+  --accent-soft: rgba(245, 176, 65, 0.18) !important;
+  --success: #4ade80 !important;
+  --success-soft: rgba(74, 222, 128, 0.18) !important;
+  --warn: #fbbf24 !important;
+  --warn-soft: rgba(251, 191, 36, 0.18) !important;
+  --danger: #fb7185 !important;
+  --danger-soft: rgba(251, 113, 133, 0.18) !important;
+  --code-bg: rgba(5, 15, 20, 0.92) !important;
+  --code-text: #d8f8f5 !important;
+  --radius: 14px !important;
+  --shadow: 0 10px 28px rgba(2, 12, 16, 0.44) !important;
+}
+
+body.ak-clear-panels {
+  --surface: rgba(8, 22, 28, 0.56) !important;
+  --surface-alt: rgba(14, 36, 44, 0.64) !important;
+}
+
+html, body { background: #07151a !important; color: var(--text) !important; min-height: 100vh; }
+
+/* ===== ZERO-BLUR ULTRA-SHARP 1080P FULL-VIEWPORT STAGE ===== */
+#akStage { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; overflow: hidden; pointer-events: none; background: #07151a; }
+.ak-bg-layer {
+  position: absolute; inset: 0; background-size: cover; background-position: center center;
+  background-repeat: no-repeat; will-change: opacity, clip-path; transform: none;
+}
+.ak-bg-layer.ak-under { z-index: 1; opacity: 1; }
+.ak-bg-layer.ak-over  { z-index: 2; opacity: 0; }
+#akStage::after {
+  content: ""; position: absolute; inset: 0; z-index: 3;
+  background: linear-gradient(270deg, rgba(6, 18, 22, 0.42) 0%, rgba(6, 18, 22, 0.14) 36%, transparent 62%);
+  pointer-events: none;
+}
+#akFxLayer { position: fixed; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+
+/* ===== 6 ZERO-BLUR GPU TRANSITION RENDERING EFFECTS (Left-Anchored Teal/Amber!) ===== */
+.ak-anim-shutter { animation: akClipShutterL 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes akClipShutterL { 0% { opacity: 1; clip-path: polygon(125% 0%, 145% 0%, 125% 100%, 105% 100%); transform: scale(1.03); } 100% { opacity: 1; clip-path: polygon(-25% 0%, 145% 0%, 125% 100%, -45% 100%); transform: none; } }
+.ak-fx-blade {
+  position: absolute; top: -20%; left: 115%; width: 240px; height: 145%; transform: skewX(16deg);
+  background: linear-gradient(90deg, transparent, rgba(45,212,191,0.22) 40%, rgba(215,255,250,0.88) 52%, rgba(245,176,65,0.36) 64%, transparent);
+  animation: akBladeSweepL 0.78s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes akBladeSweepL { 0% { left: 115%; opacity: 0.96; } 85% { opacity: 0.88; } 100% { left: -28%; opacity: 0; } }
+
+.ak-anim-ink { animation: akClipInkL 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes akClipInkL { 0% { opacity: 1; clip-path: circle(0% at 32% 48%); transform: scale(1.035); } 100% { opacity: 1; clip-path: circle(135% at 32% 48%); transform: none; } }
+.ak-fx-ring {
+  position: absolute; left: 32%; top: 48%; width: 40px; height: 40px; border-radius: 50%;
+  border: 2px solid rgba(94, 234, 212, 0.94); box-shadow: 0 0 30px rgba(45, 212, 191, 0.65);
+  transform: translate(-50%, -50%) scale(0.2); animation: akRingExpand 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes akRingExpand { 0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.95; } 100% { transform: translate(-50%, -50%) scale(52); opacity: 0; } }
+
+.ak-anim-blinds { animation: akClipBlinds 0.78s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes akClipBlinds { 0% { opacity: 0; transform: scale(1.03); } 40% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+.ak-fx-slat {
+  position: absolute; top: -10%; bottom: -10%;
+  background: linear-gradient(180deg, rgba(45,212,191,0.22), rgba(245,176,65,0.24), rgba(153,246,228,0.16));
+  transform: skewX(10deg) scaleX(0); animation: akSlatFlashL 0.68s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes akSlatFlashL { 0% { transform: skewX(10deg) scaleX(0); opacity: 0; } 38% { transform: skewX(10deg) scaleX(1.04); opacity: 0.76; } 100% { transform: skewX(10deg) scaleX(0); opacity: 0; } }
+
+.ak-anim-scanline { animation: akClipScan 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes akClipScan { 0% { opacity: 1; clip-path: inset(0 0 100% 0); } 100% { opacity: 1; clip-path: inset(0 0 0% 0); } }
+.ak-fx-scanbar {
+  position: absolute; left: 0; right: 0; top: -6px; height: 3px;
+  background: linear-gradient(90deg, transparent, #2dd4bf, #ffffff, #f5b041, transparent);
+  box-shadow: 0 0 24px 5px rgba(45, 212, 191, 0.68); animation: akScanSweep 0.76s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes akScanSweep { 0% { top: -2%; opacity: 1; } 90% { opacity: 0.9; } 100% { top: 103%; opacity: 0; } }
+
+.ak-anim-prism { animation: akClipPrismL 0.82s cubic-bezier(0.18, 0.92, 0.28, 1) forwards; }
+@keyframes akClipPrismL { 0% { opacity: 1; clip-path: polygon(32% 48%, 32% 48%, 32% 48%, 32% 48%); transform: scale(1.035); } 100% { opacity: 1; clip-path: polygon(32% -130%, 212% 48%, 32% 225%, -148% 48%); transform: none; } }
+.ak-fx-diamond {
+  position: absolute; left: 32%; top: 48%; width: 56px; height: 56px;
+  border: 2px solid rgba(94, 234, 212, 0.94); box-shadow: 0 0 28px rgba(45, 212, 191, 0.62);
+  transform: translate(-50%, -50%) rotate(45deg) scale(0.3); animation: akDiamondBurst 0.82s cubic-bezier(0.18, 0.92, 0.28, 1) forwards;
+}
+@keyframes akDiamondBurst { 0% { transform: translate(-50%, -50%) rotate(45deg) scale(0.3); opacity: 0.95; } 100% { transform: translate(-50%, -50%) rotate(45deg) scale(36); opacity: 0; } }
+
+.ak-anim-parallax { animation: akClipParallaxL 0.80s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes akClipParallaxL { 0% { opacity: 0; transform: translate3d(-32px, 0, 0) scale(1.03); } 100% { opacity: 1; transform: none; } }
+
+.tab-panel.active { animation: akPanelIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes akPanelIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ===== PURE TRANSPARENT CHIBI UI SYSTEM (ZERO WHITE BOXES, DUAL-POSE HOVER!) ===== */
+.ak-chibi-pair {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; flex-shrink: 0; background: transparent !important; border: none !important;
+  padding: 0 !important; overflow: visible; pointer-events: none;
+}
+.ak-chibi-pair.sm { width: 28px; height: 28px; }
+.ak-chibi-pair.lg { width: 46px; height: 46px; }
+.ak-chibi-pair img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain;
+  background: transparent !important; filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.42));
+  transition: opacity 0.20s ease, transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.24s ease;
+}
+.ak-chibi-pair .chibi-idle  { opacity: 1; transform: scale(1); }
+.ak-chibi-pair .chibi-hover { opacity: 0; transform: scale(0.68) translateY(6px); }
+
+*:hover > .ak-chibi-pair .chibi-idle,
+.ak-chibi-host:hover .ak-chibi-pair .chibi-idle { opacity: 0; transform: scale(0.62) rotate(12deg); }
+*:hover > .ak-chibi-pair .chibi-hover,
+.ak-chibi-host:hover .ak-chibi-pair .chibi-hover { opacity: 1; filter: drop-shadow(0 6px 14px rgba(45, 212, 191, 0.62)); }
+
+*:hover > .ak-chibi-pair.ak-act-hop .chibi-hover,
+.ak-chibi-host:hover .ak-chibi-pair.ak-act-hop .chibi-hover { animation: chibiHop 0.56s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+@keyframes chibiHop { 0% { transform: scale(0.8) translateY(6px); } 45% { transform: scale(1.36) translateY(-9px) rotate(-5deg); } 100% { transform: scale(1.26) translateY(-5px); } }
+
+*:hover > .ak-chibi-pair.ak-act-punch .chibi-hover,
+.ak-chibi-host:hover .ak-chibi-pair.ak-act-punch .chibi-hover { animation: chibiPunch 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+@keyframes chibiPunch { 0% { transform: scale(0.85) translateX(6px); } 45% { transform: scale(1.38) translateX(-8px) rotate(9deg); } 100% { transform: scale(1.26) translateX(-3px) rotate(4deg); } }
+
+*:hover > .ak-chibi-pair.ak-act-study .chibi-hover,
+.ak-chibi-host:hover .ak-chibi-pair.ak-act-study .chibi-hover { animation: chibiWiggle 0.60s ease forwards; }
+@keyframes chibiWiggle { 0% { transform: scale(0.85); } 30% { transform: scale(1.30) rotate(10deg) translateY(-4px); } 65% { transform: scale(1.28) rotate(-8deg) translateY(-6px); } 100% { transform: scale(1.24) rotate(2deg) translateY(-3px); } }
+
+*:hover > .ak-chibi-pair.ak-act-shock .chibi-hover,
+.ak-chibi-host:hover .ak-chibi-pair.ak-act-shock .chibi-hover { animation: chibiShock 0.46s ease forwards; }
+@keyframes chibiShock { 0% { transform: scale(0.85); } 25% { transform: scale(1.36) translateX(-4px) rotate(-6deg); } 50% { transform: scale(1.34) translateX(4px) rotate(6deg); } 100% { transform: scale(1.26) translateY(-4px); } }
+
+*:hover > .ak-chibi-pair.ak-act-mofu .chibi-hover,
+.ak-chibi-host:hover .ak-chibi-pair.ak-act-mofu .chibi-hover { animation: chibiMofu 0.72s ease forwards; }
+@keyframes chibiMofu { 0% { transform: scale(0.82) translateY(4px); } 40% { transform: scale(1.30) translateY(-6px) rotate(-7deg); } 100% { transform: scale(1.26) translateY(-4px) rotate(-2deg); } }
+
+*:hover > .ak-chibi-pair.ak-act-rescue .chibi-hover,
+.ak-chibi-host:hover .ak-chibi-pair.ak-act-rescue .chibi-hover { animation: chibiRescue 0.54s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+@keyframes chibiRescue { 0% { transform: scale(0.85) translateY(8px); } 60% { transform: scale(1.34) translateY(-10px); } 100% { transform: scale(1.26) translateY(-5px); } }
+
+/* ===== ZERO-BLUR SHARP HEADER, PILL CHIBI TABS & RIGHT-ALIGNED DECK ===== */
+.topbar, .nav-wrap, main.container { position: relative; z-index: 6; transition: opacity 0.42s ease, transform 0.42s cubic-bezier(0.22, 1, 0.36, 1); }
+body.ak-pure-view .topbar, body.ak-pure-view .nav-wrap, body.ak-pure-view main.container, body.ak-pure-view .back-top-btn {
+  opacity: 0 !important; pointer-events: none !important; transform: translateX(24px);
+}
+
+.topbar {
+  background: rgba(7, 20, 25, 0.84) !important; backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.42) !important; box-shadow: 0 6px 22px rgba(2, 12, 16, 0.40) !important;
+}
+.topbar-inner { max-width: 100% !important; padding: 0 2.5%; }
+.brand-icon { width: 46px !important; height: 46px !important; background: transparent !important; border: none !important; padding: 0 !important; overflow: visible !important; }
+.brand-icon .ak-chibi-pair { width: 46px; height: 46px; }
+.brand p { color: #99f6e4 !important; }
+
+.nav-wrap {
+  position: sticky !important; top: 0; z-index: 80 !important;
+  background: rgba(8, 22, 28, 0.86) !important; backdrop-filter: none !important;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.24) !important;
+}
+.nav-tabs { max-width: 100% !important; padding: 6px 3.5% !important; gap: 8px !important; justify-content: flex-end; overflow-y: visible !important; }
+.nav-tab {
+  display: inline-flex !important; align-items: center; gap: 7px; padding: 7px 14px !important;
+  color: #a8d4d6 !important; border-radius: 99px !important; border-bottom: none !important;
+  border: 1px solid transparent !important; overflow: visible !important;
+}
+.nav-tab:hover { color: #5eead4 !important; background: rgba(45, 212, 191, 0.12) !important; }
+.nav-tab.active { color: #062126 !important; background: linear-gradient(135deg, #2dd4bf, #5eead4) !important; font-weight: 800 !important; }
+
+main.container { max-width: 850px !important; margin: 22px 3.5% 110px auto !important; padding: 0 12px !important; }
+@media (max-width: 1200px) { main.container { max-width: 960px !important; margin: 20px auto 110px !important; } .nav-tabs { justify-content: flex-start; } }
+.kp-grid { grid-template-columns: 1fr !important; }
+
+.card, .toolbar, .blank-card, .empty-state {
+  background: var(--surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  border: 1px solid rgba(45, 212, 191, 0.28) !important; border-radius: 14px !important; color: var(--text) !important;
+}
+.card:hover { border-color: rgba(245, 176, 65, 0.56) !important; }
+.exam-alert {
+  background: linear-gradient(135deg, rgba(11, 38, 44, 0.86), rgba(22, 32, 40, 0.82)) !important;
+  border: 1px solid rgba(245, 176, 65, 0.48) !important; border-radius: 14px !important; color: #ecfeff !important;
+}
+
+.chip { background: rgba(255, 255, 255, 0.08) !important; border-color: rgba(45, 212, 191, 0.28) !important; color: #bce4e6 !important; }
+.chip:hover { border-color: #2dd4bf !important; color: #5eead4 !important; }
+.chip.active { background: linear-gradient(135deg, #0d9488, #2dd4bf) !important; color: #062126 !important; border-color: #2dd4bf !important; font-weight: 800 !important; }
+.btn { background: rgba(255, 255, 255, 0.09) !important; border-color: rgba(45, 212, 191, 0.34) !important; color: #ecfeff !important; border-radius: 99px !important; }
+.btn:hover { background: rgba(45, 212, 191, 0.20) !important; border-color: #5eead4 !important; }
+.btn-primary { background: linear-gradient(135deg, #0d9488, #2dd4bf) !important; color: #062126 !important; border-color: #2dd4bf !important; font-weight: 800 !important; }
+
+.answer-panel, .answer-box, .explanation, .note-box { background: rgba(5, 16, 21, 0.86) !important; border-color: rgba(45, 212, 191, 0.34) !important; color: #e6fffe !important; }
+.field select, .field input, .blank-card input { background: rgba(5, 16, 21, 0.88) !important; color: #ecfeff !important; border-color: rgba(45, 212, 191, 0.38) !important; }
+.quiz-option { background: rgba(255, 255, 255, 0.07) !important; border-color: rgba(45, 212, 191, 0.24) !important; color: #ecfeff !important; border-radius: 10px !important; }
+.quiz-option:hover { background: rgba(45, 212, 191, 0.18) !important; border-color: #2dd4bf !important; }
+.quiz-option.selected { background: rgba(45, 212, 191, 0.26) !important; border-color: #5eead4 !important; color: #fff !important; }
+.quiz-option.opt-correct { background: rgba(34, 197, 94, 0.24) !important; color: #86efac !important; border-color: #4ade80 !important; }
+.quiz-option.opt-wrong { background: rgba(239, 68, 68, 0.26) !important; color: #fda4af !important; border-color: #fb7185 !important; }
+table, table.data-table { color: #e2fbfb !important; border-color: rgba(45, 212, 191, 0.24) !important; }
+table th { background: rgba(45, 212, 191, 0.20) !important; color: #99f6e4 !important; }
+table td { background: rgba(9, 26, 32, 0.72) !important; border-color: rgba(45, 212, 191, 0.18) !important; }
+.diagram-box { background: rgba(244, 252, 252, 0.96) !important; color: #0f172a !important; border: 1px solid rgba(45, 212, 191, 0.45) !important; }
+.diagram-caption { color: #334155 !important; }
+
+.back-top-btn {
+  right: 22px !important; bottom: 22px !important;
+  background: rgba(8, 22, 28, 0.88) !important; border-color: rgba(45, 212, 191, 0.58) !important;
+  color: #5eead4 !important; gap: 6px !important; overflow: visible !important;
+}
+
+/* Exact 3x3 / 3x2 / 8x4 Gallery Grids — ZERO BLANK CELLS! */
+.ak-gal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 14px; }
+@media (max-width: 720px) { .ak-gal-grid { grid-template-columns: repeat(2, 1fr); } }
+.ak-gal-card { background: var(--surface); border: 1px solid rgba(45, 212, 191, 0.28); border-radius: 14px; overflow: hidden; cursor: pointer; transition: transform 0.22s ease, border-color 0.22s ease; }
+.ak-gal-card:hover { transform: translateY(-4px); border-color: #f5b041; }
+.ak-gal-card img { width: 100%; height: 148px; object-fit: cover; display: block; }
+.ak-gal-card.is-plate img { height: 240px; object-fit: contain; background: rgba(6, 16, 20, 0.72); padding: 6px; }
+.ak-gal-cap { padding: 8px 12px; font-size: 12px; color: #ecfeff; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.ak-gal-apply { padding: 3px 9px; border-radius: 99px; border: 1px solid rgba(45,212,191,0.58); background: rgba(45,212,191,0.20); color: #99f6e4; font-size: 11px; font-weight: 700; cursor: pointer; }
+.ak-gal-apply:hover { background: #2dd4bf; color: #062126; }
+
+/* 32-Chibi Pure-Silhouette Interactive Selector Grid (8x4, ZERO white box, ZERO blank cell!) */
+.ak-chibi-wall { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 14px; }
+@media (max-width: 720px) { .ak-chibi-wall { grid-template-columns: repeat(4, 1fr); } }
+.ak-chibi-pick {
+  background: transparent !important; border: none !important; padding: 4px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.ak-chibi-pick img { width: 100%; max-width: 78px; height: 78px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.45)); }
+.ak-chibi-pick:hover { transform: scale(1.28) translateY(-8px) rotate(5deg); }
+.ak-chibi-pick:hover img { filter: drop-shadow(0 8px 16px rgba(45,212,191,0.72)); }
+
+/* Live Floating Transparent Chibi Companion (Bottom-LEFT under Left Showcase!) + Dock */
+#akCompanionWrap { position: fixed; left: 24px; bottom: 72px; z-index: 92; display: flex; flex-direction: column; align-items: flex-start; pointer-events: none; }
+#akSpeech {
+  background: rgba(7, 20, 25, 0.94); border: 1px solid #2dd4bf; color: #ecfeff;
+  font-size: 12px; font-weight: 600; padding: 5px 11px; border-radius: 99px; margin-bottom: 4px;
+  opacity: 0; transform: translateY(6px); transition: opacity 0.25s ease, transform 0.25s ease; white-space: nowrap;
+}
+#akCompanionWrap:hover #akSpeech, #akCompanionWrap.talking #akSpeech { opacity: 1; transform: translateY(0); }
+#akCompanion { pointer-events: auto; cursor: pointer; width: 104px; height: 104px; background: transparent !important; border: none !important; padding: 0 !important; animation: companionBreath 3.2s ease-in-out infinite; }
+@keyframes companionBreath { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-5px); } }
+#akCompanion .ak-chibi-pair { width: 104px; height: 104px; }
+#akCompanion.react-pop { animation: companionReact 0.56s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes companionReact { 0% { transform: scale(1); } 45% { transform: scale(1.22) translateY(-16px) rotate(5deg); } 100% { transform: scale(1); } }
+
+#akDock {
+  position: fixed; left: 20px; bottom: 16px; z-index: 90; display: flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 99px; background: rgba(7, 20, 25, 0.88);
+  border: 1px solid rgba(45, 212, 191, 0.50); box-shadow: 0 10px 28px rgba(2, 12, 16, 0.50);
+  color: #ecfeff; font-size: 12px;
+}
+.ak-dock-meta { display: flex; flex-direction: column; line-height: 1.2; margin: 0 4px; max-width: 140px; }
+.ak-dock-code { font-family: Consolas, monospace; font-size: 9.5px; letter-spacing: 0.08em; color: #f5b041; }
+.ak-dock-name { font-weight: 700; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ak-dock-btn {
+  display: inline-flex; align-items: center; gap: 4px; border: 1px solid rgba(45, 212, 191, 0.28);
+  background: rgba(255, 255, 255, 0.09); color: #ecfeff; border-radius: 99px; padding: 4px 10px;
+  font-size: 11.5px; font-weight: 600; cursor: pointer; overflow: visible; transition: all 0.2s ease; white-space: nowrap;
+}
+.ak-dock-btn:hover { background: rgba(45, 212, 191, 0.26); border-color: #5eead4; color: #fff; transform: translateY(-2px); }
+.ak-dock-btn.active { background: #2dd4bf; color: #062126; border-color: #2dd4bf; }
+
+#akLightbox { position: fixed; inset: 0; z-index: 200; background: rgba(4, 14, 18, 0.92); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 24px; }
+#akLightbox.open { display: flex; }
+#akLightbox img { max-width: 92vw; max-height: 82vh; object-fit: contain; border-radius: 10px; border: 1px solid rgba(45,212,191,0.50); }
+#akLbBar { margin-top: 14px; display: flex; align-items: center; gap: 12px; color: #ecfeff; font-size: 13px; }
+
+@media (max-width: 780px) {
+  #akCompanionWrap { left: 10px; bottom: 64px; }
+  #akCompanion, #akCompanion .ak-chibi-pair { width: 74px; height: 74px; }
+  #akDock { left: 10px; right: 10px; bottom: 10px; justify-content: space-between; padding: 5px 8px; border-radius: 14px; }
+  .ak-dock-meta { display: none; }
+}
+
+/* ===== SPACIOUS READING TYPOGRAPHY (INCREASED LETTER-SPACING & LINE-HEIGHT) ===== */
+body {
+  line-height: 1.92 !important;
+  letter-spacing: 0.048em !important;
+  font-size: 15px !important;
+}
+h1, h2, h3, .card-title, .brand h1 {
+  letter-spacing: 0.055em !important;
+  line-height: 1.65 !important;
+}
+.brand p, .kp-desc, .tip-box, .exam-alert, p {
+  line-height: 1.95 !important;
+  letter-spacing: 0.045em !important;
+}
+.kp-sub {
+  font-size: 14.5px !important;
+  letter-spacing: 0.055em !important;
+  line-height: 1.68 !important;
+  margin: 18px 0 10px !important;
+  padding-left: 11px !important;
+}
+ul.clean-list, ol.clean-list {
+  margin: 10px 0 14px !important;
+  padding-left: 24px !important;
+}
+ul.clean-list li, ol.clean-list li {
+  line-height: 1.98 !important;
+  letter-spacing: 0.045em !important;
+  margin: 10px 0 !important;
+}
+.card {
+  padding: 24px 28px !important;
+  margin-bottom: 22px !important;
+}
+.kp-grid {
+  gap: 22px !important;
+}
+.answer-box, .answer-panel, .explanation {
+  padding: 18px 22px !important;
+  line-height: 1.95 !important;
+  letter-spacing: 0.042em !important;
+}
+.quiz-option {
+  padding: 13px 18px !important;
+  margin: 10px 0 !important;
+  line-height: 1.82 !important;
+  letter-spacing: 0.04em !important;
+}
+.tip-box {
+  background: rgba(245, 176, 65, 0.14) !important;
+  border-color: rgba(245, 176, 65, 0.42) !important;
+  color: #fef3c7 !important;
+  padding: 14px 18px !important;
+}
+table.data-table th, table.data-table td {
+  padding: 10px 13px !important;
+  line-height: 1.78 !important;
+  letter-spacing: 0.035em !important;
+}
+pre {
+  padding: 18px 22px !important;
+  line-height: 1.82 !important;
+  letter-spacing: 0.025em !important;
+  font-size: 13.4px !important;
+  margin: 12px 0 16px !important;
+}
+code {
+  letter-spacing: 0.025em !important;
+  padding: 2px 6px !important;
+}
+.nav-tab, #akDock, .ak-dock-btn, .ak-dock-meta {
+  letter-spacing: 0.02em !important;
+  line-height: 1.35 !important;
+}

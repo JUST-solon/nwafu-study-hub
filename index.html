@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NWAFU 计算机专业核心课程复习导航站 · 四合一门户</title>
+  <style>
+    :root {
+      --bg-dark: #09111f;
+      --card-bg: rgba(13, 22, 38, 0.88);
+      --card-border: rgba(148, 197, 255, 0.28);
+      --card-hover: rgba(96, 165, 250, 0.72);
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.85;
+      letter-spacing: 0.04em;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .hub-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("numerical/assets/ak/scene_02.webp") center / cover no-repeat;
+    }
+    .hub-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(160deg, rgba(8, 15, 29, 0.78) 0%, rgba(10, 20, 38, 0.72) 55%, rgba(8, 14, 26, 0.86) 100%);
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 24px 56px;
+    }
+    .hero {
+      background: rgba(12, 22, 40, 0.86);
+      border: 1px solid rgba(148, 197, 255, 0.34);
+      border-radius: 18px;
+      padding: 34px 36px;
+      margin-bottom: 30px;
+      box-shadow: 0 18px 46px rgba(2, 8, 22, 0.45);
+    }
+    .hero-tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 99px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.42);
+      color: #7dd3fc;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: 0.05em;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+    .hero p {
+      font-size: 15px;
+      color: var(--text-muted);
+      max-width: 920px;
+      margin-bottom: 22px;
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(148, 197, 255, 0.24);
+      border-radius: 10px;
+      padding: 9px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .stat-num {
+      font-size: 20px;
+      font-weight: 800;
+      color: #7dd3fc;
+    }
+    .stat-lbl {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+      .hero { padding: 24px 22px; }
+    }
+
+    .course-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 36px rgba(2, 8, 22, 0.42);
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
+    }
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-hover);
+      box-shadow: 0 20px 48px rgba(14, 116, 204, 0.30);
+    }
+    .card-banner {
+      position: relative;
+      height: 196px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(148, 197, 255, 0.22);
+    }
+    .card-banner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 22%;
+      display: block;
+      transition: transform 0.45s ease;
+    }
+    .course-card:hover .card-banner img {
+      transform: scale(1.04);
+    }
+    .banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(9, 17, 31, 0.12) 0%, rgba(9, 17, 31, 0.78) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 18px;
+    }
+    .course-code {
+      align-self: flex-start;
+      padding: 3px 11px;
+      border-radius: 99px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      background: rgba(9, 17, 31, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #f8fafc;
+    }
+    .course-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+    .card-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 14px;
+    }
+    .course-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.9;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tag {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd;
+    }
+    .card-actions {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .btn-enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 700;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .btn-enter:hover {
+      filter: brightness(1.12);
+      transform: translateY(-1px);
+    }
+    .btn-mirror {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(148, 197, 255, 0.28);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-mirror:hover {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: #7dd3fc;
+      color: #ffffff;
+    }
+
+    footer {
+      margin-top: 32px;
+      padding: 18px 24px;
+      background: rgba(12, 22, 40, 0.82);
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      border-radius: 14px;
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="hub-bg"></div>
+  <div class="hub-scrim"></div>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-tag">西北农林科技大学 · NWAFU CS Study Hub</div>
+      <h1>计算机专业核心课程复习站 · 四合一统一入口</h1>
+      <p>
+        一站汇总《数值分析》《面向对象分析与设计（OOAD）》《计算机硬件编程 / FPGA 与 Verilog》《微机原理与接口技术》四门核心课程复习系统。
+        全站采用纯静态架构，内置知识点深度精讲、嵌入式课件原图、标准 Verilog 代码库、芯片控制字实时计算器与高频真题题库，并支持刷题进度与错题本本地持久化。
+      </p>
+      <div class="stats-row">
+        <div class="stat-pill"><span class="stat-num">4</span><span class="stat-lbl">门核心课程站点</span></div>
+        <div class="stat-pill"><span class="stat-num">58</span><span class="stat-lbl">个知识章节 / 模块</span></div>
+        <div class="stat-pill"><span class="stat-num">442</span><span class="stat-lbl">道精选真题与拓展题</span></div>
+        <div class="stat-pill"><span class="stat-num">101</span><span class="stat-lbl">张 OOAD 嵌入式课件原图</span></div>
+        <div class="stat-pill"><span class="stat-num">16</span><span class="stat-lbl">套标准 Verilog 代码模块</span></div>
+      </div>
+    </section>
+
+    <section class="grid">
+      <!-- 1. Numerical Analysis -->
+      <article class="course-card">
+        <div class="card-banner">
+          <img src="numerical/assets/ak/scene_01.webp" alt="数值分析学习站封面" />
+          <div class="banner-overlay">
+            <span class="course-code">COURSE 01 · NUMERICAL ANALYSIS</span>
+            <h2 class="course-title">数值分析 · 知识点与高频考题学习站</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="course-desc">
+            覆盖误差分析、插值法、函数逼近与最小二乘、数值积分微分、线性方程组直接法与迭代法、非线性求根与特征值计算 8 大章 68 条考点；收录第 1~4 章实习作业原题及全书 177 道改编拓展题，完整支持 KaTeX 公式渲染。
+          </p>
+          <div class="tags">
+            <span class="tag">8 大章 · 68 考点</span>
+            <span class="tag">177 道分级题库</span>
+            <span class="tag">KaTeX 公式渲染</span>
+            <span class="tag">闪卡 &amp; 错题本</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-enter" href="./numerical/">🚀 进入数值分析学习站</a>
+            <a class="btn-mirror" href="https://nwafu-numerical-ak.netlify.app" target="_blank" rel="noopener">🌐 Netlify 线上镜像</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. OOAD -->
+      <article class="course-card">
+        <div class="card-banner">
+          <img src="ooad/assets/ak/scene_01.webp" alt="OOAD 学习站封面" />
+          <div class="banner-overlay">
+            <span class="course-code">COURSE 02 · OOAD &amp; UML</span>
+            <h2 class="course-title">面向对象分析与设计（OOAD）图文精讲站</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="course-desc">
+            主打图文嵌入式学习体验：将 101 张张凡原版课件高清 UML 与设计模式图直接嵌入 18 章 116 条对应知识点下方，每图配「📌 结合图解」拆解说明，并融合 160 道历年真题、18 份原版 PDF 课件与全屏灯箱幻灯片。
+          </p>
+          <div class="tags">
+            <span class="tag">18 章 · 116 图文考点</span>
+            <span class="tag">101 张嵌入式原图</span>
+            <span class="tag">160 道历年真题</span>
+            <span class="tag">18 份原版 PDF</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-enter" href="./ooad/">🚀 进入 OOAD 学习站</a>
+            <a class="btn-mirror" href="https://nwafu-ooad-ak.netlify.app" target="_blank" rel="noopener">🌐 Netlify 线上镜像</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. FPGA -->
+      <article class="course-card">
+        <div class="card-banner">
+          <img src="fpga/assets/ak/scene_01.webp" alt="FPGA 与 Verilog 复习站封面" />
+          <div class="banner-overlay">
+            <span class="course-code">COURSE 03 · FPGA &amp; VERILOG</span>
+            <h2 class="course-title">计算机硬件编程 · FPGA 与 Verilog 复习站</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="course-desc">
+            整合 16 大核心考点与 16 套标准 Verilog-2001 硬件模块代码库（含 Testbench、矢量框图/波形与避坑指南），配合 28 道综合大题、25 道易错速测、按键消抖 FSM 12 空互动填空与专业名词翻卡记忆。
+          </p>
+          <div class="tags">
+            <span class="tag">16 套 Verilog 代码库</span>
+            <span class="tag">16 大深度考点</span>
+            <span class="tag">28 大题 + 25 速测</span>
+            <span class="tag">FSM 互动填空</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-enter" href="./fpga/">🚀 进入 FPGA 复习站</a>
+            <a class="btn-mirror" href="https://nwafu-fpga-ak.netlify.app" target="_blank" rel="noopener">🌐 Netlify 线上镜像</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Jiekou -->
+      <article class="course-card">
+        <div class="card-banner">
+          <img src="jiekou/assets/ak/scene_01.webp" alt="微机原理与接口技术复习站封面" />
+          <div class="banner-overlay">
+            <span class="course-code">COURSE 04 · MICROCOMPUTER INTERFACE</span>
+            <h2 class="course-title">微机原理与接口技术 · 期末冲刺复习站</h2>
+          </div>
+        </div>
+        <div class="card-body">
+          <p class="course-desc">
+            详尽拆解 8086 架构与总线时序、存储器译码扩展、8255A / 8253 / 8251A / 8259A 核心芯片原理与初始化模板，内置 8253·8255A·8251A 实时控制字计算器、控制字互动填空及 24 道综合大题 + 28 道易错速测。
+          </p>
+          <div class="tags">
+            <span class="tag">16 大深度考点</span>
+            <span class="tag">芯片控制字计算器</span>
+            <span class="tag">24 大题 + 28 速测</span>
+            <span class="tag">汇编避坑 12 陷阱</span>
+          </div>
+          <div class="card-actions">
+            <a class="btn-enter" href="./jiekou/">🚀 进入接口技术复习站</a>
+            <a class="btn-mirror" href="https://nwafu-jiekou-ak.netlify.app" target="_blank" rel="noopener">🌐 Netlify 线上镜像</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      <div>💡 提示：所有子站均为纯静态零依赖项目，支持浏览器本地进度保存、键盘切题/翻卡、深浅色切换与高清壁纸自由切换。</div>
+      <div><a href="https://github.com/JUST-solon/nwafu-study-hub" target="_blank" rel="noopener">📦 GitHub 四合一仓库与详细介绍</a></div>
+    </footer>
+  </main>
+</body>
+</html>

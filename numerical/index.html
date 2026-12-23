@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>数值分析 · 知识点与高频考题学习站</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="ak-theme.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo" id="brandLogo">86</div>
+        <div>
+          <div class="brand-title" id="brandTitle">学习站</div>
+          <div class="brand-sub" id="brandSub">课件精讲 × 真题刷题</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-item active" data-view="dashboard">
+          <span class="nav-icon">📊</span><span>学习总览</span>
+        </button>
+        <button class="nav-item" data-view="courseware">
+          <span class="nav-icon">📚</span><span>课件与知识点</span>
+          <span class="nav-badge" id="navChapterBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="practice">
+          <span class="nav-icon">✏️</span><span>刷题练习</span>
+          <span class="nav-badge" id="navTotalBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="flashcard">
+          <span class="nav-icon">🗂️</span><span>闪卡背题</span>
+        </button>
+        <button class="nav-item" data-view="mistakes">
+          <span class="nav-icon">📌</span><span>错题与收藏</span>
+          <span class="nav-badge warn" id="navMistakeBadge">0</span>
+        </button>
+        <button class="nav-item" data-view="gallery" id="navGalleryBtn">
+          <span class="nav-icon">🖼️</span><span>真题与电路原图</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-mini">
+          <div class="progress-mini-head">
+            <span>总体掌握进度</span>
+            <span id="sidebarProgressText">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="sidebarProgressFill" style="width: 0%"></div>
+          </div>
+        </div>
+        <button class="btn-ghost-sm" id="resetProgressBtn">重置学习记录</button>
+      </div>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle" title="展开菜单">☰</button>
+          <button class="back-btn" id="topbarBackBtn" style="display:none;" title="返回上一页">← 返回</button>
+          <h1 class="page-heading" id="pageHeading">学习总览</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" id="globalSearch" placeholder="搜索题目或知识点关键词..." />
+          </div>
+          <button class="icon-btn" id="themeToggle" title="切换深浅色模式">🌙</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <section class="view active" id="view-dashboard">
+          <div class="hero-card">
+            <div>
+              <div class="hero-tag" id="heroTag"></div>
+              <h2 class="hero-title" id="heroTitle"></h2>
+              <p class="hero-desc" id="heroDesc"></p>
+              <div class="hero-actions">
+                <button class="btn-primary" id="btnGoCourseware">📚 按章节看知识点</button>
+                <button class="btn-secondary" id="btnStartPractice">✏️ 开始顺序刷题</button>
+                <button class="btn-outline" id="btnRandomQuiz">🎲 随机测验</button>
+                <button class="btn-outline" id="btnGoFlashcard">🗂️ 闪卡背诵</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">章节 / 总题数</div>
+              <div class="stat-value" id="statTotal">0</div>
+              <div class="stat-sub">知识点与题目双向适配</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">已掌握题目</div>
+              <div class="stat-value accent" id="statMastered">0</div>
+              <div class="stat-sub" id="statMasteredPct">完成度 0%</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">客观题正确率</div>
+              <div class="stat-value success" id="statAccuracy">--</div>
+              <div class="stat-sub" id="statMcqDone">已做 0 道客观题</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">错题本待复习</div>
+              <div class="stat-value warn" id="statMistakes">0</div>
+              <div class="stat-sub" id="statBookmarks">已收藏 0 题</div>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <h3>按来源 / 专题进入</h3>
+              <span class="section-hint">点击任意卡片立即开始练习</span>
+            </div>
+            <div class="paper-grid" id="paperGrid"></div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-header">
+              <h3>按题型专项突破</h3>
+              <span class="section-hint">针对薄弱题型集中刷题</span>
+            </div>
+            <div class="type-grid" id="typeGrid"></div>
+          </div>
+        </section>
+
+        <section class="view" id="view-courseware">
+          <div class="subtabs" id="partTabs"></div>
+          <div class="chapter-list" id="chapterList"></div>
+        </section>
+
+        <section class="view" id="view-practice">
+          <div class="filter-bar">
+            <button class="btn-back-chapter" id="btnBackToChapters" title="返回按章节学习">← 返回章节</button>
+            <select id="filterChapter" class="select-ctrl"></select>
+            <select id="filterPaper" class="select-ctrl"></select>
+            <select id="filterType" class="select-ctrl">
+              <option value="all">全部题型</option>
+              <option value="mcq">单项选择题</option>
+              <option value="multi">多项选择题</option>
+              <option value="tf">判断题</option>
+              <option value="fill">填空 / 短计算题</option>
+              <option value="short">简答 / 概念题</option>
+              <option value="analysis">综合计算 / 分析题</option>
+              <option value="design">综合设计 / 编程题</option>
+            </select>
+            <label class="checkbox-ctrl">
+              <input type="checkbox" id="filterUnmastered" />
+              <span>仅看未掌握</span>
+            </label>
+            <button class="btn-ghost-sm" id="btnShuffle">🔀 打乱顺序</button>
+            <div class="filter-count" id="practiceCount">共 0 题</div>
+          </div>
+
+          <div class="practice-layout">
+            <div class="question-stage" id="questionStage"></div>
+            <aside class="navigator-panel">
+              <div class="nav-panel-head">
+                <span>答题卡</span>
+                <span class="legend">
+                  <i class="dot ok"></i>掌握
+                  <i class="dot err"></i>错题
+                </span>
+              </div>
+              <div class="nav-grid" id="questionNavGrid"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-flashcard">
+          <div class="filter-bar">
+            <button class="btn-back-chapter" id="btnFcBackToChapters" title="返回按章节学习">← 返回章节</button>
+            <select id="fcChapter" class="select-ctrl"></select>
+            <select id="fcPaper" class="select-ctrl"></select>
+            <select id="fcType" class="select-ctrl">
+              <option value="all">全部题型</option>
+              <option value="subjective">主观与填空题</option>
+              <option value="fill">仅填空 / 短计算题</option>
+              <option value="analysis">仅综合计算题</option>
+              <option value="mcq">仅单选题</option>
+              <option value="multi">仅多选题</option>
+              <option value="tf">仅判断题</option>
+            </select>
+            <div class="filter-count" id="fcProgress">0 / 0</div>
+          </div>
+
+          <div class="flashcard-wrap">
+            <div class="flashcard" id="flashcardEl">
+              <div class="flashcard-face flashcard-front" id="fcFront"></div>
+              <div class="flashcard-face flashcard-back" id="fcBack"></div>
+            </div>
+            <div class="fc-hint">点击卡片或按空格键（Space）翻转查看答案 · 方向键 ← / → 切题</div>
+            <div class="fc-actions">
+              <button class="btn-outline" id="fcPrev">← 上一张</button>
+              <button class="btn-warn" id="fcNeedReview">加入错题本</button>
+              <button class="btn-success" id="fcMastered">已记住 ✓</button>
+              <button class="btn-outline" id="fcNext">下一张 →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="view" id="view-mistakes">
+          <div class="subtabs">
+            <button class="subtab active" data-subtab="mistakes">错题本 (<span id="subtabMistakeCount">0</span>)</button>
+            <button class="subtab" data-subtab="bookmarks">我的收藏 (<span id="subtabBookmarkCount">0</span>)</button>
+            <button class="btn-primary sm" id="btnPracticeMistakes" style="margin-left:auto;">集中重练当前列表</button>
+          </div>
+          <div class="list-cards" id="mistakesList"></div>
+        </section>
+
+        <section class="view" id="view-gallery">
+          <div class="subtabs" id="galleryTabs"></div>
+          <p class="gallery-desc" id="galleryDesc"></p>
+          <div class="gallery-grid" id="galleryGrid"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox">
+    <button class="lb-close" id="lbClose">✕</button>
+    <button class="lb-nav lb-prev" id="lbPrev">‹</button>
+    <div class="lb-body">
+      <img id="lbImg" src="" alt="原卷图片" />
+      <div class="lb-caption" id="lbCaption"></div>
+    </div>
+    <button class="lb-nav lb-next" id="lbNext">›</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="ak-theme.js"></script>
+  <script src="app.js"></script>
+  <script>
+    window.addEventListener("load", function () {
+      if (window.renderMathInElement) {
+        window.renderMathInElement(document.body, {
+          delimiters: [
+            { left: "$$", right: "$$", display: true },
+            { left: "$", right: "$", display: false }
+          ],
+          throwOnError: false
+        });
+      }
+    });
+  </script>
+</body>
+</html>

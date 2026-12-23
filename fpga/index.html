@@ -1,0 +1,2643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FPGA 与 Verilog 期末冲刺复习系统</title>
+  <style>
+    :root {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      position: relative;
+      z-index: 101;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 14px 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.2);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .brand p { font-size: 12px; color: #cbd5e1; }
+
+    .search-box {
+      flex: 1;
+      min-width: 220px;
+      max-width: 360px;
+      position: relative;
+    }
+    .search-box input {
+      width: 100%;
+      padding: 8px 34px 8px 14px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 13px;
+      outline: none;
+    }
+    .search-box input::placeholder { color: #cbd5e1; }
+    .search-box input:focus {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: #93c5fd;
+    }
+    .search-clear {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: #cbd5e1;
+      cursor: pointer;
+      font-size: 15px;
+      display: none;
+    }
+
+    .progress-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .progress-bar {
+      width: 90px;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: #4ade80;
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Nav Tabs */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    .back-top-btn {
+      position: fixed;
+      right: 18px;
+      bottom: 22px;
+      z-index: 95;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--primary);
+      border-radius: 99px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+      cursor: pointer;
+      display: none;
+    }
+    .back-top-btn.show { display: inline-flex; align-items: center; gap: 4px; }
+    .back-top-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-tabs {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+    }
+    .nav-tab {
+      border: none;
+      background: none;
+      padding: 13px 18px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover { color: var(--primary); }
+    .nav-tab.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 22px auto 60px;
+      padding: 0 24px;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Filters & Toolbars */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      background: var(--surface);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+    }
+    .chip-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chip {
+      padding: 6px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-blue { background: var(--primary-soft); color: var(--primary); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warn-soft); color: var(--warn); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+    /* Answer Mask for Self-Test Mode */
+    .answer-box {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: var(--surface-alt);
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      position: relative;
+      transition: all 0.2s;
+    }
+    .answer-box.masked > *:not(.mask-overlay) {
+      filter: blur(7px);
+      user-select: none;
+      pointer-events: none;
+      opacity: 0.28;
+    }
+    .mask-overlay {
+      display: none;
+      position: absolute;
+      inset: 0;
+      align-items: center;
+      justify-content: center;
+      background: rgba(248, 250, 252, 0.55);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .answer-box.masked .mask-overlay { display: flex; }
+    .mask-overlay span {
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 16px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+    }
+
+    /* Code blocks */
+    pre {
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-family: "Cascadia Code", "Consolas", "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+      margin: 10px 0;
+    }
+    code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      background: #e2e8f0;
+      color: #be123c;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+    }
+    pre code {
+      background: none;
+      color: inherit;
+      padding: 0;
+    }
+    .tip-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      background: var(--warn-soft);
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #92400e;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0;
+      font-size: 13.5px;
+    }
+    table.data-table th, table.data-table td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: center;
+    }
+    table.data-table th {
+      background: #eef2ff;
+      color: #1e3a8a;
+      font-weight: 700;
+    }
+    table.data-table td.left { text-align: left; }
+
+    /* SVG Diagram Container */
+    .diagram-box {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      margin: 12px 0;
+      overflow-x: auto;
+      text-align: center;
+    }
+    .diagram-box svg {
+      max-width: 100%;
+      height: auto;
+    }
+    .diagram-caption {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* Flashcards for Glossary */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      min-height: 102px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .flashcard:hover {
+      border-color: var(--primary);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow);
+    }
+    .flashcard .term {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+    .flashcard .def {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--text);
+      transition: opacity 0.2s;
+    }
+    .flashcard.hidden-def .def {
+      color: var(--muted);
+      background: #f1f5f9;
+      padding: 4px 8px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    /* Interactive Blanks */
+    .blank-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .blank-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+    .blank-item label {
+      font-weight: 700;
+      min-width: 34px;
+      color: var(--primary-dark);
+      font-size: 13px;
+    }
+    .blank-item input, .code-blank {
+      flex: 1;
+      min-width: 90px;
+      padding: 5px 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: "Cascadia Code", "Consolas", monospace;
+      font-size: 13px;
+      outline: none;
+    }
+    .code-blank {
+      display: inline-block;
+      width: auto;
+      background: #1e293b;
+      color: #f8fafc;
+      border-color: #475569;
+      padding: 2px 7px;
+    }
+    input.correct { border-color: var(--success) !important; background: var(--success-soft) !important; color: #166534 !important; }
+    input.wrong { border-color: var(--danger) !important; background: var(--danger-soft) !important; color: #991b1b !important; }
+    .quick-tokens {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0 12px;
+      align-items: center;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .token-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid #bfdbfe;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      font-family: "Cascadia Code", monospace;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .token-btn:hover { background: #dbeafe; }
+
+    /* Quiz */
+    .quiz-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 10px 14px;
+      margin: 7px 0;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.15s;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-option.selected { border-color: var(--primary); background: #dbeafe; font-weight: 600; }
+    .quiz-option.opt-correct { border-color: var(--success); background: var(--success-soft); color: #166534; font-weight: 600; }
+    .quiz-option.opt-wrong { border-color: var(--danger); background: var(--danger-soft); color: #991b1b; }
+
+    /* Knowledge Grid */
+    .kp-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(480px, 1fr));
+      gap: 18px;
+    }
+    .kp-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-left: 3px solid var(--primary);
+      padding-left: 8px;
+      margin: 11px 0 5px;
+    }
+    .kp-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    ul.clean-list {
+      padding-left: 20px;
+      margin: 6px 0;
+    }
+    ul.clean-list li { margin: 4px 0; }
+
+    .actions-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mastered-btn.is-mastered {
+      background: var(--success-soft);
+      border-color: #86efac;
+      color: var(--success);
+    }
+    .star-btn.is-starred {
+      background: var(--warn-soft);
+      border-color: #fcd34d;
+      color: var(--warn);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px dashed var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .topbar, .container { padding-left: 14px; padding-right: 14px; }
+      .kp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="ak-review.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">FP</div>
+        <div>
+          <h1>FPGA 与 Verilog 期末冲刺复习站</h1>
+          <p>16大深度考点精讲 · 16套标准 Verilog 代码库 · 真题背诵/自测 · 状态机互动填空 · 易错速测</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <input id="globalSearch" type="text" placeholder="搜索知识点 / 代码库 / 题目（如 呼吸灯、秒表、1101、消抖、UART）..." />
+        <button class="search-clear" id="searchClear" title="清空搜索">×</button>
+      </div>
+      <div class="progress-pill">
+        <span>掌握度</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <strong id="progressText">0/0</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="questions">📝 真题刷题库 (28)</button>
+      <button class="nav-tab" data-tab="knowledge">📚 知识点精讲 (16专题)</button>
+      <button class="nav-tab" data-tab="codelib">💻 Verilog 代码库 (16)</button>
+      <button class="nav-tab" data-tab="glossary">🏷️ 名词解释翻卡 (19)</button>
+      <button class="nav-tab" data-tab="blanks">✍️ 互动填空实战</button>
+      <button class="nav-tab" data-tab="quiz">🎯 考前易错速测 (25题)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 真题刷题库 ==================== -->
+    <section class="tab-panel active" id="tab-questions">
+      <div class="toolbar">
+        <div class="chip-group" id="typeFilters">
+          <button class="chip active" data-filter="all">全部题目</button>
+          <button class="chip" data-filter="简答题">简答题 (12分)</button>
+          <button class="chip" data-filter="论述题">论述题 (15分)</button>
+          <button class="chip" data-filter="分析题">分析题 (15分)</button>
+          <button class="chip" data-filter="编程设计题">编程与设计题</button>
+          <button class="chip" data-filter="unmastered">仅看未掌握</button>
+          <button class="chip" data-filter="starred">⭐ 收藏重点</button>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="toggleTestMode">切换：自测遮罩模式（关）</button>
+          <button class="btn" id="resetProgressBtn">重置进度</button>
+        </div>
+      </div>
+      <div id="questionsList"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 知识点总览 ==================== -->
+    <section class="tab-panel" id="tab-knowledge">
+      <div class="kp-grid" id="knowledgeGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 2.5: Verilog 标准代码库 ==================== -->
+    <section class="tab-panel" id="tab-codelib">
+      <div class="card" style="margin-bottom:18px;">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span class="badge badge-green">标准 Verilog-2001</span>
+          <span>💻 计算机硬件编程经典 Verilog 代码库（16 套完整可综合代码 + Testbench + 排坑指南）</span>
+        </div>
+        <p class="kp-desc">完整收录组合逻辑、时序逻辑、外设驱动（呼吸灯/数码管/秒表）及有限状态机（1101 序列检测/双方案按键消抖）全部经典硬件模块，所有代码均已修复手写语法与逻辑陷阱，支持一键复制与顶栏关键词全局检索。</p>
+      </div>
+      <div class="toolbar">
+        <div class="chip-group" id="codelibFilters">
+          <button class="chip active" data-cat="all">全部模块 (16)</button>
+          <button class="chip" data-cat="comb">组合逻辑 (6)</button>
+          <button class="chip" data-cat="seq">时序逻辑 (5)</button>
+          <button class="chip" data-cat="periph">综合外设 (3)</button>
+          <button class="chip" data-cat="fsm">状态机与消抖 (2大类/4套)</button>
+          <button class="chip" data-cat="tb">含 Testbench (4)</button>
+        </div>
+      </div>
+      <div id="codelibList"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 名词解释翻卡 ==================== -->
+    <section class="tab-panel" id="tab-glossary">
+      <div class="toolbar">
+        <div><strong>点击任意卡片翻转查看中文含义</strong>（共 19 个高频名词）</div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="hideAllGlossary">全部遮盖（开始背诵）</button>
+          <button class="btn" id="showAllGlossary">全部展开</button>
+        </div>
+      </div>
+      <div class="glossary-grid" id="glossaryGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 互动填空实战 ==================== -->
+    <section class="tab-panel" id="tab-blanks">
+      <!-- 填空1: 状态转移图 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="badge badge-purple">高频大题</span>
+            专练 1：按键消抖状态转移图 12 空填空
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary btn-sm" onclick="checkFsmBlanks()">批改本题</button>
+            <button class="btn btn-sm" onclick="fillFsmAnswers()">显示标准答案</button>
+            <button class="btn btn-sm" onclick="clearFsmBlanks()">清空重做</button>
+          </div>
+        </div>
+        <p style="font-size:13.5px;color:var(--muted);">
+          规律速记：左半侧（等待稳定 1）自环保持 <code>sw·m_tick'</code>，向下推进 <code>sw·m_tick</code>；右半侧（等待稳定 0）自环保持 <code>sw'·m_tick'</code>，向下推进 <code>sw'·m_tick</code>。点击下方快捷词条可直接填入当前光标所在的输入框。
+        </p>
+        <div class="diagram-box" id="fsmBlankDiagram"></div>
+        <div class="quick-tokens">
+          <span>快捷填入：</span>
+          <button class="token-btn" onclick="insertToken('sw·m_tick\'')">sw·m_tick'</button>
+          <button class="token-btn" onclick="insertToken('sw·m_tick')">sw·m_tick</button>
+          <button class="token-btn" onclick="insertToken('sw\'·m_tick\'')">sw'·m_tick'</button>
+          <button class="token-btn" onclick="insertToken('sw\'·m_tick')">sw'·m_tick</button>
+        </div>
+        <div class="blank-grid" id="fsmBlanksGrid"></div>
+        <div id="fsmScoreMsg" style="font-weight:700;font-size:14px;margin-top:6px;"></div>
+      </div>
+
+      <!-- 填空2: 乘法器代码填空 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="badge badge-blue">代码填空</span>
+            专练 2：移位累加乘法器（Mult_repeat &amp; Mult_display_top）
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary btn-sm" onclick="checkCodeBlanks('mult')">批改本题</button>
+            <button class="btn btn-sm" onclick="showCodeAnswers('mult')">显示答案</button>
+          </div>
+        </div>
+        <pre><code>module Mult_repeat # (parameter N=8) (op0, op1, result);
+  input [N-1:0] op0, op1;
+  output reg [2*N-1:0] result;
+  integer i;
+  always @* begin
+    result = 0;
+    i = 0;
+    repeat( <input class="code-blank" id="mult_1" size="6" placeholder="空1" /> ) begin
+      if (op1[i])
+        result = result + (op0 &lt;&lt; i);
+      i = i + 1;
+    end
+  end
+endmodule
+
+module Mult_display_top(op0, op1, sseg, dp, Led_select);
+  input [7:0] op0;
+  input [7:0] op1;
+  output [2*N-1:0] sseg;
+  output dp;
+  output [1:0] Led_select;
+  wire [3:0] mul_result_temp;
+  Mult_repeat #(.N( <input class="code-blank" id="mult_2" size="5" placeholder="空2" /> )) u_Mult(
+    <input class="code-blank" id="mult_3" size="46" placeholder="空3：按命名端口连接 op0, op1, result" />
+  );
+  Hex_sseg_display u_Hex_sseg_display(
+    .in(mul_result_temp), .sseg(sseg), .dp(dp), .led_select(Led_select)
+  );
+endmodule</code></pre>
+        <div id="multScoreMsg" style="font-weight:700;font-size:13.5px;"></div>
+        <div class="tip-box">
+          <strong>考场小贴士：</strong>原题参考答案给的是 <code>N</code>、<code>8</code>、<code>.op0(op0),.op1(op1),.mul_result(mul_result_temp)</code>（注意严格按子模块端口名应为 <code>.result(mul_result_temp)</code>，两种写法本题均判对，考试时建议注意试卷上子模块的输出端口名！）。
+        </div>
+      </div>
+
+      <!-- 填空3: 按键消抖代码填空 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="badge badge-blue">代码填空</span>
+            专练 3：计数器 + 边沿检测按键消抖（Key_debounce）
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary btn-sm" onclick="checkCodeBlanks('deb')">批改本题</button>
+            <button class="btn btn-sm" onclick="showCodeAnswers('deb')">显示答案</button>
+          </div>
+        </div>
+        <pre><code>module Key_debounce(sw, clk, rstn, out);
+  input sw, clk, rstn;
+  output reg out;
+  parameter N = 20;
+  parameter M = 100_0000; // 20ms
+  reg [N-1:0] cnt;
+  wire sw_edge; // 检测按键边沿
+  edge_test u_edge_test(
+    .sys_clk(clk), .sys_rst_n(rstn), .a(sw), .a_edge(sw_edge)
+  );
+  always @(posedge clk) begin
+    if (!rstn)        cnt &lt;= 0;
+    else if (sw_edge) cnt &lt;= <input class="code-blank" id="deb_1" size="8" placeholder="空1" />;
+    else              cnt &lt;= cnt + 1;
+  end
+  always @(posedge clk) begin
+    if (!rstn)            out &lt;= 1;
+    else if (cnt == M-1)  out &lt;= <input class="code-blank" id="deb_2" size="8" placeholder="空2" />;
+    else                  out &lt;= out;
+  end
+endmodule</code></pre>
+        <div id="debScoreMsg" style="font-weight:700;font-size:13.5px;"></div>
+      </div>
+
+      <!-- 填空4: UART发送器 case 填空 -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="badge badge-blue">代码填空</span>
+            专练 4：串口发送器（uart_tx）基于 tx_cnt 赋值
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary btn-sm" onclick="checkCodeBlanks('uart')">批改本题</button>
+            <button class="btn btn-sm" onclick="showCodeAnswers('uart')">显示答案</button>
+          </div>
+        </div>
+        <pre><code>always @(posedge clk or negedge rst_n) begin
+  if (!rst_n)
+    uart_txd &lt;= 1'b1;
+  else if (uart_tx_busy) begin
+    case (tx_cnt)
+      4'd0 : uart_txd &lt;= <input class="code-blank" id="uart_1" size="12" placeholder="起始位" />; // 起始位
+      4'd1 : uart_txd &lt;= <input class="code-blank" id="uart_2" size="14" placeholder="数据位最低位" />; // LSB
+      4'd2 : uart_txd &lt;= tx_data_t[1];
+      ...
+      4'd8 : uart_txd &lt;= <input class="code-blank" id="uart_3" size="14" placeholder="数据位最高位" />; // MSB
+      4'd9 : uart_txd &lt;= <input class="code-blank" id="uart_4" size="12" placeholder="停止位" />; // 停止位
+      default : uart_txd &lt;= 1'b1;
+    endcase
+  end
+  else
+    uart_txd &lt;= <input class="code-blank" id="uart_5" size="12" placeholder="空闲电平" />; // 空闲高电平
+end</code></pre>
+        <div id="uartScoreMsg" style="font-weight:700;font-size:13.5px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 考前易错速测 ==================== -->
+    <section class="tab-panel" id="tab-quiz">
+      <div class="toolbar">
+        <div><strong>15 道高频易错选择题</strong>（覆盖综合、锁存器、状态机、UART、Testbench 等核心失分点）</div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="submitQuizBtn">提交并查看解析</button>
+          <button class="btn" id="resetQuizBtn">重新作答</button>
+        </div>
+      </div>
+      <div id="quizSummary" style="display:none;" class="card"></div>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    /* ======================== 内嵌高质量 SVG 原理图 ======================== */
+    const SVG_UART_FRAME = `
+      <svg viewBox="0 0 760 170" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0" y="0" width="760" height="170" fill="#fff"/>
+        <!-- Labels -->
+        <g font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#1e293b" text-anchor="middle" font-weight="600">
+          <text x="45" y="28">空闲</text>
+          <text x="115" y="28" fill="#dc2626">起始位</text>
+          <text x="345" y="28" fill="#1d4ed8">数据位（5~8位，低位先行 LSB → MSB）</text>
+          <text x="585" y="28" fill="#7e22ce">奇偶校验</text>
+          <text x="650" y="28" fill="#15803d">停止位</text>
+          <text x="720" y="28">空闲</text>
+        </g>
+        <!-- Dashed dividers -->
+        <g stroke="#94a3b8" stroke-dasharray="4 4" stroke-width="1">
+          <line x1="82" y1="15" x2="82" y2="145"/>
+          <line x1="148" y1="15" x2="148" y2="145"/>
+          <line x1="548" y1="15" x2="548" y2="145"/>
+          <line x1="620" y1="15" x2="620" y2="145"/>
+          <line x1="686" y1="15" x2="686" y2="145"/>
+        </g>
+        <!-- Idle high -->
+        <polyline points="10,60 82,60 82,120 148,120" fill="none" stroke="#0f172a" stroke-width="2.5"/>
+        <!-- Data bits boxes D0..D7 -->
+        <g>
+          ${Array.from({length:8}, (_,i) => `
+            <rect x="${148 + i*50}" y="60" width="50" height="60" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+            <text x="${173 + i*50}" y="95" font-family="Consolas, monospace" font-size="14" font-weight="700" fill="#0c4a6e" text-anchor="middle">D${i}</text>
+          `).join('')}
+        </g>
+        <!-- Parity box -->
+        <rect x="548" y="60" width="72" height="60" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+        <text x="584" y="95" font-family="Microsoft YaHei" font-size="12" fill="#6b21a8" text-anchor="middle">可选 0/1</text>
+        <!-- Stop & Idle high -->
+        <polyline points="620,60 750,60" fill="none" stroke="#15803d" stroke-width="2.5"/>
+        <text x="115" y="108" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="700">低电平 0</text>
+        <text x="653" y="88" font-size="12" fill="#15803d" text-anchor="middle" font-weight="700">1/1.5/2位</text>
+        <text x="653" y="106" font-size="12" fill="#15803d" text-anchor="middle">高电平 1</text>
+        <text x="45" y="85" font-size="12" fill="#475569" text-anchor="middle">高电平 1</text>
+        <text x="720" y="85" font-size="12" fill="#475569" text-anchor="middle">高电平 1</text>
+        <!-- Bottom LSB/MSB -->
+        <text x="173" y="145" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">LSB (先发)</text>
+        <text x="523" y="145" font-size="12" font-weight="700" fill="#1d4ed8" text-anchor="middle">MSB (后发)</text>
+      </svg>`;
+
+    const SVG_MOORE = `
+      <svg viewBox="0 0 680 190" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs>
+        <rect x="110" y="65" width="120" height="75" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="170" y="98" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">组合逻辑 C1</text>
+        <text x="170" y="120" font-size="12" fill="#475569" text-anchor="middle">产生次态</text>
+        <rect x="305" y="60" width="110" height="85" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="360" y="96" font-size="14" font-weight="700" fill="#854d0e" text-anchor="middle">状态寄存器</text>
+        <text x="360" y="118" font-size="12" fill="#713f12" text-anchor="middle">存储现态</text>
+        <polygon points="305,120 318,127 305,134" fill="none" stroke="#854d0e" stroke-width="1.6"/>
+        <rect x="490" y="55" width="105" height="95" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+        <text x="542" y="98" font-size="14" font-weight="700" fill="#166534" text-anchor="middle">组合逻辑 C2</text>
+        <text x="542" y="120" font-size="12" fill="#15803d" text-anchor="middle">仅由现态输出</text>
+        <!-- Lines -->
+        <line x1="25" y1="102" x2="108" y2="102" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="55" y="94" font-size="13" font-weight="600">x(t) 输入</text>
+        <line x1="230" y1="102" x2="303" y2="102" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="267" y="92" font-size="12" text-anchor="middle">s(t+1) 次态</text>
+        <line x1="415" y1="102" x2="488" y2="102" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="452" y="92" font-size="12" text-anchor="middle">s(t) 现态</text>
+        <line x1="595" y1="102" x2="660" y2="102" stroke="#0f172a" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="632" y="92" font-size="13" font-weight="600" text-anchor="middle">z(t) 输出</text>
+        <!-- Feedback -->
+        <polyline points="452,102 452,24 72,24 72,82 108,82" fill="none" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+        <circle cx="452" cy="102" r="3.5" fill="#0f172a"/>
+        <!-- Clk & Reset -->
+        <polyline points="25,165 275,165 275,127 303,127" fill="none" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="50" y="158" font-size="13" font-weight="600">Clk</text>
+        <line x1="360" y1="178" x2="360" y2="147" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr)"/>
+        <text x="395" y="175" font-size="12">Reset</text>
+      </svg>`;
+
+    const SVG_MEALY = `
+      <svg viewBox="0 0 680 205" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs>
+        <rect x="110" y="55" width="120" height="75" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="170" y="88" font-size="14" font-weight="700" fill="#1e3a8a" text-anchor="middle">组合逻辑 C1</text>
+        <text x="170" y="110" font-size="12" fill="#475569" text-anchor="middle">次态逻辑</text>
+        <rect x="305" y="50" width="110" height="85" rx="6" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+        <text x="360" y="86" font-size="14" font-weight="700" fill="#854d0e" text-anchor="middle">状态寄存器</text>
+        <text x="360" y="108" font-size="12" fill="#713f12" text-anchor="middle">存储现态</text>
+        <polygon points="305,110 318,117 305,124" fill="none" stroke="#854d0e" stroke-width="1.6"/>
+        <rect x="490" y="45" width="110" height="125" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="545" y="96" font-size="14" font-weight="700" fill="#991b1b" text-anchor="middle">组合逻辑 C2</text>
+        <text x="545" y="118" font-size="11.5" fill="#b91c1c" text-anchor="middle">现态 + 当前输入</text>
+        <text x="545" y="135" font-size="11.5" fill="#b91c1c" text-anchor="middle">共同决定输出</text>
+        <!-- Lines -->
+        <line x1="25" y1="92" x2="108" y2="92" stroke="#0f172a" stroke-width="2" marker-end="url(#arr2)"/>
+        <text x="55" y="84" font-size="13" font-weight="600">x(t) 输入</text>
+        <line x1="230" y1="92" x2="303" y2="92" stroke="#0f172a" stroke-width="2" marker-end="url(#arr2)"/>
+        <text x="267" y="82" font-size="12" text-anchor="middle">s(t+1)</text>
+        <line x1="415" y1="92" x2="488" y2="92" stroke="#0f172a" stroke-width="2" marker-end="url(#arr2)"/>
+        <text x="452" y="82" font-size="12" text-anchor="middle">s(t)</text>
+        <line x1="600" y1="102" x2="665" y2="102" stroke="#0f172a" stroke-width="2" marker-end="url(#arr2)"/>
+        <text x="635" y="92" font-size="13" font-weight="600" text-anchor="middle">z(t)</text>
+        <!-- Feedback -->
+        <polyline points="452,92 452,20 72,20 72,72 108,72" fill="none" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr2)"/>
+        <circle cx="452" cy="92" r="3.5" fill="#0f172a"/>
+        <!-- Direct Input to C2 (Mealy key!) -->
+        <polyline points="55,92 55,186 460,186 460,152 488,152" fill="none" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arr2)"/>
+        <circle cx="55" cy="92" r="3.5" fill="#dc2626"/>
+        <text x="260" y="180" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">★ Mealy 特征：输入 x(t) 直接连到输出逻辑 C2</text>
+        <!-- Clk & Reset -->
+        <polyline points="25,148 275,148 275,117 303,117" fill="none" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr2)"/>
+        <text x="38" y="142" font-size="12" font-weight="600">Clk</text>
+        <line x1="360" y1="164" x2="360" y2="137" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr2)"/>
+        <text x="392" y="160" font-size="12">Reset</text>
+      </svg>`;
+
+    const SVG_SSEG = `
+      <svg viewBox="0 0 620 250" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#dc2626"/></marker></defs>
+        <rect x="95" y="25" width="420" height="210" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2.2"/>
+        <rect x="210" y="8" width="190" height="24" rx="4" fill="#fef08a"/>
+        <text x="305" y="25" font-size="13" font-weight="700" text-anchor="middle">module: sseg_scan_display</text>
+        <!-- Sub-blocks -->
+        <rect x="215" y="42" width="125" height="36" rx="5" fill="#dcfce7" stroke="#16a34a" stroke-width="1.6"/>
+        <text x="277" y="65" font-size="14" font-weight="700" text-anchor="middle">计数器</text>
+        <rect x="215" y="98" width="85" height="122" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+        <text x="257" y="148" font-size="14" font-weight="700" text-anchor="middle">选择</text>
+        <text x="257" y="172" font-size="14" font-weight="700" text-anchor="middle">电路</text>
+        <rect x="335" y="148" width="90" height="72" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+        <text x="380" y="180" font-size="14" font-weight="700" text-anchor="middle">译码</text>
+        <text x="380" y="202" font-size="14" font-weight="700" text-anchor="middle">电路</text>
+        <!-- Counter to Mux -->
+        <line x1="257" y1="78" x2="257" y2="96" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="336" y="92" font-size="11.5" fill="#b45309" font-weight="700">高三位作判断信号</text>
+        <!-- Inputs -->
+        <g font-size="12" font-weight="600" fill="#0f172a">
+          <text x="14" y="60">clk</text><line x1="45" y1="56" x2="115" y2="56" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+          <text x="14" y="88">rstn</text><line x1="45" y1="84" x2="115" y2="84" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+          <text x="8" y="122">[3:0] hex0..7</text><line x1="85" y1="118" x2="213" y2="118" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+          <text x="8" y="160">[7:0] dp_in</text><line x1="85" y1="156" x2="213" y2="156" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+          <text x="4" y="198">[7:0] sseg_select</text><line x1="100" y1="194" x2="213" y2="194" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+        </g>
+        <!-- Outputs -->
+        <line x1="300" y1="112" x2="545" y2="112" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="552" y="116" font-size="12.5" font-weight="700">[7:0] an</text>
+        <line x1="300" y1="138" x2="545" y2="138" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="552" y="142" font-size="12.5" font-weight="700">dp</text>
+        <line x1="300" y1="184" x2="333" y2="184" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+        <line x1="425" y1="184" x2="545" y2="184" stroke="#dc2626" stroke-width="2" marker-end="url(#arr3)"/>
+        <text x="552" y="188" font-size="12.5" font-weight="700">[6:0] sseg</text>
+      </svg>`;
+
+    const SVG_WATCH = `
+      <svg viewBox="0 0 720 215" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#7c3aed"/></marker></defs>
+        <!-- Left: Plan 1 -->
+        <rect x="10" y="25" width="335" height="175" rx="8" fill="#faf5ff" stroke="#7c3aed" stroke-width="2"/>
+        <text x="177" y="18" font-size="13" font-weight="700" fill="#6d28d9" text-anchor="middle">方案一：单模块级联进位（module: Watch）</text>
+        <rect x="65" y="50" width="58" height="120" rx="5" fill="#bbf7d0" stroke="#16a34a"/>
+        <text x="94" y="102" font-size="13" font-weight="700" text-anchor="middle">基准</text>
+        <text x="94" y="122" font-size="13" font-weight="700" text-anchor="middle">计数器</text>
+        <rect x="165" y="45" width="75" height="34" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="202" y="66" font-size="12" font-weight="700" text-anchor="middle">d0 (0.1s)</text>
+        <rect x="165" y="96" width="75" height="34" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="202" y="117" font-size="12" font-weight="700" text-anchor="middle">d1 (1s)</text>
+        <rect x="165" y="147" width="75" height="34" rx="4" fill="#dcfce7" stroke="#16a34a"/>
+        <text x="202" y="168" font-size="12" font-weight="700" text-anchor="middle">d2 (10s)</text>
+        <line x1="123" y1="62" x2="163" y2="62" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr4)"/>
+        <line x1="202" y1="79" x2="202" y2="94" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr4)"/>
+        <line x1="202" y1="130" x2="202" y2="145" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr4)"/>
+        <line x1="240" y1="62" x2="310" y2="62" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr4)"/>
+        <line x1="240" y1="113" x2="310" y2="113" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr4)"/>
+        <line x1="240" y1="164" x2="310" y2="164" stroke="#7c3aed" stroke-width="2" marker-end="url(#arr4)"/>
+        <text x="325" y="66" font-size="11.5" font-weight="700">d0</text>
+        <text x="325" y="117" font-size="11.5" font-weight="700">d1</text>
+        <text x="325" y="168" font-size="11.5" font-weight="700">d2</text>
+        <text x="36" y="88" font-size="11.5">clk/go</text>
+        <text x="36" y="106" font-size="11.5">/rstn</text>
+
+        <!-- Right: Plan 2 -->
+        <rect x="370" y="25" width="340" height="175" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+        <text x="540" y="18" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">方案二：分频器分别驱动各位（clk_FD + watch_d0/d1/d2）</text>
+        <rect x="392" y="52" width="115" height="90" rx="5" fill="#6ee7b7" stroke="#059669"/>
+        <text x="449" y="74" font-size="13" font-weight="700" text-anchor="middle">clk_FD 分频器</text>
+        <text x="449" y="96" font-size="11.5" text-anchor="middle">clk_10Hz</text>
+        <text x="449" y="114" font-size="11.5" text-anchor="middle">clk_1Hz</text>
+        <text x="449" y="132" font-size="11.5" text-anchor="middle">clk_0.1Hz</text>
+        <rect x="555" y="42" width="115" height="38" rx="5" fill="#2563eb"/>
+        <text x="612" y="66" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">watch_d0 → d0</text>
+        <rect x="555" y="94" width="115" height="38" rx="5" fill="#2563eb"/>
+        <text x="612" y="118" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">watch_d1 → d1</text>
+        <rect x="555" y="146" width="115" height="38" rx="5" fill="#2563eb"/>
+        <text x="612" y="170" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">watch_d2 → d2</text>
+        <line x1="507" y1="92" x2="553" y2="62" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <line x1="507" y1="112" x2="553" y2="112" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr4)"/>
+        <line x1="507" y1="130" x2="553" y2="165" stroke="#1d4ed8" stroke-width="1.8" marker-end="url(#arr4)"/>
+      </svg>`;
+
+    const SVG_UART_TX_BLOCK = `
+      <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs>
+        <rect x="145" y="28" width="270" height="145" rx="8" fill="#fff" stroke="#dc2626" stroke-width="2.2"/>
+        <rect x="242" y="10" width="76" height="24" rx="4" fill="#fef08a"/>
+        <text x="280" y="27" font-size="14" font-weight="700" text-anchor="middle">uart_tx</text>
+        <g font-size="13" font-weight="700" fill="#b91c1c">
+          <text x="158" y="58">clk</text><line x1="50" y1="54" x2="142" y2="54" stroke="#0f172a" stroke-width="2" marker-end="url(#arr5)"/>
+          <text x="158" y="88">rst_n</text><line x1="50" y1="84" x2="142" y2="84" stroke="#0f172a" stroke-width="2" marker-end="url(#arr5)"/>
+          <text x="158" y="118">[7:0] uart_tx_data</text><line x1="50" y1="114" x2="142" y2="114" stroke="#0f172a" stroke-width="2" marker-end="url(#arr5)"/>
+          <text x="158" y="148">uart_tx_en</text><line x1="50" y1="144" x2="142" y2="144" stroke="#0f172a" stroke-width="2" marker-end="url(#arr5)"/>
+          <text x="342" y="78">uart_txd</text><line x1="415" y1="74" x2="510" y2="74" stroke="#0f172a" stroke-width="2" marker-end="url(#arr5)"/>
+          <text x="316" y="128">uart_tx_busy</text><line x1="415" y1="124" x2="510" y2="124" stroke="#0f172a" stroke-width="2" marker-end="url(#arr5)"/>
+        </g>
+      </svg>`;
+
+    const SVG_DEBOUNCE_FSM = (showAnswers = false) => {
+      const L = showAnswers
+        ? ["sw·m_tick'", "sw·m_tick'", "sw·m_tick'", "sw·m_tick", "sw·m_tick", "sw·m_tick", "sw'·m_tick", "sw'·m_tick", "sw'·m_tick'", "sw'·m_tick'", "sw'·m_tick'", "sw'·m_tick"]
+        : ["(1)", "(2)", "(3)", "(4)", "(5)", "(6)", "(7)", "(8)", "(9)", "(10)", "(11)", "(12)"];
+      return `
+      <svg viewBox="0 0 700 410" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="arr6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs>
+        <!-- Left column circles -->
+        <g fill="#eff6ff" stroke="#1e3a8a" stroke-width="2">
+          <circle cx="195" cy="58" r="32"/>
+          <circle cx="195" cy="148" r="32"/>
+          <circle cx="195" cy="238" r="32"/>
+          <circle cx="195" cy="328" r="32"/>
+        </g>
+        <g font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">
+          <text x="195" y="63">zero</text>
+          <text x="195" y="153">wait1_1</text>
+          <text x="195" y="243">wait1_2</text>
+          <text x="195" y="333">wait1_3</text>
+        </g>
+        <!-- Right column circles -->
+        <g fill="#f0fdf4" stroke="#166534" stroke-width="2">
+          <circle cx="485" cy="58" r="32"/>
+          <circle cx="485" cy="148" r="32"/>
+          <circle cx="485" cy="238" r="32"/>
+          <circle cx="485" cy="328" r="32"/>
+        </g>
+        <g font-size="12.5" font-weight="700" fill="#0f172a" text-anchor="middle">
+          <text x="485" y="54">one</text><text x="485" y="70" font-size="11" fill="#15803d">db=1</text>
+          <text x="485" y="144">wait0_1</text><text x="485" y="160" font-size="11" fill="#15803d">db=1</text>
+          <text x="485" y="234">wait0_2</text><text x="485" y="250" font-size="11" fill="#15803d">db=1</text>
+          <text x="485" y="324">wait0_3</text><text x="485" y="340" font-size="11" fill="#15803d">db=1</text>
+        </g>
+        <!-- Top self loops -->
+        <path d="M 180 28 C 165 0, 225 0, 210 28" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="195" y="14" font-size="12" text-anchor="middle">sw'</text>
+        <path d="M 470 28 C 455 0, 515 0, 500 28" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="485" y="14" font-size="12" text-anchor="middle">sw</text>
+
+        <!-- Downward arrows left -->
+        <line x1="195" y1="90" x2="195" y2="114" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <text x="210" y="106" font-size="12">sw</text>
+        <line x1="195" y1="180" x2="195" y2="204" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <text x="206" y="197" font-size="12" font-weight="700" fill="#dc2626">${L[3]}</text>
+        <line x1="195" y1="270" x2="195" y2="294" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <text x="206" y="287" font-size="12" font-weight="700" fill="#dc2626">${L[4]}</text>
+
+        <!-- Self loops left (1)(2)(3) -->
+        <path d="M 225 138 C 268 122, 268 174, 225 158" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="262" y="152" font-size="12" font-weight="700" fill="#2563eb">${L[0]}</text>
+        <path d="M 225 228 C 268 212, 268 264, 225 248" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="262" y="242" font-size="12" font-weight="700" fill="#2563eb">${L[1]}</text>
+        <path d="M 225 318 C 268 302, 268 354, 225 338" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="262" y="332" font-size="12" font-weight="700" fill="#2563eb">${L[2]}</text>
+
+        <!-- Return to zero (sw') -->
+        <path d="M 165 140 C 138 110, 138 92, 165 68" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <path d="M 164 232 C 110 185, 110 115, 163 63" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <path d="M 164 322 C 72 250, 72 130, 162 58" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <text x="86" y="195" font-size="12" fill="#475569">sw'</text>
+
+        <!-- Downward arrows right -->
+        <line x1="485" y1="90" x2="485" y2="114" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <text x="500" y="106" font-size="12">sw'</text>
+        <line x1="485" y1="180" x2="485" y2="204" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <text x="496" y="197" font-size="12" font-weight="700" fill="#dc2626">${L[6]}</text>
+        <line x1="485" y1="270" x2="485" y2="294" stroke="#0f172a" stroke-width="1.8" marker-end="url(#arr6)"/>
+        <text x="496" y="287" font-size="12" font-weight="700" fill="#dc2626">${L[7]}</text>
+
+        <!-- Self loops right (9)(10)(11) -->
+        <path d="M 515 138 C 558 122, 558 174, 515 158" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="554" y="152" font-size="12" font-weight="700" fill="#2563eb">${L[8]}</text>
+        <path d="M 515 228 C 558 212, 558 264, 515 248" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="554" y="242" font-size="12" font-weight="700" fill="#2563eb">${L[9]}</text>
+        <path d="M 515 318 C 558 302, 558 354, 515 338" fill="none" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arr6)"/>
+        <text x="554" y="332" font-size="12" font-weight="700" fill="#2563eb">${L[10]}</text>
+
+        <!-- Return to one (sw) -->
+        <path d="M 455 140 C 428 110, 428 92, 455 68" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <path d="M 454 232 C 400 185, 400 115, 453 63" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <path d="M 454 322 C 368 250, 368 130, 452 58" fill="none" stroke="#64748b" stroke-width="1.5" marker-end="url(#arr6)"/>
+        <text x="380" y="195" font-size="12" fill="#475569">sw</text>
+
+        <!-- Cross transitions (6) and (12) -->
+        <path d="M 195 360 C 230 405, 650 405, 650 210 C 650 110, 595 58, 520 58" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arr6)"/>
+        <text x="315" y="395" font-size="12.5" font-weight="700" fill="#16a34a">${L[5]} (wait1_3 → one)</text>
+
+        <path d="M 485 360 C 450 400, 40 400, 40 210 C 40 100, 95 58, 160 58" fill="none" stroke="#7e22ce" stroke-width="2" marker-end="url(#arr6)"/>
+        <text x="415" y="378" font-size="12.5" font-weight="700" fill="#7e22ce">${L[11]} (wait0_3 → zero)</text>
+      </svg>`;
+    };
+
+    /* ======================== 题库数据 ======================== */
+    const QUESTIONS = [
+      {
+        id: "q1", type: "简答题", score: "12分",
+        title: "FPGA 可以实现各种功能的原理（含 CLB / LUT / SRAM 工作原理）",
+        answer: `
+          <p><strong>核心原理（简明版）：</strong></p>
+          <ul class="clean-list">
+            <li>FPGA 的逻辑是通过向内部<strong>静态存储单元（SRAM）</strong>加载编程数据（比特流 bit 文件）来实现的。</li>
+            <li>存储在存储单元中的值决定了各逻辑单元的逻辑功能，以及各模块之间、模块与 I/O 之间的互连方式，最终决定了 FPGA 所能实现的功能，且允许<strong>无限次重新编程</strong>。</li>
+            <li>FPGA 可作为全定制或半定制 ASIC 电路的试样片，反复修改和验证功能。</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>底层结构补充（高分要点）：</strong></p>
+          <ul class="clean-list">
+            <li>内部由大量可配置逻辑块 <strong>CLB</strong>、可编程互连布线资源和 <strong>IOB</strong>（输入输出块）组成。</li>
+            <li>CLB 核心由 <strong>查找表（LUT）</strong> 和 <strong>触发器（FF）</strong> 构成：LUT 本质是一小块 SRAM，存放真值表以实现任意组合逻辑；触发器保存状态以实现时序逻辑。</li>
+            <li>断电后 SRAM 配置丢失，重新加载比特流即可改变电路功能。</li>
+          </ul>`
+      },
+      {
+        id: "q2", type: "简答题", score: "12分",
+        title: "从电路组成和输出方面分析组合逻辑电路和时序逻辑电路的关系与区别",
+        answer: `
+          <table class="data-table">
+            <thead><tr><th>对比维度</th><th>组合逻辑电路</th><th>时序逻辑电路</th></tr></thead>
+            <tbody>
+              <tr><td><strong>电路组成</strong></td><td class="left">仅由基本门电路组成，<strong>没有记忆存储单元</strong>，也没有反馈回路，无时钟控制。</td><td class="left">必须包含<strong>存储元件</strong>（如锁存器、触发器）来记住输入的过去值，存在状态反馈，一般受时钟信号同步控制。</td></tr>
+              <tr><td><strong>输出方面</strong></td><td class="left">任意时刻的稳定输出<strong>仅取决于该时刻的当前输入</strong>，与过去输入无关；输入变，输出立刻变。</td><td class="left">任意时刻的稳定输出<strong>不仅取决于当前输入，还与电路过去的输入（原状态）有关</strong>。</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: "q3", type: "简答题", score: "12分",
+        title: "UART 数据帧的格式以及各部分的特点",
+        answer: `
+          <div class="diagram-box">${SVG_UART_FRAME}<div class="diagram-caption">图：UART 异步串行通信标准数据帧格式</div></div>
+          <ul class="clean-list">
+            <li><strong>空闲位（Idle）</strong>：处于逻辑<strong>高电平 1</strong> 状态，表示当前线路无数据传输。</li>
+            <li><strong>起始位（Start）</strong>：发送端将传输线从高电平拉低至<strong>低电平 0</strong> 并保持 1 个波特率周期；接收端检测到下降沿后，开始按波特率频率采样后续各位。</li>
+            <li><strong>数据位（Data）</strong>：实际传输的数据，标准可为 5 / 7 / 8 位，常用 <strong>8 位</strong>，<strong>低位先行（LSB → MSB）</strong>。</li>
+            <li><strong>奇偶校验位（Parity，可选）</strong>：发送端统计数据位中 1 的个数并补 0 或 1（分奇校验/偶校验），接收端据此判断传输中是否发生误码。</li>
+            <li><strong>停止位（Stop）</strong>：数据帧结束标志，可为 <strong>1 位、1.5 位或 2 位高电平（1）</strong>。</li>
+          </ul>`
+      },
+      {
+        id: "q4", type: "简答题", score: "12分",
+        title: "FPGA 开发中“实现（Implementation）”的作用是什么？",
+        answer: `
+          <p><strong>实现</strong>位于 FPGA 编译流程中“综合（Synthesis）”之后、“生成比特流（Generate Bitstream）”之前。</p>
+          <p>其核心作用是：通过<strong>翻译、映射、布局（Place）和布线（Route）</strong>，把综合输出的门级逻辑网表映射到 FPGA 芯片真实的硬件资源（CLB、布线通道、IOB 等）上，得到器件内部真实的物理电路排布与连线。</p>`
+      },
+      {
+        id: "q5", type: "简答题", score: "12分",
+        title: "数码管动态显示的原理是什么？",
+        answer: `
+          <p>多位数码管<strong>共用一组段选信号（sseg）</strong>，通过<strong>位选信号（an）</strong>轮流选通每一位数码管，快速循环点亮各个数码管。</p>
+          <p>同一时刻实际只点亮其中一位，但由于人眼的<strong>视觉暂留效应</strong>，当扫描切换速度足够快时，人眼分辨不出闪烁，看起来多位数码管像是同时稳定显示的。</p>`
+      },
+      {
+        id: "q6", type: "简答题", score: "12分",
+        title: "呼吸灯采用 PWM 的原理是什么？",
+        answer: `
+          <p>呼吸灯依靠 <strong>PWM（脉冲宽度调制）</strong> 实现：在<strong>固定频率（固定周期）</strong>下，通过不断调整高电平的<strong>占空比</strong>来改变平均供电功率，从而控制 LED 亮度变化。</p>
+          <p>由计数器产生固定周期的 PWM 信号，让占空比从 <strong>0% 逐渐增大到 100%</strong>（灯由暗变亮），再从 <strong>100% 逐渐减小到 0%</strong>（灯由亮变暗），不断循环即呈现出类似“呼吸”的明暗渐变效果。</p>`
+      },
+      {
+        id: "q7", type: "论述题", score: "15分",
+        title: "Moore 型状态机的框架以及各部分的功能（对比 Mealy 型）",
+        answer: `
+          <div class="diagram-box">${SVG_MOORE}<div class="diagram-caption">图：Moore 型有限状态机框架</div></div>
+          <ul class="clean-list">
+            <li><strong>组合逻辑 C1（次态逻辑）</strong>：由<strong>当前输入 x(t)</strong> 和<strong>现态 s(t)</strong> 共同决定并输出<strong>次态 s(t+1)</strong>。</li>
+            <li><strong>状态寄存器（状态转换器）</strong>：在<strong>时钟 Clk</strong> 边沿触发下，将次态 s(t+1) 更新为现态 s(t) 输出；Reset 用于初始化到初始状态。</li>
+            <li><strong>组合逻辑 C2（输出逻辑）</strong>：<strong>仅由现态 s(t)</strong> 决定当前输出 z(t)（与当前输入无关）。</li>
+          </ul>
+          <div class="tip-box"><strong>对比记忆（Mealy 型）：</strong>Mealy 型的 C2 输出逻辑由<strong>现态 s(t) 和当前输入 x(t) 共同决定</strong>（框图中 x(t) 会额外引一条线直接连进 C2）。</div>`
+      },
+      {
+        id: "q8", type: "论述题", score: "15分",
+        title: "秒表的两种实现方法原理",
+        answer: `
+          <div class="diagram-box">${SVG_WATCH}<div class="diagram-caption">图：秒表的两种架构对比（左：单模块级联进位；右：分频器分别驱动各位）</div></div>
+          <ul class="clean-list">
+            <li><strong>方案一（单模块进位实现）</strong>：在一个 <code>Watch</code> 模块内，使用一个基准计数器产生最小时间单位（如 0.1s）的使能控制脉冲，驱动最低位计数器 <code>d0</code>（0~9）；当 <code>d0</code> 计满 9 时产生进位使能驱动 <code>d1</code>（秒位），<code>d1</code> 计满再进位驱动 <code>d2</code>（十秒位），由 <code>go</code> 控制暂停/继续、<code>rstn</code> 清零。最后连入 <code>sseg_scan_display</code> 扫描显示。</li>
+            <li><strong>方案二（分频器分别控制不同位）</strong>：先用分频模块 <code>clk_FD</code> 将系统时钟分频得到 <code>clk_10Hz</code>、<code>clk_1Hz</code>、<code>clk_01Hz</code>（0.1Hz）三路不同频率的时钟，再分别送入独立的子模块 <code>watch_d0</code>、<code>watch_d1</code>、<code>watch_d2</code> 各自计数输出 <code>d0</code>、<code>d1</code>、<code>d2</code>。</li>
+          </ul>`
+      },
+      {
+        id: "q9", type: "论述题", score: "15分",
+        title: "FPGA 开发流程中编译、RTL 分析、综合、实现、仿真、下载各自的目的",
+        answer: `
+          <table class="data-table">
+            <thead><tr><th style="width:130px;">流程阶段</th><th>目的与作用</th></tr></thead>
+            <tbody>
+              <tr><td><strong>编译</strong></td><td class="left">进行 HDL 语言的语法正确性与可综合性检查。</td></tr>
+              <tr><td><strong>RTL 分析<br/>(RTL Analysis)</strong></td><td class="left">① 检查设计是否存在语法/连接错误；② 生成 RTL 逻辑视图原理图，观察代码对应的与门、非门、选择器、加法器等逻辑器件，便于直观检查设计意图。</td></tr>
+              <tr><td><strong>综合<br/>(Synthesis)</strong></td><td class="left">将 RTL 设计文件进行逻辑优化并转换为<strong>门级电路网表</strong>（也可查看综合后原理图）。</td></tr>
+              <tr><td><strong>实现<br/>(Implementation)</strong></td><td class="left">通过翻译、映射、布局布线，将逻辑网表的门级连接配置映射到 FPGA 芯片内部的固有硬件结构上。</td></tr>
+              <tr><td><strong>仿真</strong></td><td class="left">编写 testbench 对程序进行逐层功能/时序仿真，验证电路逻辑与时序性能是否符合要求。</td></tr>
+              <tr><td><strong>下载</strong></td><td class="left">生成比特流（.bit）文件并按流文件格式烧录植入 PLD/FPGA 芯片中实际运行。</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: "q10", type: "论述题", score: "15分",
+        title: "wire 和 reg 数据类型之间的区别",
+        answer: `
+          <table class="data-table">
+            <thead><tr><th>对比项</th><th>wire（线网类型）</th><th>reg（寄存器类型）</th></tr></thead>
+            <tbody>
+              <tr><td><strong>物理含义</strong></td><td class="left">代表电路中的硬件物理连线，用于连接模块与信号，无存储功能。</td><td class="left">代表寄存器变量，可保持最后一次赋值；<strong>注意：不一定对应硬件触发器</strong>（组合 always 块中也用 reg）。</td></tr>
+              <tr><td><strong>赋值方式</strong></td><td class="left">依靠 <code>assign</code> 连续赋值或模块端口驱动，不能在 <code>always/initial</code> 内赋值。</td><td class="left">必须在 <code>always</code> 或 <code>initial</code> 过程块内赋值。</td></tr>
+              <tr><td><strong>输出特点</strong></td><td class="left">输出紧跟输入变化，需持续驱动。</td><td class="left">保持上次赋值直到下次更新，默认初始值为 <code>x</code>（wire 无驱动时为高阻/不定态）。</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        id: "q11", type: "论述题", score: "15分",
+        title: "按键消抖的状态机（tick）与计数器两种方式的工作原理",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>方式一：基于 tick 的有限状态机消抖</strong><br/>
+              计时器每 <strong>10ms</strong> 产生一个滴答使能信号 <code>tick</code>（毫秒级信号），FSM 利用该信号检测按键是否稳定。当连续出现<strong>三次 <code>tick == 1</code> 且按键值 <code>sw == 1</code></strong>（经历 <code>wait1_1 → wait1_2 → wait1_3 → one</code>）时，即可确保按键稳定高电平超过 20ms，从而切换输出为 1；低电平稳定（<code>wait0_1 → wait0_2 → wait0_3 → zero</code>）同理。</li>
+            <li><strong>方式二：简单计数器 + 边沿检测消抖</strong><br/>
+              按键机械抖动时间一般为 5~20ms。利用边沿检测模块检测按键电平跳变（<code>sw_edge</code>）：一旦检测到跳变就将计数器清零（<code>cnt &lt;= 0</code>）重新计时；若持续 20ms（<code>cnt == M - 1</code>）内再无跳变，说明抖动已结束、电平稳定，此时才将 <code>sw</code> 锁存输出到 <code>out</code>。</li>
+          </ul>`
+      },
+      {
+        id: "q12", type: "分析题", score: "15分",
+        title: "分析下列双 always 块代码能否进行综合，说明原因及改法",
+        prompt: `<pre><code>output reg y;
+input a, b, clear;
+...
+always @*
+  if (clear) y = 1'b0;
+always @*
+  y = a &amp; b;</code></pre>`,
+        answer: `
+          <p><strong>结论：不能进行综合！</strong></p>
+          <ul class="clean-list">
+            <li><strong>原因</strong>：尽管该代码语法正确、可以仿真，但在两个不同的 <code>always</code> 块中同时对同一个变量 <code>y</code> 赋值，构成了<strong>多驱动（Multiple Drivers）</strong>——意味着 <code>y</code> 同时是两块独立电路的输出。现实中没有物理电路能支持同一根信号线被两个输出端同时驱动更新，因此无法综合。（此外第一个块还缺少 <code>else</code> 分支，易引起锁存器语义问题。）</li>
+            <li><strong>正确改法</strong>：必须把对 <code>y</code> 的所有赋值逻辑合并写入<strong>同一个 <code>always</code> 块</strong>中：
+              <pre><code>always @* begin
+  if (clear) y = 1'b0;
+  else       y = a &amp; b;
+end</code></pre>
+            </li>
+          </ul>`
+      },
+      {
+        id: "q13", type: "分析题", score: "15分",
+        title: "数码管扫描电路（sseg_scan_display）的逻辑框图及各模块作用",
+        answer: `
+          <div class="diagram-box">${SVG_SSEG}<div class="diagram-caption">图：sseg_scan_display 数码管动态扫描电路逻辑框图</div></div>
+          <ul class="clean-list">
+            <li><strong>输入信号</strong>：<code>clk</code>、<code>rstn</code> 为时钟与复位；<code>hex0~hex7</code>（每组 4 位）是 8 个数码管要显示的十六进制数据；<code>[7:0] dp_in</code> 控制 8 个小数点；<code>[7:0] sseg_select</code> 用于人为控制哪几个数码管允许点亮（与位选信号相或后输出给 <code>an</code>，避免用不上 8 位时多余位乱亮）。</li>
+            <li><strong>计数器</strong>：对系统时钟分频计数，取其<strong>高三位</strong>作为扫描选择判断信号（000~111 循环），实现快速轮流扫描。</li>
+            <li><strong>选择电路（多路选择器）</strong>：根据计数器高三位，每次选通对应的位选 <code>[7:0] an</code>、对应的小数点 <code>dp</code>，以及对应的 4 位待显示数据 <code>hex_i</code> 送往译码电路。</li>
+            <li><strong>译码电路</strong>：将选出的 4 位二进制数译码为 7 段数码管段选信号 <code>[6:0] sseg</code>。</li>
+          </ul>`
+      },
+      {
+        id: "q14", type: "分析题", score: "15分",
+        title: "代码排错：判断下列模块哪里有问题",
+        prompt: `<pre><code>module test(input clk, rst, output reg [3:0] cnt);
+  input clk, rst;
+  reg [3:0] cnt;
+  always @(posedge clk) begin
+    if (!rst) cnt = 4'b0000;
+    else      cnt = 4'b0001;
+  end
+endmodule</code></pre>`,
+        answer: `
+          <ul class="clean-list">
+            <li><strong>主要错误（必答）</strong>：<strong>重复定义端口/变量</strong>！模块采用了 ANSI-C 风格端口列表，已经在括号内声明了 <code>input clk, rst</code> 和 <code>output reg [3:0] cnt</code>，模块内部又重复声明了一次 <code>input clk, rst;</code> 和 <code>reg [3:0] cnt;</code>，编译会报错。</li>
+            <li><strong>加分规范点</strong>：在时序逻辑 <code>always @(posedge clk)</code> 块内应推荐使用<strong>非阻塞赋值 <code>&lt;=</code></strong> 而不是阻塞赋值 <code>=</code>。</li>
+          </ul>`
+      },
+      {
+        id: "q15", type: "分析题", score: "15分",
+        title: "仿真分析：① 仿真文件改成 8 位但综合后计数器仍为 4 位的原因；② testbench 没写 initial 块导致 clk/rst/out 全为不定态 x 的原因",
+        prompt: `<pre><code>// testbench.v 片段（无 initial 块）
+module tb_test;
+  reg clk, rst;
+  wire [3:0] out;
+  test u_test(.clk(clk), .rst(rst), .out(out));
+endmodule</code></pre>`,
+        answer: `
+          <ul class="clean-list">
+            <li><strong>问题①原因</strong>：仿真文件（testbench）只是用于提供测试激励的平台，将其中信号位宽改为 8 位仅仅改变了仿真侧的测试连线位宽，<strong>无权也无法修改被测设计文件（DUT）内部的硬件结构</strong>，综合工具只综合设计文件，因此计数器依然是 4 位。</li>
+            <li><strong>问题②原因</strong>：在 Verilog 中 <code>reg</code> 变量默认初始值为不定态 <code>x</code>。该 testbench 中<strong>没有使用 <code>initial begin ... end</code> 语句给 <code>clk</code>、<code>rst</code> 赋初值及产生激励</strong>，输入端无有效驱动，导致 <code>clk</code>、<code>rst</code> 始终为 <code>x</code>，复位和时钟边沿都无法触发，输出 <code>out</code> 也一直为不定态 <code>x</code>。</li>
+          </ul>`
+      },
+      {
+        id: "q16", type: "编程设计题", score: "编程",
+        title: "8-3 优先编码器（Prio_Encoder）与 4-1 优先编码器代码编写",
+        prompt: `
+          <table class="data-table">
+            <thead><tr><th>输入 in[7:0] (y7..y0 对应高位到低位)</th><th>输出 y[2:0]</th></tr></thead>
+            <tbody>
+              <tr><td>8'b1???_????</td><td>3'b111</td></tr>
+              <tr><td>8'b01??_????</td><td>3'b110</td></tr>
+              <tr><td>8'b001?_????</td><td>3'b101</td></tr>
+              <tr><td>8'b0001_????</td><td>3'b100</td></tr>
+              <tr><td>8'b0000_1???</td><td>3'b011</td></tr>
+              <tr><td>8'b0000_01??</td><td>3'b010</td></tr>
+              <tr><td>8'b0000_001?</td><td>3'b001</td></tr>
+              <tr><td>8'b0000_0001</td><td>3'b000</td></tr>
+            </tbody>
+          </table>`,
+        answer: `
+          <p><strong>1）8-3 优先编码器（使用 <code>casex</code>）：</strong></p>
+          <pre><code>module Prio_Encoder(in, y);
+  input [7:0] in;
+  output reg [2:0] y;
+  always @* begin
+    casex (in)
+      8'b1???_????: y = 3'b111;
+      8'b01??_????: y = 3'b110;
+      8'b001?_????: y = 3'b101;
+      8'b0001_????: y = 3'b100;
+      8'b0000_1???: y = 3'b011;
+      8'b0000_01??: y = 3'b010;
+      8'b0000_001?: y = 3'b001;
+      8'b0000_0001: y = 3'b000;
+      default:      y = 3'b000; // 加上 default 防止生成锁存器
+    endcase
+  end
+endmodule</code></pre>
+          <p><strong>2）4 输入优先编码器（表 3.1，使用 <code>if-else if</code>）：</strong></p>
+          <pre><code>module Prio_encoder(
+  input [3:0] r,
+  output reg [2:0] y
+);
+  always @* begin
+    if (r[3])      y = 3'b100;
+    else if (r[2]) y = 3'b011;
+    else if (r[1]) y = 3'b010;
+    else if (r[0]) y = 3'b001;
+    else           y = 3'b000;
+  end
+endmodule</code></pre>`
+      },
+      {
+        id: "q17", type: "编程设计题", score: "编程",
+        title: "边沿检测模块（edge_test）代码设计",
+        answer: `
+          <p><strong>核心思想</strong>：用触发器将输入信号 <code>a</code> 打一拍得到 <code>a_dly</code>，再与当前 <code>a</code> 做组合逻辑运算。</p>
+          <pre><code>module edge_test(
+  input  sys_clk,
+  input  sys_rst_n,
+  input  a,
+  output a_posedge,
+  output a_negedge,
+  output a_edge
+);
+  reg a_dly;
+  always @(posedge sys_clk or negedge sys_rst_n) begin
+    if (!sys_rst_n)
+      a_dly &lt;= 1'b0;
+    else
+      a_dly &lt;= a;
+  end
+
+  assign a_posedge =  a &amp; ~a_dly; // 上升沿：现1、前0
+  assign a_negedge = ~a &amp;  a_dly; // 下降沿：现0、前1
+  assign a_edge    =  a ^  a_dly; // 双边沿：前后不同（异或）
+endmodule</code></pre>`
+      },
+      {
+        id: "q18", type: "编程设计题", score: "设计",
+        title: "Mealy 型“1101”序列检测器（不允许重叠）框图与代码设计",
+        answer: `
+          <div class="diagram-box">${SVG_MEALY}<div class="diagram-caption">图：Mealy 型状态机框图（输入直接影响 C2 输出）</div></div>
+          <p><strong>三段式代码（<code>assign</code> 输出版 / <code>always @*</code> 输出版二选一）：</strong></p>
+          <pre><code>module Seq_det_mealy(
+  input  clk, rstn, din,
+  output y
+);
+  // 4个状态：s0(初始), s1(收到1), s2(收到11), s3(收到110)
+  localparam [1:0] s0 = 2'b00,
+                   s1 = 2'b01,
+                   s2 = 2'b10,
+                   s3 = 2'b11;
+  reg [1:0] cs, nst;
+
+  // 第一段：状态寄存器（时序逻辑）
+  always @(posedge clk)
+    if (!rstn) cs &lt;= s0;
+    else       cs &lt;= nst;
+
+  // 第二段：C1 次态组合逻辑（不允许重叠：s3无论输入什么都回 s0）
+  always @* begin
+    case (cs)
+      s0: if (din) nst = s1; else nst = s0;
+      s1: if (din) nst = s2; else nst = s0;
+      s2: if (din) nst = s2; else nst = s3;
+      s3:          nst = s0;
+      default:     nst = s0;
+    endcase
+  end
+
+  // 第三段：C2 输出逻辑（Mealy 型：由现态 s3 且当前输入 din==1 共同决定）
+  assign y = (cs == s3) &amp;&amp; (din == 1'b1);
+endmodule</code></pre>
+          <div class="tip-box"><strong>易错对比：</strong>如果题目要求<strong>“允许重叠”</strong>，只需把 <code>s3</code> 分支改为 <code>if (din) nst = s1; else nst = s0;</code>；本题<strong>不允许重叠</strong>，所以 <code>s3</code> 直接 <code>nst = s0</code>！</div>`
+      },
+      {
+        id: "q19", type: "编程设计题", score: "编程",
+        title: "时钟频率为 10Hz，每 5s 产生 1s 高脉冲的设计文件与 Testbench",
+        answer: `
+          <p><strong>计算思路</strong>：时钟 10Hz → 周期 0.1s；每 5s 共需 <code>5 / 0.1 = 50</code> 个时钟周期（<code>cnt</code> 计 0~49，需 6 位宽 <code>[5:0]</code>）；其中 1s 高脉冲占 10 个周期（如 <code>cnt &gt;= 40</code> 时输出 1）。</p>
+          <pre><code>// 设计文件 test_pulse.v
+module test_pulse(
+  input  clk,    // 10Hz 时钟，周期 0.1s
+  input  rst_n,  // 低电平复位
+  output reg out
+);
+  reg [5:0] cnt; // 0~49 共 50 个周期 (5s)
+
+  always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+      cnt &lt;= 6'd0;
+      out &lt;= 1'b0;
+    end else begin
+      if (cnt == 6'd49) cnt &lt;= 6'd0;
+      else              cnt &lt;= cnt + 6'd1;
+
+      if (cnt &gt;= 6'd40) out &lt;= 1'b1; // 40~49 共 10 周期 = 1s
+      else              out &lt;= 1'b0;
+    end
+  end
+endmodule</code></pre>
+          <pre><code>// 测试文件 tb_pulse.v（假设单位 1ms）
+` + "`timescale 1ms/1ms" + `
+module tb_pulse;
+  reg clk, rst_n;
+  wire out;
+
+  test_pulse u_test_pulse(.clk(clk), .rst_n(rst_n), .out(out));
+
+  // 10Hz -> 周期 100ms，每 50ms 翻转一次
+  initial begin
+    clk = 1'b0;
+    forever #50 clk = ~clk;
+  end
+
+  initial begin
+    rst_n = 1'b0;
+    #100 rst_n = 1'b1;
+    #6000 $finish; // 仿真 6s
+  end
+endmodule</code></pre>`
+      },
+      {
+        id: "q20", type: "编程设计题", score: "设计",
+        title: "串口发送器（uart_tx）框图、uart_tx_en / uart_tx_busy 作用及核心发送逻辑",
+        answer: `
+          <div class="diagram-box">${SVG_UART_TX_BLOCK}<div class="diagram-caption">图：串口发送模块 uart_tx 接口框图</div></div>
+          <ul class="clean-list">
+            <li><strong><code>uart_tx_en</code>（发送使能信号，输入）</strong>：当其为高电平时，启动一次串口发送——将输入的 8 位并行数据 <code>uart_tx_data</code> 锁存进发送寄存器 <code>tx_data_t</code>，并拉高 <code>uart_tx_busy</code>。</li>
+            <li><strong><code>uart_tx_busy</code>（发送忙标志，输出）</strong>：高电平表示当前正在发送一帧数据（通知外部暂勿覆盖新数据），并使能波特率计数器 <code>baud_cnt</code> 和位计数器 <code>tx_cnt</code>；当发送完停止位（<code>tx_cnt == 4'd9</code>）后拉低，表示空闲可接收下一字节。</li>
+          </ul>
+          <pre><code>// 核心发送逻辑：根据 tx_cnt (0~9) 给 uart_txd 赋值
+always @(posedge clk or negedge rst_n) begin
+  if (!rst_n)
+    uart_txd &lt;= 1'b1;
+  else if (uart_tx_busy) begin
+    case (tx_cnt)
+      4'd0 : uart_txd &lt;= 1'b0;         // 起始位
+      4'd1 : uart_txd &lt;= tx_data_t[0]; // 数据位 LSB
+      4'd2 : uart_txd &lt;= tx_data_t[1];
+      4'd3 : uart_txd &lt;= tx_data_t[2];
+      4'd4 : uart_txd &lt;= tx_data_t[3];
+      4'd5 : uart_txd &lt;= tx_data_t[4];
+      4'd6 : uart_txd &lt;= tx_data_t[5];
+      4'd7 : uart_txd &lt;= tx_data_t[6];
+      4'd8 : uart_txd &lt;= tx_data_t[7]; // 数据位 MSB
+      4'd9 : uart_txd &lt;= 1'b1;         // 停止位
+      default : uart_txd &lt;= 1'b1;
+    endcase
+  end else
+    uart_txd &lt;= 1'b1;                  // 空闲高电平
+end</code></pre>`
+      },
+      {
+        id: "q21", type: "简答题", score: "12分",
+        title: "建立时间（Tsu）、保持时间（Th）的定义、最大时钟频率 fmax 公式及违例修复措施",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>建立时间（Setup Time, <code>Tsu</code>）</strong>：时钟有效沿到来<strong>之前</strong>，输入数据 D 必须保持稳定的最短时间。</li>
+            <li><strong>保持时间（Hold Time, <code>Th</code>）</strong>：时钟有效沿到来<strong>之后</strong>，输入数据 D 仍须继续保持稳定的最短时间。</li>
+            <li><strong>建立时间约束与最高频率</strong>：<code>Tclk + Tskew ≥ Tco + Tcomb_max + Tsu</code>，故 <strong><code>fmax = 1 / (Tco + Tcomb_max + Tsu - Tskew)</code></strong>。若发生 Setup 违例：通过<strong>插入流水线寄存器（Pipeline）</strong>拆短关键组合路径、优化逻辑级数或降低系统时钟频率。</li>
+            <li><strong>保持时间约束</strong>：<code>Tco + Tcomb_min ≥ Th + Tskew</code>（<strong>与时钟频率无关！</strong>）。若发生 Hold 违例：<strong>降频无效</strong>，必须在最短路径插入缓冲器（Buffer）增加延迟或减小 <code>Tskew</code>。</li>
+          </ul>`
+      },
+      {
+        id: "q22", type: "简答题", score: "12分",
+        title: "什么是亚稳态（Metastability）？单比特与多比特跨时钟域（CDC）如何正确处理？",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>亚稳态定义</strong>：当异步信号在触发器的建立/保持时间窗口内发生跳变时，输出 Q 停留在 0 与 1 之间的非稳定中间电平并震荡，经随机时间才稳定到 0 或 1，极易引发系统逻辑错乱。</li>
+            <li><strong>单比特慢→快跨时钟域</strong>：采用<strong>两级 D 触发器同步器（打两拍）</strong>：<code>d1 &lt;= async_in; d2 &lt;= d1;</code>，可将亚稳态传播概率降至工程可忽略水平（MTBF 提升至数百年）。</li>
+            <li><strong>多比特跨时钟域</strong>：绝不能直接每比特各自打两拍（各路延迟差异会采到错乱中间值）。顺序计数指针采用<strong>格雷码（相邻仅 1 位跳变）</strong>后再打两拍；大数据流使用<strong>异步 FIFO</strong> 或握手协议（Req/Ack）。</li>
+          </ul>`
+      },
+      {
+        id: "q23", type: "论述题", score: "15分",
+        title: "对比同步复位、异步复位与“异步复位、同步释放”的优缺点并写出核心 Verilog 代码",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>同步复位（<code>always @(posedge clk) if(!rst_n)...</code>）</strong>：完全同步、抗复位线毛刺能力强；缺点是复位脉宽必须大于 1 个时钟周期，且无时钟时无法复位。</li>
+            <li><strong>异步复位（<code>always @(posedge clk or negedge rst_n)</code>）</strong>：不依赖时钟、响应即时、节省组合逻辑；缺点是<strong>复位撤离瞬间</strong>若落在时钟沿窗口内易产生亚稳态（Recovery/Removal 违例）。</li>
+            <li><strong>异步复位、同步释放（工程黄金方案）</strong>：按下立即异步复位，撤离时用两级触发器把释放边沿同步到全局时钟沿：</li>
+          </ul>
+          <pre><code>reg rst_r1, rst_sync_n;
+always @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        rst_r1     &lt;= 1'b0;
+        rst_sync_n &lt;= 1'b0;
+    end else begin
+        rst_r1     &lt;= 1'b1;
+        rst_sync_n &lt;= rst_r1; // 释放边沿严格对齐 posedge clk
+    end
+end</code></pre>`
+      },
+      {
+        id: "q24", type: "分析题", score: "15分",
+        title: "分析两级打拍电路误用阻塞赋值（=）的后果，并对比状态机二进制编码与独热码（One-Hot）",
+        prompt: `<pre><code>always @(posedge clk) begin
+    a = din;
+    b = a;   // 错误地使用了阻塞赋值 "="
+end</code></pre>`,
+        answer: `
+          <p><strong>1）阻塞赋值误用后果分析：</strong></p>
+          <ul class="clean-list">
+            <li>因为 <code>=</code> 顺序立即生效，时钟沿到来时 <code>a</code> 立刻获得 <code>din</code>，紧接着 <code>b = a</code> 也直接拿到了本拍的 <code>din</code>；综合工具会把原想实现的两级触发器移位链化简合并为<strong>同一拍采样的单级触发器</strong>（<code>a</code> 与 <code>b</code> 波形完全重合！）。</li>
+            <li><strong>正确改法</strong>：时序块内一律改为非阻塞赋值 <code>a &lt;= din; b &lt;= a;</code>，确保右侧并行读取旧值，综合为两级串联 D 触发器。</li>
+          </ul>
+          <p><strong>2）状态编码对比（FPGA 选型）：</strong></p>
+          <ul class="clean-list">
+            <li><strong>二进制编码（Binary）</strong>：N 个状态只需 <code>ceil(log2 N)</code> 个 FF，节省触发器但次态/输出译码组合逻辑深；</li>
+            <li><strong>独热码（One-Hot）</strong>：N 个状态用 N 个 FF（每态仅 1 位为 1），状态译码只需判单比特、组合延迟极短、速度最快，<strong>最契合触发器资源丰富的 FPGA！</strong></li>
+          </ul>`
+      },
+      {
+        id: "q25", type: "分析题", score: "15分",
+        title: "考场手写 Verilog 经典排错：找出下方 5 处严重语法与综合错误并逐一改正",
+        prompt: `<pre><code>module 4_led #(parameter M = 10^7)(
+    input clk, rst_n, ctrl,
+    output [15:0] led
+);
+    wire edge;
+    edge_detect edge(.clk(clk), .rst_n(rst_n), .a(ctrl), .a_edge(edge));
+    always @(posedge clk or negedge rst_n) begin
+        if (rst_n!) led = 16'hFFFE;
+        else led &lt;= {led[14:0], led[15]};
+    end
+endmodule;</code></pre>`,
+        answer: `
+          <ol class="clean-list">
+            <li><strong>非法模块名</strong>：<code>4_led</code> 以数字开头非法 → 改为 <code>led_4</code>。</li>
+            <li><strong><code>10^7</code> 算术陷阱</strong>：<code>^</code> 是按位异或（<code>10^7 = 13</code>）不是乘方 → 改为 <code>10_000_000</code> 或 <code>10**7</code>。</li>
+            <li><strong>端口缺 <code>reg</code></strong>：<code>led</code> 在 <code>always</code> 块中被赋值 → 必须声明 <code>output reg [15:0] led</code>。</li>
+            <li><strong>保留关键字冲突</strong>：<code>edge</code> 是 Verilog 关键字，既不能做线网名也不能做实例名 → 改为 <code>wire ctrl_edge;</code> 与 <code>edge_detect u_edge(...)</code>。</li>
+            <li><strong>逻辑非反写 + 阻塞混用 + 多余分号</strong>：<code>if (rst_n!)</code> 改为 <code>if (!rst_n)</code>；复位行 <code>=</code> 改为 <code>&lt;=</code>；<code>endmodule</code> 结尾<strong>删除分号</strong>！</li>
+          </ol>`
+      },
+      {
+        id: "q26", type: "编程设计题", score: "15分",
+        title: "设计 4选1 多路选择器（防锁存器）与 3位数值比较器（gt / eq / lt）并写 Testbench",
+        answer: `
+          <p><strong>（完整代码与排坑详解亦收录于本网站「💻 Verilog 代码库」第 1~2 题）</strong></p>
+          <pre><code>module mux_4_1 (
+    input  wire [1:0] s,
+    input  wire       in0, in1, in2, in3,
+    output reg        out
+);
+    always @* begin
+        case (s)
+            2'b00:   out = in0;
+            2'b01:   out = in1;
+            2'b10:   out = in2;
+            default: out = in3; // 覆盖全部情况，杜绝锁存器
+        endcase
+    end
+endmodule
+
+module comparator (
+    input  wire [2:0] in1, in2,
+    output reg        gt, eq, lt
+);
+    always @* begin
+        gt = 1'b0; eq = 1'b0; lt = 1'b0; // 块首统一赋初值防 Latch！
+        if (in1 &gt; in2)      gt = 1'b1;
+        else if (in1 &lt; in2) lt = 1'b1;
+        else                eq = 1'b1;
+    end
+endmodule</code></pre>`
+      },
+      {
+        id: "q27", type: "编程设计题", score: "15分",
+        title: "设计 50MHz 下 16 位 0.5s 流水灯（复位从右向左流水，支持按键按下暂停/再按继续）",
+        answer: `
+          <p><strong>核心思路</strong>：50MHz 下 0.5s 对应 <code>M = 25_000_000</code>（位宽 26）；打拍检测按键 <code>ctrl</code> 下降沿翻转运行标志 <code>cnt_ctrl</code>；暂停时计数器与 LED 同步保持。</p>
+          <pre><code>module led_flow_ctrl #(
+    parameter M = 25_000_000, N = 26
+)(
+    input  wire        clk, rst_n, ctrl,
+    output reg  [15:0] led
+);
+    reg  ctrl_dly, cnt_ctrl;
+    reg  [N-1:0] cnt;
+    wire ctrl_negedge = ~ctrl &amp; ctrl_dly;
+
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n) ctrl_dly &lt;= 1'b1; else ctrl_dly &lt;= ctrl;
+
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n)            cnt_ctrl &lt;= 1'b1;
+        else if (ctrl_negedge) cnt_ctrl &lt;= ~cnt_ctrl;
+
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n)            cnt &lt;= 0;
+        else if (!cnt_ctrl)    cnt &lt;= cnt;
+        else if (cnt == M - 1) cnt &lt;= 0;
+        else                   cnt &lt;= cnt + 1'b1;
+
+    always @(posedge clk or negedge rst_n)
+        if (!rst_n)                       led &lt;= 16'hFFFE;
+        else if (cnt_ctrl &amp;&amp; cnt == M-1)  led &lt;= {led[14:0], led[15]};
+endmodule</code></pre>`
+      },
+      {
+        id: "q28", type: "编程设计题", score: "15分",
+        title: "设计 Moore 型三段式“1101”序列检测器（不允许重叠）并说明与 Mealy 型的差异",
+        answer: `
+          <p><strong>关键区别</strong>：Moore 型输出仅取决于现态 <code>cs</code>（无毛刺、晚一拍），需要 <strong>5 个状态（S0~S4）</strong>；注意 <code>S2</code>（已收 11）再来 1 仍停留在 <code>S2</code>！</p>
+          <pre><code>module seq_1101_moore (
+    input  wire clk, rst_n, din,
+    output wire y
+);
+    localparam [2:0] S0=3'd0, S1=3'd1, S2=3'd2, S3=3'd3, S4=3'd4;
+    reg [2:0] cs, nst;
+
+    always @(posedge clk)
+        if (!rst_n) cs &lt;= S0; else cs &lt;= nst;
+
+    always @* begin
+        nst = cs;
+        case (cs)
+            S0:      nst = din ? S1 : S0;
+            S1:      nst = din ? S2 : S0;
+            S2:      nst = din ? S2 : S3; // 111 末尾仍是 11 -> 留 S2
+            S3:      nst = din ? S4 : S0;
+            S4:      nst = din ? S1 : S0; // 不重叠；若允许重叠改为 din ? S2 : S0
+            default: nst = S0;
+        endcase
+    end
+
+    assign y = (cs == S4); // Moore 输出仅依赖现态 cs
+endmodule</code></pre>`
+      }
+    ];
+
+    /* ======================== 知识点精讲数据（16大深度专题，紧扣全部考题与代码库） ======================== */
+    const KNOWLEDGE = [
+      {
+        tag: "专题 1", badge: "badge-blue", title: "FPGA 体系结构、工作原理与 CPLD/ASIC 对比",
+        html: `
+          <div class="kp-sub">1. 什么是 FPGA？（名词拆解与本质）</div>
+          <p class="kp-desc">FPGA（Field-Programmable Gate Array，现场可编程门阵列）是一种基于 <strong>SRAM 查找表</strong>架构的数字可编程逻辑器件。</p>
+          <ul class="clean-list">
+            <li><strong>可编程</strong>：用户可按需求通过配置比特流改写内部<strong>硬件逻辑电路连接</strong>（本质区别于 CPU：CPU 硬件电路固定，编程仅改变指令流与寄存器数据，属于顺序取指执行；FPGA 编程改变门级互连，实现真正的<strong>空间硬件并行</strong>）。</li>
+            <li><strong>逻辑</strong>：处理 0/1 离散数字信号，而非连续模拟信号。</li>
+            <li><strong>器件</strong>：以标准芯片封装出厂，可作为全定制/半定制 <strong>ASIC</strong> 的试样片与原型验证平台，免流片风险且研发周期短。</li>
+          </ul>
+          <div class="kp-sub">2. 内部核心硬件资源与配置原理</div>
+          <ul class="clean-list">
+            <li><strong>四大核心资源</strong>：① <strong>CLB（可配置逻辑块）</strong>（由 <strong>LUT 查找表 + 触发器 FF + 进位链/多路选择器</strong>组成）；② <strong>可编程互连布线资源（Switch Matrix）</strong>；③ <strong>IOB（输入输出块，支持多种电平标准与三态控制）</strong>；④ <strong>嵌入式硬核</strong>（块存储器 BRAM、硬件乘法器 DSP48、锁相环 PLL/MMCM）。</li>
+            <li><strong>LUT 查找表本质</strong>：一小块 <strong>SRAM</strong>（如 6 输入 LUT 含 64 bit SRAM），把输入当作地址线，提前烧录逻辑函数的真值表，从而 1 个时钟内即可实现任意 6 变量组合逻辑；<strong>FF 触发器</strong>用于保存状态实现时序逻辑。</li>
+            <li><strong>重配置与易失性</strong>：下载 <code>.bit</code> 比特流到内部 SRAM 即可确定所有 LUT 功能与开关矩阵连线，支持<strong>无限次重编程</strong>；但 SRAM <strong>掉电易失</strong>，通常外挂一片非易失性 <strong>SPI Flash</strong> 上电自动加载配置。</li>
+            <li><strong>FPGA vs CPLD vs ASIC 速查</strong>：FPGA 基于 SRAM 查找表、细粒度、触发器丰富、掉电丢失、适合复杂时序大系统；CPLD 基于 EEPROM/Flash 乘积项、粗粒度、掉电不丢、延迟确定、适合中小规模组合逻辑胶合；ASIC 一次性流片成本极高、不可修改，但大批量单价最低、功耗最低、速度最快。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 2", badge: "badge-blue", title: "FPGA 开发 6 大核心流程及各自产出物",
+        html: `
+          <p class="kp-desc">完整工程流程顺序：<strong>需求分析 → 编写 HDL 代码 → 编译 → RTL 分析 → 功能仿真 → 综合 → 实现（翻译/映射/布局/布线） → 时序仿真 → 生成比特流与下载</strong>（15 分论述题与 12 分简答题核心！）。</p>
+          <ul class="clean-list">
+            <li><strong>① 设计输入与编译（Compile）</strong>：使用 Verilog/VHDL 或原理图描述硬件，编译检查语法错误、端口位宽匹配及基本可综合性。</li>
+            <li><strong>② RTL 分析（RTL Analysis）</strong>：① 检查设计逻辑与模块连接错误；② 生成<strong>与具体器件无关的 RTL 原理图</strong>（由基本门、多路选择器、加法器、寄存器等抽象模块组成），用于直观核对是否出现意外锁存器（Latch）或多余反馈。</li>
+            <li><strong>③ 功能仿真 / 前仿真（Behavioral Simulation）</strong>：借助 Testbench 仅验证逻辑关系是否正确，<strong>不计门延迟与线延迟</strong>，速度快，用于尽早定位算法/状态机逻辑 Bug。</li>
+            <li><strong>④ 综合（Synthesis）</strong>：根据目标 FPGA 芯片型号与约束，对 RTL 代码做布尔化简、状态机编码优化与资源共享，翻译映射为由具体工艺原语构成的<strong>门级逻辑网表（Netlist）</strong>。</li>
+            <li><strong>⑤ 实现（Implementation）</strong>：位于综合之后、比特流之前，细分四小步——<strong>翻译（Translate）→ 映射（Map，装入真实 LUT/FF）→ 布局（Place，确定每个 CLB 物理坐标）→ 布线（Route，连通芯片内部金属走线）</strong>，并依据 <code>.xdc</code> 时序/管脚约束做静态时序分析（STA）。</li>
+            <li><strong>⑥ 时序仿真 / 后仿真（Timing Simulation）</strong>：反标布局布线后的真实门延迟与布线延迟（SDF 文件），检查是否存在建立/保持时间违例与毛刺竞争。</li>
+            <li><strong>⑦ 生成比特流与下载（Bitstream &amp; Download）</strong>：打包生成 <code>.bit</code>（或烧录 Flash 用的 <code>.bin/.mcs</code>），经 JTAG 下载到 FPGA 配置 SRAM 中上板验证。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 3", badge: "badge-purple", title: "Verilog 数据类型、常量运算、位拼接与模块例化",
+        html: `
+          <div class="kp-sub">1. wire vs reg vs memory（必考对比）</div>
+          <ul class="clean-list">
+            <li><strong>wire（线网型）</strong>：代表硬件物理导线，<strong>无存储能力</strong>，输出随驱动端即时变化；默认初值高阻态 <code>z</code>；<strong>只能</strong>在 <code>assign</code> 连续赋值或作为子模块输出连线使用，绝不能在 <code>always/initial</code> 左侧赋值。</li>
+            <li><strong>reg（寄存器型）</strong>：代表过程块内的保持变量，默认初值不定态 <code>x</code>；<strong>只能</strong>在 <code>always</code> 或 <code>initial</code> 块中赋值。<strong>经典考坑：<code>reg</code> 不一定综合为硬件触发器！</strong>在 <code>always @*</code> 中综合为纯组合逻辑（或缺分支出 Latch），只有在时钟边沿 <code>always @(posedge clk)</code> 中才综合为触发器（FF）。</li>
+            <li><strong>向量 vs 存储器（Memory）</strong>：<code>reg [7:0] a;</code> 是 1 个 8 位向量寄存器，可直接 <code>a = 8'hFF;</code> 整体读写；<code>reg [7:0] mem [0:255];</code> 是 256 个 8 位单元组成的 RAM 数组，不能一条语句整体赋值，必须用下标 <code>mem[addr]</code> 逐字访问。</li>
+          </ul>
+          <div class="kp-sub">2. 常量格式、逻辑全等与极易踩坑的运算符</div>
+          <ul class="clean-list">
+            <li><strong>常量格式</strong>：<code>&lt;位宽&gt;'&lt;进制&gt;&lt;数值&gt;</code>（<code>b</code> 二进制、<code>o</code> 八进制、<code>d</code> 十进制、<code>h</code> 十六进制），可用下划线 <code>_</code> 增强可读性如 <code>16'hFF_FE</code>。</li>
+            <li><strong>逻辑相等 <code>==</code> vs 逻辑全等 <code>===</code></strong>：<code>==</code> 遇 <code>x</code> 或 <code>z</code> 返回不定态 <code>x</code>（可综合）；<code>===</code> 把 <code>x/z</code> 当普通字符严格逐位比对，结果必为 <code>1</code> 或 <code>0</code>（仅用于 Testbench 仿真）。</li>
+            <li><strong>按位与 <code>&amp;</code> vs 逻辑与 <code>&amp;&amp;</code> / 异或 <code>^</code> vs 乘方 <code>**</code></strong>：条件判断必须用 <code>&amp;&amp;</code>（单 <code>&amp;</code> 是按位与且优先级高于 <code>==</code>/<code>&gt;=</code>！）；<strong><code>10^7</code> 是按位异或等于 13，乘方必须写 <code>10**7</code>！</strong></li>
+            <li><strong>位拼接 <code>{}</code> 与位复制 <code>{N{}}</code></strong>：循环左移 <code>{led[14:0], led[15]}</code>；符号位扩展 <code>{{4{a[3]}}, a}</code>；宽向量清零 <code>{N{1'b0}}</code>。</li>
+            <li><strong>缩减（归约）运算符</strong>：单目 <code>&amp;a</code>（全 1 为 1）、<code>|a</code>（有 1 为 1）、<code>^a</code>（偶校验/奇偶生成），极大简化校验与全零判断。</li>
+          </ul>
+          <div class="kp-sub">3. 端口声明规则与参数化例化</div>
+          <ul class="clean-list">
+            <li><strong>切忌重复声明端口</strong>：Verilog-2001 头部写 <code>module m(input wire clk, output reg [3:0] cnt);</code> 后，模块体内部不可再重复写 <code>input clk; reg [3:0] cnt;</code>。</li>
+            <li><strong>顶层连接规则</strong>：子模块的 <code>output</code> 端在父模块中<strong>必须连到 <code>wire</code> 型</strong>（绝不可连 <code>reg</code>）；子模块 <code>input</code> 端在父模块可接 <code>wire</code> 或 <code>reg</code>。</li>
+            <li><strong>参数化例化标准格式</strong>：<code>模块名 #(.参数名(值)) 实例名(.子端口(信号), ...);</code>（命名关联比位置关联更安全，防错位）。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 4", badge: "badge-purple", title: "组合逻辑 vs 时序逻辑 & 阻塞(=)/非阻塞(<=)黄金法则",
+        html: `
+          <div class="kp-sub">1. 组合逻辑电路与时序逻辑电路本质对比</div>
+          <ul class="clean-list">
+            <li><strong>硬件结构</strong>：组合电路仅由门电路/LUT 组成，<strong>无存储单元、无时钟、无状态反馈</strong>；时序电路必然包含<strong>触发器（FF）</strong>保存历史状态，存在反馈回路，通常受全局时钟同步驱动。</li>
+            <li><strong>输出特性</strong>：组合电路任意时刻的稳定输出<strong>仅由当前输入决定</strong>（但输入多路不同步跳变可能产生短暂竞争冒险毛刺）；时序电路输出<strong>由当前输入与过去状态共同决定</strong>，仅在时钟有效沿统一更新。</li>
+          </ul>
+          <div class="kp-sub">2. 阻塞赋值（=）与非阻塞赋值（&lt;=）深度机理</div>
+          <ul class="clean-list">
+            <li><strong>阻塞赋值 <code>=</code></strong>：按代码顺序立即计算右侧并立刻更新左侧，后续语句读到的是<strong>新值</strong>。<strong>适用</strong>：<code>always @*</code> 组合逻辑块。</li>
+            <li><strong>非阻塞赋值 <code>&lt;=</code></strong>：在时钟边沿到来时分为两步——① 并行计算块内所有右侧（RHS）表达式（全用上一拍旧值）；② 在时间步末尾统一并行更新所有左侧（LHS）寄存器。<strong>适用</strong>：<code>always @(posedge clk)</code> 时序逻辑块。</li>
+            <li><strong>经典移位寄存器对比（必会！）</strong>：两级打拍若写 <code>a &lt;= din; b &lt;= a;</code>，综合为<strong>两级串联 D 触发器</strong>（正确延迟两拍）；若误写 <code>a = din; b = a;</code>，<code>b</code> 立刻拿到 <code>din</code>，两级触发器被合并成<strong>一级</strong>！</li>
+            <li><strong>黄金编码四不准</strong>：① 组合 <code>always @*</code> 一律用 <code>=</code>；② 时序 <code>always @(posedge clk)</code> 一律用 <code>&lt;=</code>；③ 同一个 <code>always</code> 块内严禁混用 <code>=</code> 与 <code>&lt;=</code>；④ 严禁在多个 <code>always</code> 块中给同一变量赋值！</li>
+          </ul>`
+      },
+      {
+        tag: "专题 5", badge: "badge-red", title: "可综合性、多驱动、意外锁存器（Latch）与触发器对比",
+        html: `
+          <div class="kp-sub">1. 组合逻辑三大致命错误（15 分分析排错题必考！）</div>
+          <ul class="clean-list">
+            <li><strong>① 多驱动（Multiple Drivers，不可综合！）</strong>：同一变量在两个及以上 <code>always</code> 块（或 <code>assign</code> + <code>always</code>）中被赋值。语法合法、可以仿真，但物理上两套门电路输出不能短接驱动同一导线，<strong>综合直接报错</strong>！修改：将所有对该变量的赋值合并到同一个 <code>always</code> 块中。</li>
+            <li><strong>② 敏感信号列表不完整</strong>：如 <code>always @(a) y = a &amp; b;</code> 漏写 <code>b</code>，仿真时 <code>b</code> 变化不会触发更新，而综合工具自动按 <code>a &amp; b</code> 生成与门，导致<strong>前仿真与综合网表严重不一致</strong>。规范：组合块一律写 <code>always @*</code>（或 <code>always @(*)</code>）。</li>
+            <li><strong>③ 分支或输出赋值不完整（生成意外锁存器 Latch！）</strong>：组合 <code>always @*</code> 中 <code>if</code> 缺 <code>else</code>、<code>case</code> 缺 <code>default</code>、或多输出分支漏赋某一路信号，综合器为了在未覆盖情况下“保持旧值”，被迫生成<strong>电平敏感锁存器（Latch）</strong>。解决方法：① 写全 <code>else</code> 和 <code>default</code>；② 在 <code>always @*</code> 最顶部先给所有输出赋默认值（如 <code>gt=0; eq=0; lt=0;</code>）。</li>
+          </ul>
+          <div class="kp-sub">2. 触发器（FF）vs 锁存器（Latch）核心差异与各自作用</div>
+          <ul class="clean-list">
+            <li><strong>触发方式</strong>：触发器是<strong>时钟边沿触发</strong>（仅上升沿/下降沿采样），抗输入毛刺极强、利于静态时序分析（STA）；锁存器是<strong>电平敏感透明传输</strong>，使能电平期间输入毛刺直接穿透输出，且 FPGA 的 CLB 原生只有触发器，综合 Latch 消耗更多 LUT 且时序难收敛。</li>
+            <li><strong>锁存器 4 大作用</strong>：① 数据缓存；② 协调高速主控与慢速外设不同步；③ 增强扇出驱动能力；④ 配合三态门解决同一 I/O 端口双向输入输出。</li>
+            <li><strong>寄存器 4 大作用</strong>：① 数据缓冲与打拍流水线（提高最大工作频率）；② 显示数据锁存；③ 并串 / 串并转换（如 UART/SPI）；④ 构成移位寄存器与环形/扭环形计数器。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 6", badge: "badge-green", title: "优先编码器与 case / casez / casex 全面对比",
+        html: `
+          <div class="kp-sub">1. case / casez / casex 三者精准区分</div>
+          <ul class="clean-list">
+            <li><code>case</code>：对 <code>0、1、x、z</code> 四值进行<strong>严格逐位精确匹配</strong>，最安全、最常用。</li>
+            <li><code>casez</code>：将分支表达式与条件中的 <strong><code>z</code> 和 <code>?</code></strong> 视为无关项（Don't Care），但仍严格区分 <code>x</code>（工程综合优先推荐，能暴露未初始化的 <code>x</code> 态）。</li>
+            <li><code>casex</code>：将 <strong><code>x</code>、<code>z</code> 和 <code>?</code></strong> 全部视为无关项（考试写 8-3 优先编码器常见写法，但仿真时可能掩盖不定态 <code>x</code>）。</li>
+          </ul>
+          <div class="kp-sub">2. 普通编码器 vs 优先编码器设计要点</div>
+          <ul class="clean-list">
+            <li><strong>普通编码器（8-3）</strong>：要求输入严格为独热码（仅 1 位为 1），常增加 <code>valid</code> 标志位，在 <code>default</code> 中置 <code>valid = 1'b0</code> 判非法。</li>
+            <li><strong>优先编码器两种经典写法</strong>：
+              <br/>• <strong>写法一（<code>casex</code> 查表，如 8-3）</strong>：从最高位 <code>8'b1???_????: y = 3'b111;</code> 逐级写到 <code>8'b0000_0001: y = 3'b000;</code>，自上而下顺序匹配自动实现高位优先（务必加 <code>default</code> 防 Latch！）。
+              <br/>• <strong>写法二（<code>if - else if</code> 优先级树，如 4 输入）</strong>：<code>if(r[3]) ... else if(r[2]) ... else if(r[1]) ... else if(r[0]) ... else y = 3'b000;</code>，天然综合为带优先级的级联多路选择器。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 7", badge: "badge-green", title: "边沿检测电路 & 同步/异步电路设计规范",
+        html: `
+          <div class="kp-sub">1. 边沿检测“打一拍”核心公式（必考代码 + 复用基础！）</div>
+          <p class="kp-desc">检测输入 <code>a</code> 的单周期跳变沿，本质是用 D 触发器将 <code>a</code> 延迟一拍得到 <code>a_dly</code>，再与当前拍 <code>a</code> 做组合逻辑比较：</p>
+          <ul class="clean-list">
+            <li><strong>时序打拍</strong>：<code>always @(posedge clk or negedge rst_n) if(!rst_n) a_dly &lt;= 1'b0; else a_dly &lt;= a;</code></li>
+            <li><strong>上升沿（0→1）</strong>：当前为 1 且上一拍为 0 → <code>assign a_posedge = a &amp; ~a_dly;</code></li>
+            <li><strong>下降沿（1→0）</strong>：当前为 0 且上一拍为 1 → <code>assign a_negedge = ~a &amp; a_dly;</code></li>
+            <li><strong>双边沿（任意跳变）</strong>：前后两拍不相等 → <code>assign a_edge = a ^ a_dly;</code></li>
+            <li><strong>工程进阶（外部异步信号防亚稳态）</strong>：按键等板外信号先用两级寄存器同步（<code>a_r0 &lt;= a; a_r1 &lt;= a_r0; a_r2 &lt;= a_r1;</code>），再对 <code>a_r1</code> 与 <code>a_r2</code> 做边沿检测，避免亚稳态传给组合逻辑！</li>
+          </ul>
+          <div class="kp-sub">2. 同步电路设计 vs 异步电路设计</div>
+          <ul class="clean-list">
+            <li><strong>全同步设计（FPGA 黄金准则）</strong>：全系统所有触发器共享同一全局低偏斜时钟网络，分频时<strong>不要</strong>把计数器输出直接当次级时钟 <code>posedge div_clk</code>，而应产生单周期<strong>时钟使能脉冲（Clock Enable / tick）</strong>驱动后续寄存器！</li>
+            <li><strong>异步电路缺陷</strong>：缺乏统一节拍，各路径延迟差异极易引发竞争冒险、时钟偏斜（Clock Skew）与亚稳态，且静态时序分析工具难以约束验证。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 8", badge: "badge-amber", title: "定时计数器、分频计算、移位乘法器与秒表双架构",
+        html: `
+          <div class="kp-sub">1. 定时计数器通用计算公式 &amp; 50MHz 速查表</div>
+          <ul class="clean-list">
+            <li><strong>计数值公式</strong>：<code>M = 定时时间 × 时钟频率 = 定时时间 / T_clk</code>，计数器计数范围为 <strong><code>0 ~ M - 1</code></strong>（共 <code>M</code> 拍）；位宽 <code>W</code> 满足 <strong><code>2^W ≥ M</code></strong>（即 <code>W = ceil(log2(M))</code>）。</li>
+            <li><strong>50MHz（周期 20ns）考场高频 M 值速查</strong>：
+              <code>1us → 50</code>｜<code>2us → 100</code>｜<code>1ms → 50,000</code>｜<code>10ms → 500,000</code>（20 位）｜<code>20ms → 1,000,000</code>（20 位）｜<code>0.1s → 5,000,000</code>（23 位）｜<code>0.5s → 25,000,000</code>（25 位）｜<code>1s → 50,000,000</code>（26 位）。</li>
+            <li><strong>占空比与脉冲输出</strong>：如 10Hz（0.1s）下每 5s 输出 1s 高脉冲 → 总周期 <code>50</code> 拍（0~49），高电平占 <code>10</code> 拍 → <code>if (cnt &gt;= 40) out &lt;= 1'b1; else out &lt;= 1'b0;</code>；50% 偶分频（M 为偶数）令前 <code>M/2</code> 拍低、后 <code>M/2</code> 拍高（或每计 <code>M/2 - 1</code> 翻转一次）。</li>
+          </ul>
+          <div class="kp-sub">2. 移位累加乘法器（Mult_repeat 原理）</div>
+          <p class="kp-desc">两个 <code>N</code> 位无符号数相乘最大需 <code>2*N</code> 位结果（如 8 位 × 8 位 = 16 位）。用 <code>repeat(N)</code> 遍历乘数 <code>op1</code> 的每一位：若 <code>op1[i] == 1</code>，就把被乘数左移 <code>i</code> 位累加进部分积 <code>result</code>（本质是二进制竖式乘法，面积小但若时序展开需 N 拍）。</p>
+          <div class="kp-sub">3. 00.0~99.9 秒表两种实现架构对比（15 分论述题）</div>
+          <ul class="clean-list">
+            <li><strong>方案一（单模块基准使能 + 同步级联进位）</strong>：仅用 1 个 0.1s 计数器产生单拍使能 <code>tick_01s</code>，<code>d0</code>（0.1s）满 9 触发 <code>d1</code>（1s）加 1，<code>d0=9 &amp;&amp; d1=9</code> 触发 <code>d2</code>（10s）加 1。<strong>优点</strong>：全局单时钟同步无偏斜、节省大量计数器寄存器资源、暂停 <code>go</code> 控制天然同步！</li>
+            <li><strong>方案二（多模块参数化例化 / 分频分别驱动）</strong>：分别以 <code>M、10M、100M</code> 例化 3 个独立 BCD 单元（或产生 10Hz/1Hz/0.1Hz 分频时钟驱动）。<strong>特点</strong>：模块复用度高、代码结构对称，但需要更大位宽计数器消耗更多 FF（若用分频时钟直接作次级时钟还会带来跨时钟域偏斜问题）。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 9", badge: "badge-amber", title: "有限状态机（FSM）：三段式规范、状态编码与 1101 序列检测",
+        html: `
+          <div class="kp-sub">1. FSM 五大优点与同步/异步分类</div>
+          <ul class="clean-list">
+            <li><strong>五大优点</strong>：① 高效清晰的顺序控制模型；② 易于 EDA 工具识别和自动优化；③ 状态稳定抗干扰；④ 高速运行；⑤ 高可靠性与可维护性。</li>
+            <li><strong>同步 vs 异步 FSM</strong>：同步状态机所有状态转移严格受唯一全局时钟有效沿控制；异步状态机无统一时钟，极易出现临界竞争。</li>
+          </ul>
+          <div class="kp-sub">2. 三段式标准结构 &amp; Moore vs Mealy 核心差异</div>
+          <ul class="clean-list">
+            <li><strong>第一段（时序逻辑，状态寄存器）</strong>：<code>always @(posedge clk)</code> 用 <code>&lt;=</code> 将次态 <code>nst</code> 锁存为现态 <code>cs</code>（复位回初态 <code>S0</code>）。</li>
+            <li><strong>第二段（组合逻辑 C1，次态译码）</strong>：<code>always @*</code> 由<strong>现态 <code>cs</code> + 当前输入 <code>din</code></strong> 决定次态 <code>nst</code>（开头写 <code>nst = cs;</code> 且补 <code>default: nst = S0;</code> 防锁存器与死锁）。</li>
+            <li><strong>第三段（输出逻辑 C2）</strong>：
+              <br/>• <strong>Moore 型</strong>：输出<strong>仅取决于现态 <code>cs</code></strong>（如 <code>assign y = (cs == S4);</code>）→ 输出无组合毛刺、时序干净，但比输入晚一拍、往往多 1 个状态；
+              <br/>• <strong>Mealy 型</strong>：输出取决于<strong>现态 <code>cs</code> + 当前输入 <code>din</code></strong>（如 <code>assign y = (cs == S3) &amp;&amp; din;</code>）→ 响应快一拍、状态数更少，但输入变化直接传导至输出可能产生毛刺（工程中常在第三段再加一级寄存器同步输出）。</li>
+          </ul>
+          <div class="kp-sub">3. 常见状态编码方式对比（二进制 vs 独热码 One-Hot）</div>
+          <ul class="clean-list">
+            <li><strong>二进制编码（Binary）</strong>：<code>N</code> 个状态只需 <code>ceil(log2 N)</code> 个触发器，省 FF 但次态/输出译码组合逻辑复杂，适合状态极多或 CPLD。</li>
+            <li><strong>独热码（One-Hot，如 4'b0001/0010/0100/1000）</strong>：<code>N</code> 个状态用 <code>N</code> 个触发器，每个状态仅 1 位为 1，译码只需比较单比特（速度极快、功耗毛刺小），<strong>最契合触发器丰富的 FPGA！</strong></li>
+            <li><strong>格雷码（Gray）</strong>：相邻状态仅 1 比特翻转，常用于顺序跳转或跨时钟域 FIFO 指针传递以消除多位翻转毛刺。</li>
+          </ul>
+          <div class="kp-sub">4. “1101” 序列检测关键点（重叠 vs 不重叠）</div>
+          <ul class="clean-list">
+            <li><strong>Mealy 4 状态（S0~S3）</strong>：收到 <code>11</code> 在 <code>S2</code> 若再来 <code>1</code> 仍留 <code>S2</code>；处于 <code>S3</code>（已收 <code>110</code>）且 <code>din=1</code> 时立即输出 <code>y=1</code>：<strong>不重叠回 <code>S0</code>，允许重叠回 <code>S1</code></strong>。</li>
+            <li><strong>Moore 5 状态（S0~S4）</strong>：<code>S3</code> 遇 <code>1</code> 进入 <code>S4</code> 并令 <code>y=(cs==S4)</code>；离开 <code>S4</code> 时：<strong>不重叠遇 1 去 <code>S1</code>，允许重叠遇 1 去 <code>S2</code></strong>（遇 0 均回 <code>S0</code>）。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 10", badge: "badge-red", title: "按键消抖双方案（10ms Tick 状态机 & 20ms 边沿清零计数器）",
+        html: `
+          <p class="kp-desc">机械按键触点闭合与断开瞬间存在 <strong>5~20ms 的物理弹性抖动</strong>，会造成一串高低杂波。直接接入边沿检测会把一次按键误判为十几次触发，必须经硬件消抖滤除。</p>
+          <div class="kp-sub">1. 方案一：10ms Tick + 8 状态 Mealy FSM（状态图 12 空必考！）</div>
+          <ul class="clean-list">
+            <li><strong>为何要连续采样 3 个 10ms tick？</strong>按键按下瞬间与周期性 10ms <code>m_tick</code> 相位随机（首次遇到 tick 的等待时间在 0~10ms 之间）；经过第 1 个 tick（0~10ms）→ 第 2 个 tick（10~20ms）→ 第 3 个 tick（<strong>20~30ms，必然超过 20ms 最大抖动期！</strong>）仍稳定才确认状态翻转。</li>
+            <li><strong>12 空状态转移图速记口诀</strong>：
+              <br/>• <strong>左侧（0→1 确认，<code>zero→wait1_1→wait1_2→wait1_3→one</code>）</strong>：未到 tick 自环保持 <code>sw·m_tick'</code>；到 tick 推进 <code>sw·m_tick</code>；中途抖回 0（<code>sw'</code>）立刻全盘退回 <code>zero</code>。
+              <br/>• <strong>右侧（1→0 确认，<code>one→wait0_1→wait0_2→wait0_3→zero</code>）</strong>：未到 tick 自环保持 <code>sw'·m_tick'</code>；到 tick 推进 <code>sw'·m_tick</code>；中途抖回 1（<code>sw</code>）立刻全盘退回 <code>one</code>。</li>
+          </ul>
+          <div class="kp-sub">2. 方案二：边沿检测 + 20ms 稳定计数器（代码最简洁！）</div>
+          <p class="kp-desc">例化 <code>edge_detect</code> 监测双沿信号 <code>sw_edge</code>：<strong>只要按键出现任意抖动跳变（<code>sw_edge == 1</code>），立刻把 20ms 计数器清零 <code>cnt &lt;= 0</code> 重新计时</strong>；只有持续 20ms（50MHz 计满 <code>1,000,000</code> 拍）无任何跳变，才在 <code>cnt == M - 1</code> 时将稳定的 <code>sw</code> 锁存到 <code>out &lt;= sw</code>。</p>`
+      },
+      {
+        tag: "专题 11", badge: "badge-blue", title: "数码管动态扫描（视觉暂留）& PWM 呼吸灯调制原理",
+        html: `
+          <div class="kp-sub">1. 8 位数码管动态扫描（sseg_scan_hex）</div>
+          <ul class="clean-list">
+            <li><strong>硬件省脚核心原理</strong>：静态驱动 8 位数码管需要 <code>8 × 8 = 64</code> 根 I/O；动态扫描让 8 位数码管<strong>并联共用 1 组段选线（<code>sseg[6:0] + dp</code>）</strong>，再用 8 根位选线（<code>an[7:0]</code>）轮流高速选通（整屏刷新率 ≥ 60Hz，常用 100~200Hz），利用人眼<strong>视觉暂留效应</strong>形成“8 位同时常亮”效果，I/O 骤降至 <strong>16 根</strong>！</li>
+            <li><strong>内部三大模块</strong>：① <strong>扫描计数器</strong>（取高 3 位 <code>cnt[N-1:N-3]</code> 产生 <code>000~111</code> 索引，50MHz 时通常取 <code>N=18</code>）；② <strong>8 选 1 多路选择</strong>（同步切出对应的 <code>hex_in</code>、<code>dp</code> 与 <code>an</code>）；③ <strong>7 段译码器</strong>（将 4 位 <code>0~F</code> 译成共阴/共阳段码）。</li>
+            <li><strong><code>sseg_select[7:0]</code> 掩码作用</strong>：当仅需点亮部分位（如秒表只需低 3 位）时，将低有效位选信号与 <code>sseg_select</code>（如 <code>8'b1111_1000</code>）按位或 <code>|</code>，强制拉高屏蔽多余数码管。</li>
+          </ul>
+          <div class="kp-sub">2. PWM 呼吸灯三级计数调制原理</div>
+          <ul class="clean-list">
+            <li><strong>PWM（脉冲宽度调制）本质</strong>：保持<strong>频率（周期 T）恒定</strong>，通过改变一个周期内高电平持续时间 <code>T_on</code> 的比例（<strong>占空比 D = T_on / T</strong>）来等效调节平均输出功率与 LED 亮度。</li>
+            <li><strong>三级计数器精准分工（50MHz）</strong>：① <code>cnt1</code> 计 <code>2us</code>（100 拍）；② <code>cnt2</code> 计 1000 个 2us = <strong><code>2ms</code>（500Hz 固定 PWM 周期，远超人眼闪烁阈值）</strong>；③ <code>cnt3</code> 计 1000 个 2ms = <strong><code>2s</code>（呼吸单程时长）</strong>。每过 2ms 占空比步进 0.1%，<code>inc_dec_flag</code> 每 2s 翻转一次切换 <code>cnt2 &lt;= cnt3</code>（渐亮）与 <code>cnt2 &gt;= cnt3</code>（渐暗），形成 4 秒周期丝滑呼吸！</li>
+          </ul>`
+      },
+      {
+        tag: "专题 12", badge: "badge-green", title: "Testbench 仿真机理 & UART 串行通信协议全解析",
+        html: `
+          <div class="kp-sub">1. Testbench 仿真核心考点与编写规范</div>
+          <ul class="clean-list">
+            <li><strong>激励与综合完全分离</strong>：Testbench 仅运行在仿真器中（含不可综合语句如 <code>initial</code>、<code>#10</code>、<code>$finish</code>），修改其中信号位宽绝不影响 DUT 综合后的真实硬件位宽。</li>
+            <li><strong>不定态 <code>x</code> 排查</strong>：驱动 DUT 输入的信号在 Testbench 中声明为 <code>reg</code>，默认初值为 <code>x</code>；若漏写 <code>initial</code> 赋初值与 <code>always #10 clk = ~clk;</code> 产生时钟，波形全为红线 <code>x</code>。</li>
+            <li><strong>参数重映射加速仿真</strong>：实际 1s 定时需要 5000 万拍，仿真极慢；应在 Testbench 例化 DUT 时用 <code>#(.M(10))</code> 覆写计数值，几百 ns 即可完整验证功能。</li>
+          </ul>
+          <div class="kp-sub">2. 串/并行、同步/异步通信 &amp; UART 发送全流程</div>
+          <ul class="clean-list">
+            <li><strong>并行 vs 串行</strong>：并行多线同传速率高但引脚多、抗串扰差（适短距板内总线）；串行单线逐位传引脚省、抗干扰强、成本低（适长距外设通信）。</li>
+            <li><strong>同步 vs 异步串行</strong>：同步共时钟线（如 SPI/I2C）无起止位开销、速率高；异步（UART）无时钟线，双方预先约定相同<strong>波特率（bps，如 9600/115200）</strong>，每帧靠<strong>1 位起始位（低 0）+ 5~8 位数据位（低位 LSB 先行）+ [可选校验位] + 1/1.5/2 位停止位（高 1）</strong>实现帧同步。</li>
+            <li><strong>UART 发送模块 <code>uart_tx</code> 核心计数</strong>：每个码元持续时钟拍数 <strong><code>BAUD_CNT_MAX = CLK_FREQ / UART_BPS</code></strong>（如 50MHz / 115200 ≈ 434 拍）。发送启动 <code>uart_tx_en=1</code> → 锁存字节到 <code>tx_data_t</code> 并拉高 <code>busy</code> → <code>tx_cnt</code> 计数 0~9 依次发出：<code>0 → 起始位 1'b0</code>、<code>1~8 → tx_data_t[0]~[7]</code>、<code>9 → 停止位 1'b1</code> → 空闲恢复高电平 <code>1'b1</code>。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 13", badge: "badge-blue", title: "组合逻辑全覆盖设计规范（MUX / 译码 / 编码 / 比较器）",
+        html: `
+          <div class="kp-sub">1. 组合逻辑的两种标准描述方式</div>
+          <ul class="clean-list">
+            <li><strong>数据流级（<code>assign</code> 连续赋值）</strong>：适用于简单门级、三目条件 <code>?:</code>、算术与位运算（如 2 选 1 MUX <code>assign y = sel ? b : a;</code>），左侧必须是 <code>wire</code>。</li>
+            <li><strong>行为级（<code>always @*</code> 过程块）</strong>：适用于多分支译码、编码、多路选择与比较器，左侧必须是 <code>reg</code>，块内一律用阻塞赋值 <code>=</code>。</li>
+          </ul>
+          <div class="kp-sub">2. 四大高频基础模块速览（对应「Verilog 代码库」第 1~6 题）</div>
+          <table class="data-table">
+            <thead><tr><th>电路类型</th><th>输入 → 输出</th><th>核心实现语句</th><th>防错重点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>4选1 MUX</strong></td><td><code>s[1:0], in0~3</code> → <code>out</code></td><td class="left"><code>case(s)</code> + <code>default</code></td><td class="left">模块名不以数字开头</td></tr>
+              <tr><td><strong>数值比较器</strong></td><td><code>in1, in2</code> → <code>gt, eq, lt</code></td><td class="left">块首全清零 + <code>if-else if-else</code></td><td class="left">三路输出必须全覆盖防 Latch</td></tr>
+              <tr><td><strong>3-8 译码器</strong></td><td><code>in[2:0]</code> → <code>y[7:0]</code></td><td class="left"><code>case(in)</code> 输出 8 位独热码</td><td class="left">下划线分组防数错位数</td></tr>
+              <tr><td><strong>8-3 编码器</strong></td><td><code>in[7:0]</code> → <code>y[2:0], valid</code></td><td class="left">普通用 <code>case</code>；优先用 <code>casex</code></td><td class="left">优先编码从高位 <code>1???_????</code> 写起</td></tr>
+            </tbody>
+          </table>`
+      },
+      {
+        tag: "专题 14", badge: "badge-amber", title: "静态时序分析基础（建立/保持时间、fmax 与竞争冒险）",
+        html: `
+          <div class="kp-sub">1. 建立时间（T_su）与保持时间（T_h）必考定义</div>
+          <ul class="clean-list">
+            <li><strong>建立时间 <code>T_su</code>（Setup Time）</strong>：在触发器时钟有效沿到来<strong>之前</strong>，数据输入端 D 必须保持稳定的最短时间。</li>
+            <li><strong>保持时间 <code>T_h</code>（Hold Time）</strong>：在触发器时钟有效沿到来<strong>之后</strong>，数据输入端 D 仍必须继续保持稳定的最短时间。</li>
+            <li><strong>触发器传输延迟 <code>T_co</code></strong>：时钟沿到来后，数据出现在触发器输出端 Q 所需的内部延迟。</li>
+          </ul>
+          <div class="kp-sub">2. 同步系统时序约束方程与最高时钟频率 f_max</div>
+          <ul class="clean-list">
+            <li><strong>建立时间约束（决定最高频率！）</strong>：<code>T_clk + T_skew ≥ T_co + T_comb_max + T_su</code>，因此最大工作频率 <strong><code>f_max = 1 / (T_co + T_comb_max + T_su - T_skew)</code></strong>。若发生 Setup 违例，可通过<strong>插入流水线寄存器（Pipeline）</strong>拆短组合路径 <code>T_comb_max</code> 或降低时钟频率解决！</li>
+            <li><strong>保持时间约束（与时钟频率无关！）</strong>：<code>T_co + T_comb_min ≥ T_h + T_skew</code>。若发生 Hold 违例，<strong>降频毫无作用</strong>，必须增加组合延迟（插入 Buffer）或减小始终偏斜 <code>T_skew</code>！</li>
+          </ul>
+          <div class="kp-sub">3. 组合逻辑竞争冒险（Race &amp; Hazard）与消除方法</div>
+          <ul class="clean-list">
+            <li><strong>成因</strong>：同一信号经不同门延迟路径汇合到同一门电路（如 <code>F = A + A'</code>），输入翻转瞬间产生短暂窄脉冲<strong>毛刺（Glitch）</strong>。</li>
+            <li><strong>消除 4 法</strong>：① 增加冗余乘积项（卡诺图加圈消除相邻相切）；② 输出端接入<strong>同步寄存器打一拍</strong>（FPGA 中最常用最有效！）；③ 加选通脉冲避开跳变期；④ 模拟输出端并接小滤波电容。</li>
+          </ul>`
+      },
+      {
+        tag: "专题 15", badge: "badge-red", title: "亚稳态（Metastability）、跨时钟域（CDC）与复位设计",
+        html: `
+          <div class="kp-sub">1. 什么是亚稳态？如何抑制？</div>
+          <ul class="clean-list">
+            <li><strong>定义</strong>：当异步输入信号在触发器的建立/保持时间窗口（<code>T_su + T_h</code>）内发生跳变时，触发器输出 Q 会停留在 0 与 1 之间的非稳定中间电平并震荡，经随机时间才恢复到 0 或 1，这种现象称为<strong>亚稳态</strong>。</li>
+            <li><strong>单比特慢→快跨时钟域（两级同步器打两拍）</strong>：用目的时钟域连续两级 D 触发器（<code>d1 &lt;= async_in; d2 &lt;= d1;</code>）锁存异步信号，虽不能 100% 消除物理亚稳态，但可将平均无故障时间（MTBF）提升至数百年级别，彻底阻止亚稳态扩散。</li>
+            <li><strong>多比特跨时钟域</strong>：绝不能直接每比特各自打两拍（各比特延迟不同会采到错乱中间值！）——计数指针改用<strong>格雷码</strong>（每次仅跳 1 位），大吞吐数据流使用<strong>异步 FIFO</strong> 或握手协议传递。</li>
+          </ul>
+          <div class="kp-sub">2. 同步复位 vs 异步复位 vs 异步复位同步释放</div>
+          <ul class="clean-list">
+            <li><strong>同步复位（<code>always @(posedge clk) if(!rst_n)...</code>）</strong>：抗毛刺强、完全同步；但复位脉宽必须大于 1 个时钟周期，且无时钟时无法复位。</li>
+            <li><strong>异步复位（<code>always @(posedge clk or negedge rst_n)</code>）</strong>：响应即时、不依赖时钟、节省组合资源；但复位<strong>撤离瞬间</strong>若落在时钟沿窗口内易触发亚稳态（Recovery/Removal 违例）！</li>
+            <li><strong>工程最佳实践——异步复位、同步释放</strong>：复位按下时立即异步生效；用两级触发器把复位释放边沿同步到系统时钟沿，兼得异步响应与同步撤离不亚稳的双重优点！</li>
+          </ul>`
+      },
+      {
+        tag: "专题 16", badge: "badge-purple", title: "考场手写 Verilog 十大必避语法雷区 & Testbench 速写模板",
+        html: `
+          <div class="kp-sub">1. 考场手写代码十大高频失分雷区（逐条自检！）</div>
+          <ol class="clean-list">
+            <li><strong>非法标识符</strong>：模块名/变量名<strong>不能以数字开头</strong>（<code>4_1_MUX</code> 错）、<strong>不能含减号</strong>（<code>hex-seg / edge-led</code> 错）、<strong>不能用关键字命名</strong>（如 <code>edge / reg / wire / input / output</code>）。</li>
+            <li><strong>乘方写成异或</strong>：<code>10^7</code> 是按位异或等于 13！写 50MHz 计数值直接用下划线十进制如 <code>25_000_000</code> 或 <code>10**7</code>。</li>
+            <li><strong>逻辑非反写</strong>：必须写 <code>if (!rst_n)</code>，绝不可写成 <code>if (rst_n!)</code>。</li>
+            <li><strong>赋值 <code>=</code> 与比较 <code>==</code> 混写</strong>：<code>if (flag = 1'b1)</code> 或 <code>y == 3'b000;</code> 均会导致逻辑崩溃。</li>
+            <li><strong>漏写位宽下界 <code>:0</code></strong>：向量必须写 <code>reg [N-1:0] cnt;</code>，位切片必须用冒号 <code>cnt[N-1:N-3]</code>（不能用逗号）。</li>
+            <li><strong>端口 <code>reg / wire</code> 类型错配</strong>：在 <code>always</code> 内被赋值的输出必须声明 <code>output reg</code>；在 <code>assign</code> 或例化子模块输出所连的端口必须是 <code>wire</code>！</li>
+            <li><strong>敏感列表与复位极性不匹配</strong>：低电平异步复位写 <code>@(posedge clk or negedge rst_n)</code> + <code>if (!rst_n)</code>；高电平同步复位写 <code>@(posedge clk)</code> + <code>if (rst)</code>。</li>
+            <li><strong>大小写拼写不一致</strong>：Verilog 严格区分大小写，关键字全小写（<code>module / input / output / reg / wire / always / begin / end / case / endcase / assign / endmodule</code>）。</li>
+            <li><strong><code>endmodule</code> 多加分号</strong>：<code>module ... );</code> 端口后有分号，但 <code>endmodule</code> 结尾<strong>无分号</strong>！</li>
+            <li><strong>忘防 Latch 与多驱动</strong>：组合块必加 <code>else/default</code> 或块首赋初值；同一寄存器绝不可出现在两个 <code>always</code> 块左侧！</li>
+          </ol>
+          <div class="kp-sub">2. 万能 4 步 Testbench 手写模板</div>
+          <pre><code>\`timescale 1ns/1ps
+module dut_tb;
+    reg  clk, rst_n, din;     // ① DUT 输入用 reg，输出用 wire
+    wire dout;
+
+    dut #(.M(10)) u_dut (     // ② 参数化命名例化 DUT（缩小大计数值加速仿真）
+        .clk(clk), .rst_n(rst_n), .din(din), .dout(dout)
+    );
+
+    always #10 clk = ~clk;    // ③ 产生 50MHz 时钟（半周期 10ns）
+
+    initial begin             // ④ 初始化 + 释放复位 + 施加激励 + $finish
+        clk = 0; rst_n = 0; din = 0;
+        #25 rst_n = 1;
+        #20 din = 1; #40 din = 0;
+        #200 $finish;
+    end
+endmodule</code></pre>`
+      }
+    ];
+
+    /* ======================== 19 个名词解释 ======================== */
+    const GLOSSARY = [
+      ["EDA", "电子设计自动化（Electronic Design Automation）技术"],
+      ["PLD", "可编程逻辑器件（Programmable Logic Device）"],
+      ["FPGA", "现场可编程门阵列（Field-Programmable Gate Array）"],
+      ["ASIC", "专用集成电路（Application-Specific Integrated Circuit）"],
+      ["CPLD", "复杂可编程逻辑器件（Complex Programmable Logic Device）"],
+      ["LUT", "查找表（Look-Up Table），本质为一小块 SRAM"],
+      ["CLB", "可配置逻辑块（Configurable Logic Block），核心为 LUT + 触发器"],
+      ["IOB", "输入输出块（Input/Output Block）"],
+      ["SOPC", "可编程片上系统（System on a Programmable Chip）"],
+      ["APSOC", "全可编程片上系统（All Programmable SoC）"],
+      ["HDL", "硬件描述语言（Hardware Description Language）"],
+      ["wire", "线网变量，代表硬件物理连线，无存储功能"],
+      ["reg", "寄存器变量，用于 always/initial 块内赋值"],
+      ["testbench", "测试平台，描述测试激励信号变化与测试过程的模块"],
+      ["PLL", "锁相环（Phase-Locked Loop），用于倍频/分频/移相"],
+      ["PWM", "脉冲宽度调制（Pulse Width Modulation）"],
+      ["UART", "通用异步收发器（Universal Asynchronous Receiver/Transmitter）"],
+      ["DTE", "数据终端设备（Data Terminal Equipment）"],
+      ["DCE", "数据通讯设备（Data Communications Equipment）"]
+    ];
+
+    /* ======================== 互动填空答案 ======================== */
+    const FSM_ANSWERS = [
+      "sw·m_tick'", "sw·m_tick'", "sw·m_tick'",
+      "sw·m_tick", "sw·m_tick", "sw·m_tick",
+      "sw'·m_tick", "sw'·m_tick",
+      "sw'·m_tick'", "sw'·m_tick'", "sw'·m_tick'",
+      "sw'·m_tick"
+    ];
+
+    const CODE_BLANK_RULES = {
+      mult: [
+        { id: "mult_1", accepted: ["n"], display: "N" },
+        { id: "mult_2", accepted: ["8"], display: "8" },
+        {
+          id: "mult_3",
+          accepted: [
+            ".op0(op0),.op1(op1),.mul_result(mul_result_temp)",
+            ".op0(op0),.op1(op1),.result(mul_result_temp)"
+          ],
+          display: ".op0(op0), .op1(op1), .result(mul_result_temp)"
+        }
+      ],
+      deb: [
+        { id: "deb_1", accepted: ["0", "20'd0", "20'b0", "'d0", "1'b0"], display: "0" },
+        { id: "deb_2", accepted: ["sw"], display: "sw" }
+      ],
+      uart: [
+        { id: "uart_1", accepted: ["1'b0", "0"], display: "1'b0" },
+        { id: "uart_2", accepted: ["tx_data_t[0]"], display: "tx_data_t[0]" },
+        { id: "uart_3", accepted: ["tx_data_t[7]"], display: "tx_data_t[7]" },
+        { id: "uart_4", accepted: ["1'b1", "1"], display: "1'b1" },
+        { id: "uart_5", accepted: ["1'b1", "1"], display: "1'b1" }
+      ]
+    };
+
+    /* ======================== 15 道考前易错速测 ======================== */
+    const QUIZ_DATA = [
+      {
+        q: "1. 下列关于 FPGA 查找表（LUT）的说法正确的是？",
+        opts: ["A. 本质是一小块 SRAM，存放真值表以实现组合逻辑", "B. 只能实现时序逻辑", "C. 断电后配置数据永久保存不丢失", "D. 只能编程一次，不可修改"],
+        ans: 0, exp: "LUT 本质是一小块 SRAM，用来存放真值表实现任意组合逻辑；触发器负责时序逻辑；基于 SRAM 的 FPGA 断电后配置丢失，支持无限次重配。"
+      },
+      {
+        q: "2. 两个独立的 always @* 块中同时对同一个 reg 变量 y 赋值，结果是？",
+        opts: ["A. 语法报错，无法仿真", "B. 语法正确且可以正常综合", "C. 语法正确可仿真，但构成多驱动无法综合", "D. 自动合并成一个触发器"],
+        ans: 2, exp: "多驱动（Multiple Drivers）在语法上合法可仿真，但没有对应物理电路，无法综合；必须合并到同一个 always 块中。"
+      },
+      {
+        q: "3. 组合逻辑 always @* 块中缺少 else 或 default 分支，综合时容易产生什么？",
+        opts: ["A. 触发器（Flip-Flop）", "B. 意外的锁存器（Latch）", "C. 锁相环（PLL）", "D. 三态缓冲器"],
+        ans: 1, exp: "不完整分支导致变量未赋值时需保持原值，综合器会生成电平敏感的锁存器（Latch）。"
+      },
+      {
+        q: "4. 关于 Moore 型状态机与 Mealy 型状态机的核心区别，正确的是？",
+        opts: ["A. Moore 型没有状态寄存器", "B. Moore 型输出仅取决于现态；Mealy 型输出取决于现态和当前输入", "C. Mealy 型不需要时钟信号", "D. Moore 型比 Mealy 型响应快一个时钟周期"],
+        ans: 1, exp: "Moore 型 C2 仅接收现态 s(t)；Mealy 型 C2 同时接收现态 s(t) 与当前输入 x(t)。"
+      },
+      {
+        q: "5. 在 UART 异步串行通信中，线路空闲、起始位、停止位的电平依次是？",
+        opts: ["A. 低、高、低", "B. 高、低、高", "C. 低、低、高", "D. 高、高、低"],
+        ans: 1, exp: "空闲保持高电平 1；起始位拉低为 0（1 个波特率周期）；停止位拉高为 1（1/1.5/2 位）。"
+      },
+      {
+        q: "6. UART 数据位传输的先后顺序通常是？",
+        opts: ["A. 高位先行（MSB → LSB）", "B. 低位先行（LSB → MSB）", "C. 随机顺序", "D. 先传校验位再传起始位"],
+        ans: 1, exp: "UART 标准数据位低位先行：tx_cnt=1 发 tx_data_t[0]（LSB），tx_cnt=8 发 tx_data_t[7]（MSB）。"
+      },
+      {
+        q: "7. 逻辑相等（==）与逻辑全等（===）比较 4'b10x1 与 4'b10x1 的结果分别是？",
+        opts: ["A. 1 和 1", "B. 0 和 1", "C. x 和 1", "D. x 和 0"],
+        ans: 2, exp: "== 遇到 x/z 会返回不定态 x；=== 会把 x/z 也作为普通状态严格比对，两者完全相同故返回 1。"
+      },
+      {
+        q: "8. 边沿检测中，a_dly 为输入 a 延迟一拍的信号，上升沿、下降沿、双沿表达式依次是？",
+        opts: [
+          "A. a & ~a_dly，~a & a_dly，a ^ a_dly",
+          "B. ~a & a_dly，a & ~a_dly，a | a_dly",
+          "C. a & a_dly，~a & ~a_dly，a ^ a_dly",
+          "D. a ^ a_dly，a & ~a_dly，~a & a_dly"
+        ],
+        ans: 0, exp: "上升沿为现 1 前 0（a & ~a_dly）；下降沿为现 0 前 1（~a & a_dly）；双沿为前后不同（a ^ a_dly）。"
+      },
+      {
+        q: "9. 下列关于 FPGA 开发中“综合（Synthesis）”与“实现（Implementation）”的说法正确的是？",
+        opts: [
+          "A. 综合在实现之后",
+          "B. 综合生成门级逻辑网表，实现完成映射与布局布线到具体硬件资源",
+          "C. 实现只检查语法错误",
+          "D. 综合直接生成 .bit 比特流下载"
+        ],
+        ans: 1, exp: "流程为：编译 → RTL 分析 → 综合（门级网表） → 实现（翻译/映射/布局布线） → 生成比特流下载。"
+      },
+      {
+        q: "10. 关于阻塞赋值（=）与非阻塞赋值（<=）的使用规范，正确的是？",
+        opts: [
+          "A. 组合逻辑推荐 <=，时序逻辑推荐 =",
+          "B. 组合逻辑推荐 =，时序逻辑推荐 <=",
+          "C. 两者在综合结果上完全一样",
+          "D. assign 语句里必须用 <="
+        ],
+        ans: 1, exp: "组合逻辑 always 块使用阻塞赋值 =，时序逻辑 always @(posedge clk) 使用非阻塞赋值 <=。"
+      },
+      {
+        q: "11. 在基于 tick 的按键消抖状态机中，若 tick 周期为 10ms，为何需要连续检测三次 tick=1？",
+        opts: [
+          "A. 仅检测一次就超过 20ms",
+          "B. 连续三次采样到高电平可确保稳定持续时间超过 20ms（滤除 5~20ms 抖动）",
+          "C. 计数器最大只能数到 3",
+          "D. 防止按键电压过高"
+        ],
+        ans: 1, exp: "首次遇到 tick 的时刻不确定（0~10ms），因此需要经过三个 tick 间隔才能确保稳定时间必然超过 20ms。"
+      },
+      {
+        q: "12. 仿真文件中把测试信号位宽从 4 位改成 8 位，综合后计数器依然是 4 位，原因是？",
+        opts: [
+          "A. 综合工具出 Bug 了",
+          "B. testbench 仅提供仿真激励连线，无权修改 DUT 内部硬件结构",
+          "C. FPGA 不支持 8 位计数器",
+          "D. 需要重启软件"
+        ],
+        ans: 1, exp: "综合只针对设计文件（DUT），testbench 不参与综合。"
+      },
+      {
+        q: "13. Testbench 中未编写 initial 块给 clk、rst 赋初值，波形中 clk、rst、out 均显示为？",
+        opts: ["A. 全 0", "B. 全 1", "C. 不定态 x", "D. 随机跳变"],
+        ans: 2, exp: "reg 默认初始值为 x，无 initial 激励驱动则一直保持不定态 x。"
+      },
+      {
+        q: "14. 时钟频率 10Hz，要求每 5s 产生 1s 高脉冲，计数器需要计数多少个周期（0 到多少）？",
+        opts: ["A. 10 个周期（0~9）", "B. 50 个周期（0~49）", "C. 100 个周期（0~99）", "D. 5 个周期（0~4）"],
+        ans: 1, exp: "10Hz 周期为 0.1s，5s = 50 × 0.1s，所以计数 0~49 共 50 个周期，其中 1s 占 10 个周期。"
+      },
+      {
+        q: "15. 在 Mealy 型“1101”序列检测器（不允许重叠）中，处于状态 s3（已收到 110）时，次态 nst 应为？",
+        opts: ["A. 无论 din 为何，nst = s0", "B. 若 din=1 则 nst = s1，否则 s0", "C. 永远停留在 s3", "D. 跳转到 s2"],
+        ans: 0, exp: "题目要求不允许重叠，检测到 1101 输出 1 后，最后一个 1 不能复用为下一序列的开头，因此 s3 统一回到 s0。"
+      },
+      {
+        q: "16. 在 Verilog 代码中写 parameter M = 10^7; 实际得到的数值 M 等于多少？",
+        opts: ["A. 10,000,000", "B. 70", "C. 13（按位异或结果）", "D. 1000"],
+        ans: 2, exp: "Verilog 中 ^ 是按位异或运算符（4'b1010 ^ 4'b0111 = 4'b1101 = 13）！乘方必须使用 **（如 10**7）或直接写 10_000_000。"
+      },
+      {
+        q: "17. 下列 Verilog 标识符或语句中，语法完全合法的是？",
+        opts: ["A. module 4_1_mux(...);", "B. module hex-seg(...);", "C. wire edge;", "D. module mux_4_1(...);"],
+        ans: 3, exp: "标识符不能以数字开头（A错）、不能含连字符减号（B错）、不能用 Verilog 保留关键字 edge（C错）。"
+      },
+      {
+        q: "18. 关于 casez 与 casex 语句的区别，下列说法正确的是？",
+        opts: [
+          "A. casez 仅把 z 和 ? 当作无关项；casex 把 x、z 和 ? 均当作无关项",
+          "B. casez 把 x 和 ? 当作无关项；casex 只把 z 当作无关项",
+          "C. 两者完全等价，无任何区别",
+          "D. 两者都不能用于组合逻辑 always 块"
+        ],
+        ans: 0, exp: "casez 忽略 z/?，保留对不定态 x 的敏感度，工程综合更安全；casex 会把 x/z/? 全视为无关项。"
+      },
+      {
+        q: "19. 同步数字电路发生保持时间（Hold Time）违例时，下列哪种措施是有效的？",
+        opts: [
+          "A. 降低系统时钟频率",
+          "B. 在最短数据路径上插入缓冲器（Buffer）适当增加延迟或减小 Clock Skew",
+          "C. 提高系统时钟频率",
+          "D. 把 reg 改成 wire"
+        ],
+        ans: 1, exp: "保持时间约束 Tco + Tcomb_min >= Th + Tskew 与时钟周期 Tclk 完全无关，降频毫无作用，必须增大最短组合路径延迟或减小偏斜。"
+      },
+      {
+        q: "20. 在触发器资源极为丰富的 FPGA 器件中，有限状态机（FSM）最常推荐采用哪种状态编码以获得最快译码速度？",
+        opts: ["A. 独热码（One-Hot）", "B. 压缩 BCD 码", "C. ASCII 码", "D. 原码"],
+        ans: 0, exp: "独热码每个状态仅 1 个触发器为 1，次态和输出译码只需比较单个比特，组合级数最少、速度最快，最契合 FPGA 的 CLB 结构。"
+      },
+      {
+        q: "21. 在 50MHz 系统时钟下设计 0.5 秒流水灯间隔计数器，模值 M 应设为多少？",
+        opts: ["A. 500,000", "B. 5,000,000", "C. 25,000,000", "D. 50,000,000"],
+        ans: 2, exp: "M = 定时时间 × 时钟频率 = 0.5s × 50,000,000Hz = 25,000,000（计数 0 ~ 24,999,999）。"
+      },
+      {
+        q: "22. 顶层模块例化子模块时，连接到子模块 output 端口的父模块信号必须声明为何种类型？",
+        opts: ["A. reg", "B. wire", "C. integer", "D. parameter"],
+        ans: 1, exp: "子模块输出端口在父模块侧只能连接 wire 型线网（不可写 output reg 连子模块输出）。"
+      },
+      {
+        q: "23. 为了防止外部单比特异步按键信号引入亚稳态扩散到内部同步电路，最标准的硬件做法是？",
+        opts: [
+          "A. 直接送入多个组合逻辑门",
+          "B. 在目标时钟域用连续两级 D 触发器打两拍同步",
+          "C. 加一个非门反相",
+          "D. 改为组合逻辑锁存器"
+        ],
+        ans: 1, exp: "单比特慢到快跨时钟域标准方案为两级触发器同步器（打两拍），大幅提升平均无故障时间 MTBF。"
+      },
+      {
+        q: "24. 对比“1101”序列检测器的 Mealy 型与 Moore 型实现，二者最少分别需要几个状态？",
+        opts: ["A. 4 个和 4 个", "B. 4 个和 5 个", "C. 5 个和 4 个", "D. 3 个和 4 个"],
+        ans: 1, exp: "Mealy 型在 s3（已收 110）遇 din=1 当拍直接输出 1，仅需 4 个状态；Moore 型输出只依赖现态，必须额外设立 s4（已收 1101），共需 5 个状态。"
+      },
+      {
+        q: "25. 在“异步复位、同步释放”电路架构中，其核心优势在于？",
+        opts: [
+          "A. 不需要时钟就能释放复位",
+          "B. 按下复位时可立即异步生效，且撤离复位边沿与系统时钟严格对齐，避免撤离亚稳态",
+          "C. 可以省掉所有触发器",
+          "D. 只适用于组合逻辑电路"
+        ],
+        ans: 1, exp: "异步复位同步释放兼得“异步响应快”与“同步撤离不产生 Recovery/Removal 亚稳态”的双重优点。"
+      }
+    ];
+
+    /* ======================== 状态管理 ======================== */
+    const STORAGE_KEY = "fpga_review_state_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"mastered":[],"starred":[]}');
+    let currentFilter = "all";
+    let searchKeyword = "";
+    let selfTestMode = false;
+    let lastFocusedFsmInput = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const done = state.mastered.length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      document.getElementById("progressFill").style.width = pct + "%";
+      document.getElementById("progressText").textContent = `${done}/${total}`;
+    }
+
+    /* ======================== 渲染真题库 ======================== */
+    function renderQuestions() {
+      const container = document.getElementById("questionsList");
+      const kw = searchKeyword.trim().toLowerCase();
+      const list = QUESTIONS.filter(q => {
+        if (currentFilter === "unmastered" && state.mastered.includes(q.id)) return false;
+        if (currentFilter === "starred" && !state.starred.includes(q.id)) return false;
+        if (!["all", "unmastered", "starred"].includes(currentFilter) && q.type !== currentFilter) return false;
+        if (kw) {
+          const hay = (q.title + " " + q.type + " " + (q.prompt || "") + " " + q.answer).toLowerCase();
+          return hay.includes(kw);
+        }
+        return true;
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="empty-state">没有匹配的题目，换个筛选条件或关键词试试吧！</div>`;
+        return;
+      }
+
+      const badgeMap = { "简答题": "badge-blue", "论述题": "badge-purple", "分析题": "badge-amber", "编程设计题": "badge-green" };
+      container.innerHTML = list.map((q, idx) => {
+        const isMastered = state.mastered.includes(q.id);
+        const isStarred = state.starred.includes(q.id);
+        return `
+          <article class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="badge ${badgeMap[q.type] || 'badge-blue'}">${q.type} · ${q.score}</span>
+                <span>${idx + 1}. ${q.title}</span>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-sm star-btn ${isStarred ? 'is-starred' : ''}" onclick="toggleStar('${q.id}')">
+                  ${isStarred ? '★ 已收藏' : '☆ 收藏'}
+                </button>
+                <button class="btn btn-sm mastered-btn ${isMastered ? 'is-mastered' : ''}" onclick="toggleMastered('${q.id}')">
+                  ${isMastered ? '✓ 已掌握' : '标记掌握'}
+                </button>
+              </div>
+            </div>
+            ${q.prompt ? `<div>${q.prompt}</div>` : ""}
+            <div class="answer-box ${selfTestMode ? 'masked' : ''}" id="ans_${q.id}">
+              <div class="mask-overlay" onclick="revealAnswer('${q.id}')"><span>点击揭晓答案（自测模式）</span></div>
+              ${q.answer}
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.revealAnswer = (id) => {
+      const el = document.getElementById("ans_" + id);
+      if (el) el.classList.remove("masked");
+    };
+
+    window.toggleMastered = (id) => {
+      const i = state.mastered.indexOf(id);
+      if (i >= 0) state.mastered.splice(i, 1);
+      else state.mastered.push(id);
+      saveState();
+      renderQuestions();
+    };
+
+    window.toggleStar = (id) => {
+      const i = state.starred.indexOf(id);
+      if (i >= 0) state.starred.splice(i, 1);
+      else state.starred.push(id);
+      saveState();
+      renderQuestions();
+    };
+
+    /* ======================== 渲染知识点 ======================== */
+    function renderKnowledge() {
+      const kw = searchKeyword.trim().toLowerCase();
+      const grid = document.getElementById("knowledgeGrid");
+      const filtered = KNOWLEDGE.filter(k => !kw || (k.title + k.html).toLowerCase().includes(kw));
+      grid.innerHTML = filtered.length ? filtered.map(k => `
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title" style="margin-bottom:10px;">
+            <span class="badge ${k.badge}">${k.tag}</span>
+            <span>${k.title}</span>
+          </div>
+          ${k.html}
+        </div>
+      `).join("") : `<div class="empty-state">未找到匹配知识点</div>`;
+    }
+
+    /* ======================== 渲染名词解释翻卡 ======================== */
+    let glossaryHidden = false;
+    function renderGlossary() {
+      const kw = searchKeyword.trim().toLowerCase();
+      const grid = document.getElementById("glossaryGrid");
+      const filtered = GLOSSARY.filter(([t, d]) => !kw || (t + d).toLowerCase().includes(kw));
+      grid.innerHTML = filtered.length ? filtered.map(([term, def], i) => `
+        <div class="flashcard ${glossaryHidden ? 'hidden-def' : ''}" onclick="flipCard(this)" data-def="${def.replace(/"/g, '&quot;')}">
+          <div class="term">${term}</div>
+          <div class="def">${glossaryHidden ? '点击翻转查看释义' : def}</div>
+        </div>
+      `).join("") : `<div class="empty-state">未找到匹配名词</div>`;
+    }
+
+    window.flipCard = (el) => {
+      const defEl = el.querySelector(".def");
+      if (el.classList.contains("hidden-def")) {
+        el.classList.remove("hidden-def");
+        defEl.textContent = el.dataset.def;
+      } else {
+        el.classList.add("hidden-def");
+        defEl.textContent = "点击翻转查看释义";
+      }
+    };
+
+    /* ======================== 渲染互动填空 ======================== */
+    function initBlanks() {
+      document.getElementById("fsmBlankDiagram").innerHTML = SVG_DEBOUNCE_FSM(false);
+      const grid = document.getElementById("fsmBlanksGrid");
+      grid.innerHTML = FSM_ANSWERS.map((_, i) => `
+        <div class="blank-item">
+          <label>(${i + 1})</label>
+          <input id="fsm_${i + 1}" type="text" placeholder="输入条件" onfocus="lastFocusedFsmInput=this" />
+        </div>
+      `).join("");
+    }
+
+    function normalizeExpr(str) {
+      return str.toLowerCase()
+        .replace(/\s+/g, "")
+        .replace(/[·\*\.&]/g, "·")
+        .replace(/[’`]/g, "'");
+    }
+
+    window.insertToken = (tok) => {
+      const target = lastFocusedFsmInput || document.getElementById("fsm_1");
+      if (!target) return;
+      target.value = tok;
+      target.classList.remove("correct", "wrong");
+      const num = parseInt(target.id.split("_")[1], 10);
+      const next = document.getElementById("fsm_" + (num + 1));
+      if (next) next.focus();
+    };
+
+    window.checkFsmBlanks = () => {
+      let ok = 0;
+      FSM_ANSWERS.forEach((ans, i) => {
+        const inp = document.getElementById("fsm_" + (i + 1));
+        const val = normalizeExpr(inp.value);
+        const target = normalizeExpr(ans);
+        if (val === target) {
+          inp.classList.add("correct");
+          inp.classList.remove("wrong");
+          ok++;
+        } else {
+          inp.classList.add("wrong");
+          inp.classList.remove("correct");
+        }
+      });
+      const msg = document.getElementById("fsmScoreMsg");
+      msg.style.color = ok === 12 ? "var(--success)" : "var(--danger)";
+      msg.textContent = `批改完成：答对 ${ok} / 12 空${ok === 12 ? " 🎉 全部正确！" : "（标红项请对照规律修改）"}`;
+    };
+
+    window.fillFsmAnswers = () => {
+      FSM_ANSWERS.forEach((ans, i) => {
+        const inp = document.getElementById("fsm_" + (i + 1));
+        inp.value = ans;
+        inp.classList.remove("wrong");
+        inp.classList.add("correct");
+      });
+      document.getElementById("fsmBlankDiagram").innerHTML = SVG_DEBOUNCE_FSM(true);
+      document.getElementById("fsmScoreMsg").style.color = "var(--primary)";
+      document.getElementById("fsmScoreMsg").textContent = "已填入并同步标注 12 处标准答案！";
+    };
+
+    window.clearFsmBlanks = () => {
+      FSM_ANSWERS.forEach((_, i) => {
+        const inp = document.getElementById("fsm_" + (i + 1));
+        inp.value = "";
+        inp.classList.remove("correct", "wrong");
+      });
+      document.getElementById("fsmBlankDiagram").innerHTML = SVG_DEBOUNCE_FSM(false);
+      document.getElementById("fsmScoreMsg").textContent = "";
+    };
+
+    window.checkCodeBlanks = (group) => {
+      const rules = CODE_BLANK_RULES[group];
+      let ok = 0;
+      rules.forEach(rule => {
+        const inp = document.getElementById(rule.id);
+        const val = inp.value.toLowerCase().replace(/\s+/g, "");
+        if (rule.accepted.includes(val)) {
+          inp.classList.add("correct");
+          inp.classList.remove("wrong");
+          ok++;
+        } else {
+          inp.classList.add("wrong");
+          inp.classList.remove("correct");
+        }
+      });
+      const msgEl = document.getElementById(group + "ScoreMsg");
+      msgEl.style.color = ok === rules.length ? "var(--success)" : "var(--danger)";
+      msgEl.textContent = `批改结果：答对 ${ok} / ${rules.length} 空${ok === rules.length ? " 🎉 满分！" : ""}`;
+    };
+
+    window.showCodeAnswers = (group) => {
+      const rules = CODE_BLANK_RULES[group];
+      rules.forEach(rule => {
+        const inp = document.getElementById(rule.id);
+        inp.value = rule.display;
+        inp.classList.remove("wrong");
+        inp.classList.add("correct");
+      });
+      const msgEl = document.getElementById(group + "ScoreMsg");
+      msgEl.style.color = "var(--primary)";
+      msgEl.textContent = "已显示参考答案。";
+    };
+
+    /* ======================== 渲染 15 题易错速测 ======================== */
+    let quizPicks = {};
+    let quizSubmitted = false;
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = QUIZ_DATA.map((item, qIdx) => {
+        const picked = quizPicks[qIdx];
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = "quiz-option";
+          if (!quizSubmitted) {
+            if (picked === oIdx) cls += " selected";
+          } else {
+            if (oIdx === item.ans) cls += " opt-correct";
+            else if (picked === oIdx && picked !== item.ans) cls += " opt-wrong";
+          }
+          return `<button class="${cls}" onclick="pickQuiz(${qIdx}, ${oIdx})">${opt}</button>`;
+        }).join("");
+        const expHtml = quizSubmitted
+          ? `<div class="tip-box" style="margin-top:8px;"><strong>解析：</strong>${item.exp}</div>`
+          : "";
+        return `
+          <div class="card">
+            <div class="card-title" style="margin-bottom:10px;">${item.q}</div>
+            ${optsHtml}
+            ${expHtml}
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.pickQuiz = (qIdx, oIdx) => {
+      if (quizSubmitted) return;
+      quizPicks[qIdx] = oIdx;
+      renderQuiz();
+    };
+
+    document.getElementById("submitQuizBtn").addEventListener("click", () => {
+      quizSubmitted = true;
+      let score = 0;
+      QUIZ_DATA.forEach((item, i) => { if (quizPicks[i] === item.ans) score++; });
+      const sum = document.getElementById("quizSummary");
+      sum.style.display = "block";
+      sum.innerHTML = `<h3>测验得分：${score} / ${QUIZ_DATA.length}（${Math.round(score / QUIZ_DATA.length * 100)} 分）</h3>
+        <p style="color:var(--muted);margin-top:4px;">绿色为正确答案，红色为误选项，下方已展开全部逐题解析。</p>`;
+      renderQuiz();
+      sum.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      quizPicks = {};
+      quizSubmitted = false;
+      document.getElementById("quizSummary").style.display = "none";
+      renderQuiz();
+    });
+
+    /* ======================== 导航与交互绑定 ======================== */
+    function switchTab(tabName, pushHistory = true) {
+      const btn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+      const panel = document.getElementById("tab-" + tabName);
+      if (!btn || !panel) return;
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      panel.classList.add("active");
+      if (pushHistory && window.history && window.history.pushState) {
+        try { window.history.pushState({ tab: tabName }, "", "#" + tabName); } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("navTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".nav-tab");
+      if (!btn) return;
+      switchTab(btn.dataset.tab, true);
+    });
+
+    window.addEventListener("popstate", (e) => {
+      const tab = e.state && e.state.tab ? e.state.tab : "questions";
+      switchTab(tab, false);
+    });
+
+    const backTopBtn = document.createElement("button");
+    backTopBtn.className = "back-top-btn";
+    backTopBtn.textContent = "↑ 回顶部";
+    backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(backTopBtn);
+    window.addEventListener("scroll", () => {
+      backTopBtn.classList.toggle("show", window.scrollY > 320);
+    });
+    try { window.history.replaceState({ tab: "questions" }, "", "#questions"); } catch (_) {}
+
+    document.getElementById("typeFilters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#typeFilters .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentFilter = chip.dataset.filter;
+      renderQuestions();
+    });
+
+    document.getElementById("toggleTestMode").addEventListener("click", (e) => {
+      selfTestMode = !selfTestMode;
+      e.target.textContent = `切换：自测遮罩模式（${selfTestMode ? "开" : "关"}）`;
+      renderQuestions();
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("确定清空所有已掌握和收藏记录吗？")) return;
+      state = { mastered: [], starred: [] };
+      saveState();
+      renderQuestions();
+    });
+
+    document.getElementById("hideAllGlossary").addEventListener("click", () => {
+      glossaryHidden = true;
+      renderGlossary();
+    });
+    document.getElementById("showAllGlossary").addEventListener("click", () => {
+      glossaryHidden = false;
+      renderGlossary();
+    });
+
+    const searchInput = document.getElementById("globalSearch");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", () => {
+      searchKeyword = searchInput.value;
+      searchClear.style.display = searchKeyword ? "block" : "none";
+      renderQuestions();
+      renderKnowledge();
+      renderGlossary();
+      if (typeof window.renderCodeLib === "function") window.renderCodeLib();
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchKeyword = "";
+      searchClear.style.display = "none";
+      renderQuestions();
+      renderKnowledge();
+      renderGlossary();
+      if (typeof window.renderCodeLib === "function") window.renderCodeLib();
+    });
+
+    /* ======================== 初始化 ======================== */
+    updateProgress();
+    renderQuestions();
+    renderKnowledge();
+    renderGlossary();
+    initBlanks();
+    renderQuiz();
+  </script>
+  <script src="verilog-codelib.js"></script>
+  <script src="ak-review.js"></script>
+</body>
+</html>

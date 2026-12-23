@@ -1,0 +1,2198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>微机原理与接口技术 · 期末冲刺复习站</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-soft: #f0fdfa;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #f0fdf4;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      position: relative;
+      z-index: 101;
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      color: #fff;
+      padding: 14px 24px;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.22);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: rgba(255,255,255,0.14);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 800; letter-spacing: -0.5px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; }
+    .brand p { font-size: 12px; color: #ccfbf1; }
+
+    .search-box { flex: 1; min-width: 220px; max-width: 360px; position: relative; }
+    .search-box input {
+      width: 100%; padding: 8px 34px 8px 14px; border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12); color: #fff; font-size: 13px; outline: none;
+    }
+    .search-box input::placeholder { color: #cbd5e1; }
+    .search-box input:focus { background: rgba(255,255,255,0.2); border-color: #5eead4; }
+    .search-clear {
+      position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+      background: none; border: none; color: #cbd5e1; cursor: pointer; font-size: 15px; display: none;
+    }
+
+    .progress-pill {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.12); padding: 6px 14px; border-radius: 20px; font-size: 13px;
+    }
+    .progress-bar { width: 90px; height: 7px; background: rgba(255,255,255,0.2); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: #2dd4bf; width: 0%; transition: width 0.3s ease; }
+
+    /* Tabs */
+    .nav-wrap {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    }
+    .back-top-btn {
+      position: fixed; right: 18px; bottom: 22px; z-index: 95;
+      border: 1px solid var(--border); background: var(--surface); color: var(--primary);
+      border-radius: 99px; padding: 8px 14px; font-size: 13px; font-weight: 700;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16); cursor: pointer; display: none;
+    }
+    .back-top-btn.show { display: inline-flex; align-items: center; gap: 4px; }
+    .back-top-btn:hover { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .nav-tabs {
+      max-width: 1220px; margin: 0 auto; padding: 0 24px;
+      display: flex; gap: 6px; overflow-x: auto;
+    }
+    .nav-tab {
+      border: none; background: none; padding: 13px 18px; font-size: 14px; font-weight: 600;
+      color: var(--muted); cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
+      transition: all 0.2s;
+    }
+    .nav-tab:hover { color: var(--primary); }
+    .nav-tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+    /* Container */
+    .container { max-width: 1220px; margin: 22px auto 64px; padding: 0 24px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 18px; background: var(--surface);
+      padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--border);
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 6px 13px; border-radius: 99px; border: 1px solid var(--border);
+      background: var(--surface-alt); color: var(--muted); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--primary); color: var(--primary); }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    .btn {
+      padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .btn:hover { background: var(--surface-alt); border-color: #cbd5e1; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    /* Card */
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px 22px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start;
+      justify-content: space-between; gap: 10px; margin-bottom: 12px;
+    }
+    .card-title {
+      font-size: 16px; font-weight: 700; color: var(--text);
+      display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .badge { display: inline-block; padding: 2px 9px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+    .badge-teal { background: var(--primary-soft); color: var(--primary-dark); }
+    .badge-blue { background: var(--accent-soft); color: var(--accent); }
+    .badge-green { background: var(--success-soft); color: var(--success); }
+    .badge-amber { background: var(--warn-soft); color: var(--warn); }
+    .badge-red { background: var(--danger-soft); color: var(--danger); }
+    .badge-purple { background: #f3e8ff; color: #7e22ce; }
+
+    /* Answer Mask */
+    .answer-box {
+      margin-top: 12px; padding: 14px 16px; background: var(--surface-alt);
+      border-left: 4px solid var(--primary); border-radius: 8px; position: relative;
+    }
+    .answer-box.masked > *:not(.mask-overlay) {
+      filter: blur(7px); user-select: none; pointer-events: none; opacity: 0.25;
+    }
+    .mask-overlay {
+      display: none; position: absolute; inset: 0; align-items: center; justify-content: center;
+      background: rgba(248,250,252,0.55); border-radius: 8px; cursor: pointer;
+    }
+    .answer-box.masked .mask-overlay { display: flex; }
+    .mask-overlay span {
+      background: var(--primary); color: #fff; padding: 7px 16px; border-radius: 99px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 4px 12px rgba(15,118,110,0.3);
+    }
+
+    /* Code & Tips */
+    pre {
+      background: var(--code-bg); color: var(--code-text);
+      padding: 14px 16px; border-radius: 8px; overflow-x: auto;
+      font-family: "Cascadia Code", "Consolas", monospace; font-size: 12.8px; line-height: 1.55; margin: 10px 0;
+    }
+    code {
+      font-family: "Cascadia Code", "Consolas", monospace;
+      background: #e2e8f0; color: #0f766e; padding: 1px 5px; border-radius: 4px; font-size: 0.92em;
+    }
+    pre code { background: none; color: inherit; padding: 0; }
+    .tip-box {
+      margin-top: 10px; padding: 10px 14px; background: var(--warn-soft);
+      border: 1px solid #fde68a; border-radius: 8px; font-size: 13px; color: #92400e;
+    }
+    .exam-alert {
+      background: linear-gradient(90deg, #f0fdfa, #eff6ff);
+      border: 1px solid #99f6e4; border-radius: 10px;
+      padding: 12px 16px; margin-bottom: 16px; font-size: 13.5px; color: #134e4a;
+    }
+
+    /* Tables */
+    table.data-table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+    table.data-table th, table.data-table td { border: 1px solid var(--border); padding: 7px 9px; text-align: center; }
+    table.data-table th { background: #f0fdfa; color: #115e59; font-weight: 700; }
+    table.data-table td.left { text-align: left; }
+
+    /* SVG diagrams */
+    .diagram-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; margin: 12px 0; overflow-x: auto; text-align: center;
+    }
+    .diagram-box svg { max-width: 100%; height: auto; }
+    .diagram-caption { font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* Grids */
+    .kp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(480px, 1fr)); gap: 18px; }
+    .kp-sub {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      border-left: 3px solid var(--primary);
+      padding-left: 8px;
+      margin: 11px 0 5px;
+    }
+    .kp-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    ul.clean-list { padding-left: 20px; margin: 6px 0; }
+    ul.clean-list li { margin: 4px 0; }
+
+    /* Interactive Tools */
+    .tool-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin: 12px 0; }
+    .field label { display: block; font-size: 12.5px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+    .field select, .field input {
+      width: 100%; padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px;
+      font-size: 13.5px; background: #fff; outline: none;
+    }
+    .result-banner {
+      background: #0f172a; color: #f8fafc; padding: 14px 18px; border-radius: 10px;
+      font-family: "Cascadia Code", Consolas, monospace; font-size: 14px; line-height: 1.8; margin-top: 12px;
+    }
+    .bit-boxes { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .bit-cell {
+      background: #1e293b; border: 1px solid #334155; border-radius: 6px;
+      padding: 4px 8px; text-align: center; min-width: 58px;
+    }
+    .bit-cell .bn { font-size: 10px; color: #94a3b8; display: block; }
+    .bit-cell .bv { font-size: 16px; font-weight: 800; color: #2dd4bf; }
+    .bit-cell .bl { font-size: 10px; color: #cbd5e1; display: block; }
+
+    /* Blanks */
+    .blank-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 12px; margin: 12px 0; }
+    .blank-card {
+      background: var(--surface-alt); border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px;
+    }
+    .blank-card p { font-size: 13.5px; margin-bottom: 8px; }
+    .blank-card input, .code-blank {
+      padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px;
+      font-family: "Cascadia Code", Consolas, monospace; font-size: 13px; outline: none;
+    }
+    .blank-card input { width: 100%; }
+    .code-blank { background: #1e293b; color: #f8fafc; border-color: #475569; padding: 2px 7px; }
+    input.correct { border-color: var(--success) !important; background: var(--success-soft) !important; color: #166534 !important; }
+    input.wrong { border-color: var(--danger) !important; background: var(--danger-soft) !important; color: #991b1b !important; }
+
+    /* Quiz */
+    .quiz-option {
+      display: block; width: 100%; text-align: left; padding: 10px 14px; margin: 7px 0;
+      border-radius: 8px; border: 1px solid var(--border); background: var(--surface-alt);
+      cursor: pointer; font-size: 14px; transition: all 0.15s;
+    }
+    .quiz-option:hover { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-option.selected { border-color: var(--primary); background: #ccfbf1; font-weight: 600; }
+    .quiz-option.opt-correct { border-color: var(--success); background: var(--success-soft); color: #166534; font-weight: 600; }
+    .quiz-option.opt-wrong { border-color: var(--danger); background: var(--danger-soft); color: #991b1b; }
+
+    .actions-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mastered-btn.is-mastered { background: var(--success-soft); border-color: #86efac; color: var(--success); }
+    .star-btn.is-starred { background: var(--warn-soft); border-color: #fcd34d; color: var(--warn); }
+    .empty-state {
+      text-align: center; padding: 40px 20px; color: var(--muted);
+      background: var(--surface); border-radius: var(--radius); border: 1px dashed var(--border);
+    }
+
+    @media (max-width: 680px) {
+      .topbar, .container { padding-left: 14px; padding-right: 14px; }
+      .kp-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="stylesheet" href="ak-review.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">8086</div>
+        <div>
+          <h1>微机原理与接口技术 · 期末冲刺复习站</h1>
+          <p>覆盖前9章重点 · 2023真题与试题讲解 · 8253/8255/8259/8251 控制字互动工具 · 易错速测</p>
+        </div>
+      </div>
+      <div class="search-box">
+        <input id="globalSearch" type="text" placeholder="搜索 8253、8255、8259、74LS138、标志位、波特率..." />
+        <button class="search-clear" id="searchClear" title="清空">×</button>
+      </div>
+      <div class="progress-pill">
+        <span>掌握度</span>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+        <strong id="progressText">0/0</strong>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-wrap">
+    <div class="nav-tabs" id="navTabs">
+      <button class="nav-tab active" data-tab="questions">📝 重点真题与大题 (24)</button>
+      <button class="nav-tab" data-tab="knowledge">📚 九章知识点精讲 (16专题)</button>
+      <button class="nav-tab" data-tab="tools">🧮 控制字与译码互动工具</button>
+      <button class="nav-tab" data-tab="blanks">✍️ 控制字与代码填空</button>
+      <button class="nav-tab" data-tab="quiz">🎯 考前易错速测 (28题)</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== TAB 1: 真题与大题 ==================== -->
+    <section class="tab-panel active" id="tab-questions">
+      <div class="exam-alert">
+        <strong>📌 考试范围与重点速览（整理自《接口复习重点》）：</strong>
+        前 9 章（<strong>七段数码管不考</strong>）。必考大题与高频点：① <strong>标志寄存器 FR</strong> 与运算错误标志变化；② <strong>74LS138 地址译码</strong>（8 位 I/O 地址 A0~A7 及 20 位存储扩展）；③ <strong>8253</strong> 六种方式（尤其方式 1 启动时机、方式 3 产生方波、波形补全）；④ <strong>8255A / 8259A</strong> 初始化、中断向量表（4 种设置法）与画图连线；⑤ <strong>汇编代码改错</strong>（如 INC 错写参数等）与循环；⑥ <strong>串口通信方式、数据格式与波特率计算</strong>。
+      </div>
+      <div class="toolbar">
+        <div class="chip-group" id="typeFilters">
+          <button class="chip active" data-filter="all">全部题目</button>
+          <button class="chip" data-filter="简答题">简答题</button>
+          <button class="chip" data-filter="分析题">分析与改错题</button>
+          <button class="chip" data-filter="设计题">硬件与接口设计大题</button>
+          <button class="chip" data-filter="汇编题">汇编程序设计</button>
+          <button class="chip" data-filter="unmastered">仅看未掌握</button>
+          <button class="chip" data-filter="starred">⭐ 收藏重点</button>
+        </div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="toggleTestMode">切换：自测遮罩模式（关）</button>
+          <button class="btn" id="resetProgressBtn">重置进度</button>
+        </div>
+      </div>
+      <div id="questionsList"></div>
+    </section>
+
+    <!-- ==================== TAB 2: 九章考点速查 ==================== -->
+    <section class="tab-panel" id="tab-knowledge">
+      <div class="kp-grid" id="knowledgeGrid"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 控制字与译码互动工具 ==================== -->
+    <section class="tab-panel" id="tab-tools">
+      <!-- 8253 控制字与初值工具 -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span class="badge badge-teal">互动神器 1</span>
+          8253 方式控制字 &amp; 计数初值计算器
+        </div>
+        <p style="font-size:13px;color:var(--muted);">选择通道、读写方式、工作方式与进制，实时生成 8 位控制字；输入时钟频率和目标输出频率自动计算计数初值 N 及高/低字节！</p>
+        <div class="tool-grid">
+          <div class="field">
+            <label>选择通道 (SC1 SC0)</label>
+            <select id="t8253_sc" onchange="calc8253()">
+              <option value="00">00 - 计数器 0</option>
+              <option value="01">01 - 计数器 1</option>
+              <option value="10">10 - 计数器 2</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>读/写方式 (RL1 RL0)</label>
+            <select id="t8253_rl" onchange="calc8253()">
+              <option value="11" selected>11 - 先低 8 位后高 8 位</option>
+              <option value="01">01 - 只读/写低 8 位</option>
+              <option value="10">10 - 只读/写高 8 位</option>
+              <option value="00">00 - 锁存当前计数值</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>工作方式 (M2 M1 M0)</label>
+            <select id="t8253_m" onchange="calc8253()">
+              <option value="000">000 - 方式 0（计数结束中断）</option>
+              <option value="001">001 - 方式 1（可编程单稳负脉冲）</option>
+              <option value="010">010 - 方式 2（速率发生器）</option>
+              <option value="011" selected>011 - 方式 3（方波发生器）</option>
+              <option value="100">100 - 方式 4（软件触发选通）</option>
+              <option value="101">101 - 方式 5（硬件触发选通）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>计数进制 (BCD)</label>
+            <select id="t8253_bcd" onchange="calc8253()">
+              <option value="0">0 - 二进制（1~65536）</option>
+              <option value="1">1 - BCD 码（1~9999）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>输入时钟 CLK (Hz)</label>
+            <input id="t8253_clk" type="number" value="1000000" oninput="calc8253()" />
+          </div>
+          <div class="field">
+            <label>目标输出频率 OUT (Hz)</label>
+            <input id="t8253_out" type="number" value="1000" oninput="calc8253()" />
+          </div>
+        </div>
+        <div class="result-banner" id="res8253"></div>
+      </div>
+
+      <!-- 8255A 方式控制字工具 -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span class="badge badge-blue">互动神器 2</span>
+          8255A 方式选择控制字生成器（D7 = 1）
+        </div>
+        <div class="tool-grid">
+          <div class="field">
+            <label>A 口工作方式 (D6 D5)</label>
+            <select id="t8255_am" onchange="calc8255()">
+              <option value="00">00 - 方式 0（基本 I/O）</option>
+              <option value="01">01 - 方式 1（选通 I/O）</option>
+              <option value="10">10 - 方式 2（双向传输）</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>A 口方向 (D4)</label>
+            <select id="t8255_ad" onchange="calc8255()">
+              <option value="1" selected>1 - 输入</option>
+              <option value="0">0 - 输出</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>C 口高 4 位 PC7~4 (D3)</label>
+            <select id="t8255_ch" onchange="calc8255()">
+              <option value="1" selected>1 - 输入</option>
+              <option value="0">0 - 输出</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>B 口工作方式 (D2)</label>
+            <select id="t8255_bm" onchange="calc8255()">
+              <option value="0" selected>0 - 方式 0</option>
+              <option value="1">1 - 方式 1</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>B 口方向 (D1)</label>
+            <select id="t8255_bd" onchange="calc8255()">
+              <option value="0" selected>0 - 输出</option>
+              <option value="1">1 - 输入</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>C 口低 4 位 PC3~0 (D0)</label>
+            <select id="t8255_cl" onchange="calc8255()">
+              <option value="1" selected>1 - 输入</option>
+              <option value="0">0 - 输出</option>
+            </select>
+          </div>
+        </div>
+        <div class="result-banner" id="res8255"></div>
+      </div>
+
+      <!-- 8251A 波特率计算器 -->
+      <div class="card">
+        <div class="card-title" style="margin-bottom:8px;">
+          <span class="badge badge-purple">互动神器 3</span>
+          串口异步通信波特率 &amp; 8253 分频初值计算器
+        </div>
+        <div class="tool-grid">
+          <div class="field">
+            <label>波特率 (bps)</label>
+            <select id="tbaud_rate" onchange="calcBaud()">
+              <option value="1200" selected>1200 bps</option>
+              <option value="2400">2400 bps</option>
+              <option value="4800">4800 bps</option>
+              <option value="9600">9600 bps</option>
+              <option value="19200">19200 bps</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>波特率因子 (K)</label>
+            <select id="tbaud_k" onchange="calcBaud()">
+              <option value="16" selected>×16</option>
+              <option value="1">×1</option>
+              <option value="64">×64</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>8253 输入时钟 CLK (Hz)</label>
+            <input id="tbaud_clk" type="number" value="2000000" oninput="calcBaud()" />
+          </div>
+          <div class="field">
+            <label>每帧总位数（含起/数/校/停）</label>
+            <input id="tbaud_bits" type="number" value="10" oninput="calcBaud()" />
+          </div>
+        </div>
+        <div class="result-banner" id="resBaud"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: 控制字与代码填空 ==================== -->
+    <section class="tab-panel" id="tab-blanks">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="badge badge-teal">必考填空 1</span>
+            8253 / 8255A / 8259A 核心控制字速算填空（填十六进制，如 36H）
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary btn-sm" onclick="checkGroup('cw')">批改本题</button>
+            <button class="btn btn-sm" onclick="showGroup('cw')">显示答案</button>
+          </div>
+        </div>
+        <div class="blank-list">
+          <div class="blank-card">
+            <p>1. <strong>8253</strong>：计数器 0，先低后高 16 位读写，方式 3（方波），二进制计数 → 控制字：</p>
+            <input id="cw_1" placeholder="如 36H" />
+          </div>
+          <div class="blank-card">
+            <p>2. <strong>8253</strong>：计数器 1，先低后高 16 位读写，方式 4（软触发），二进制计数 → 控制字：</p>
+            <input id="cw_2" placeholder="如 78H" />
+          </div>
+          <div class="blank-card">
+            <p>3. <strong>8253</strong>：计数器 2，先低后高 16 位读写，方式 3（扬声器发声），二进制计数 → 控制字：</p>
+            <input id="cw_3" placeholder="如 B6H" />
+          </div>
+          <div class="blank-card">
+            <p>4. <strong>8255A</strong>：A 口方式 0 输入，B 口方式 0 输出，C 口高/低均输入 → 方式控制字：</p>
+            <input id="cw_4" placeholder="如 99H" />
+          </div>
+          <div class="blank-card">
+            <p>5. <strong>8259A ICW1</strong>：边沿触发、单片使用、需要 ICW4 → 写入偶地址（A0=0）：</p>
+            <input id="cw_5" placeholder="如 13H" />
+          </div>
+          <div class="blank-card">
+            <p>6. <strong>8259A ICW4</strong>：8086 系统、非自动 EOI、非缓冲、普通全嵌套 → 写入奇地址（A0=1）：</p>
+            <input id="cw_6" placeholder="如 01H" />
+          </div>
+          <div class="blank-card">
+            <p>7. <strong>8259A OCW2</strong>：一般（非特定）中断结束命令 EOI → 写入偶地址（A0=0）：</p>
+            <input id="cw_7" placeholder="如 20H" />
+          </div>
+          <div class="blank-card">
+            <p>8. <strong>8259A OCW1</strong>：仅开放 IR7 中断，屏蔽 IR0~IR6 → 中断屏蔽字：</p>
+            <input id="cw_8" placeholder="如 7FH" />
+          </div>
+        </div>
+        <div id="cwMsg" style="font-weight:700;font-size:13.5px;"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">
+            <span class="badge badge-blue">必考填空 2</span>
+            中断向量表设置 &amp; 中断服务子程序核心代码填空（2023真题高频段）
+          </div>
+          <div class="actions-row">
+            <button class="btn btn-primary btn-sm" onclick="checkGroup('intc')">批改本题</button>
+            <button class="btn btn-sm" onclick="showGroup('intc')">显示答案</button>
+          </div>
+        </div>
+        <pre><code>; 1) 设置类型号为 08H 的中断向量（中断向量表在 0000H 段）
+CLI                         ; 先关中断
+MOV AX, <input class="code-blank" id="intc_1" size="6" placeholder="段基址" />
+MOV ES, AX
+MOV DI, <input class="code-blank" id="intc_2" size="8" placeholder="偏移量" />            ; 类型号 8 * 4 = 32 (20H)
+MOV AX, <input class="code-blank" id="intc_3" size="8" placeholder="操作符" /> ISR_PROC    ; 取偏移地址
+MOV ES:[DI], AX
+MOV AX, <input class="code-blank" id="intc_4" size="8" placeholder="操作符" /> ISR_PROC    ; 取段基址
+MOV ES:[DI+2], AX
+<input class="code-blank" id="intc_5" size="6" placeholder="开中断" />                         ; 开中断
+
+; 2) 中断服务子程序末尾（偶地址端口 20H）
+MOV AL, <input class="code-blank" id="intc_6" size="6" placeholder="EOI" />               ; 发一般 EOI 命令清除 ISR
+OUT 20H, AL
+POP DX
+POP AX
+<input class="code-blank" id="intc_7" size="6" placeholder="返回指令" />                        ; 中断返回（恢复 IP/CS/FR）</code></pre>
+        <div id="intcMsg" style="font-weight:700;font-size:13.5px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 考前易错速测 ==================== -->
+    <section class="tab-panel" id="tab-quiz">
+      <div class="toolbar">
+        <div><strong>18 道微机原理与接口高频易错单选题</strong>（覆盖 8086、标志位、存储器、8255/8253/8259/8251、中断与串口）</div>
+        <div class="actions-row">
+          <button class="btn btn-primary" id="submitQuizBtn">提交并查看解析</button>
+          <button class="btn" id="resetQuizBtn">重新作答</button>
+        </div>
+      </div>
+      <div id="quizSummary" style="display:none;" class="card"></div>
+      <div id="quizContainer"></div>
+    </section>
+  </main>
+
+  <script>
+    /* ======================== 矢量 SVG 原理图 ======================== */
+    const SVG_FR_BITS = `
+      <svg viewBox="0 0 740 105" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Consolas, Microsoft YaHei" font-size="11.5" text-anchor="middle">
+          ${[
+            ["15","","gray"],["14","","gray"],["13","","gray"],["12","","gray"],
+            ["11","OF","red"],["10","DF","blue"],["9","IF","blue"],["8","TF","blue"],
+            ["7","SF","red"],["6","ZF","red"],["5","","gray"],["4","AF","red"],
+            ["3","","gray"],["2","PF","red"],["1","","gray"],["0","CF","red"]
+          ].map(([bit, name, color], idx) => {
+            const x = 10 + idx * 45;
+            const fill = color === "red" ? "#fef2f2" : color === "blue" ? "#eff6ff" : "#f1f5f9";
+            const stroke = color === "red" ? "#dc2626" : color === "blue" ? "#2563eb" : "#cbd5e1";
+            const tc = color === "red" ? "#991b1b" : color === "blue" ? "#1d4ed8" : "#94a3b8";
+            return `
+              <text x="${x+21}" y="20" fill="#64748b" font-size="10.5">D${bit}</text>
+              <rect x="${x}" y="26" width="42" height="36" rx="4" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+              <text x="${x+21}" y="49" fill="${tc}" font-weight="800" font-size="13">${name || "-"}</text>
+            `;
+          }).join("")}
+          <text x="240" y="88" fill="#991b1b" font-weight="700" font-size="12">■ 红色：6 个运算状态标志（OF/SF/ZF/AF/PF/CF）</text>
+          <text x="560" y="88" fill="#1d4ed8" font-weight="700" font-size="12">■ 蓝色：3 个系统控制标志（DF/IF/TF）</text>
+        </g>
+      </svg>`;
+
+    const SVG_8253_MODE0 = `
+      <svg viewBox="0 0 680 210" xmlns="http://www.w3.org/2000/svg">
+        <g font-family="Consolas, Microsoft YaHei" font-size="12" fill="#0f172a">
+          <text x="14" y="34" font-weight="700">CLK</text>
+          <polyline points="60,40 80,40 80,18 110,18 110,40 140,40 140,18 170,18 170,40 200,40 200,18 230,18 230,40 260,40 260,18 290,18 290,40 320,40 320,18 350,18 350,40 380,40 380,18 410,18 410,40 440,40 440,18 470,18 470,40 500,40 500,18 530,18 530,40 560,40 560,18 590,18 590,40 640,40" fill="none" stroke="#334155" stroke-width="1.8"/>
+          <text x="14" y="82" font-weight="700">WR</text>
+          <polyline points="60,65 118,65 118,88 148,88 148,65 640,65" fill="none" stroke="#2563eb" stroke-width="2"/>
+          <text x="133" y="102" font-size="11" fill="#2563eb" text-anchor="middle">写初值 N=4</text>
+          <text x="14" y="132" font-weight="700">GATE</text>
+          <polyline points="60,115 280,115 280,138 395,138 395,115 640,115" fill="none" stroke="#d97706" stroke-width="2"/>
+          <text x="338" y="152" font-size="11" fill="#b45309" text-anchor="middle">GATE=0 暂停计数</text>
+          <text x="14" y="182" font-weight="700" fill="#dc2626">OUT</text>
+          <polyline points="60,164 132,164 132,190 500,190 500,164 640,164" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+          <g font-size="11" fill="#0f766e" font-weight="700" text-anchor="middle">
+            <text x="185" y="182">4→3</text>
+            <text x="245" y="182">3→2</text>
+            <text x="338" y="182" fill="#b45309">保持 2</text>
+            <text x="425" y="182">2→1</text>
+            <text x="485" y="182">1→0</text>
+            <text x="570" y="158" fill="#dc2626">到0变高并保持1</text>
+          </g>
+        </g>
+      </svg>`;
+
+    const SVG_8253_8259 = `
+      <svg viewBox="0 0 720 225" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs>
+        <rect x="20" y="40" width="120" height="145" rx="8" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="80" y="106" font-size="15" font-weight="800" fill="#1e3a8a" text-anchor="middle">8086 CPU</text>
+        <text x="80" y="128" font-size="11.5" fill="#475569" text-anchor="middle">D0~D7 / A0~A15</text>
+        <text x="80" y="146" font-size="11.5" fill="#475569" text-anchor="middle">INTR / INTA</text>
+
+        <rect x="240" y="30" width="180" height="165" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="330" y="54" font-size="14" font-weight="800" fill="#115e59" text-anchor="middle">8253 (DDF0H~DDF3H)</text>
+        <rect x="258" y="68" width="144" height="46" rx="5" fill="#ccfbf1" stroke="#0d9488"/>
+        <text x="330" y="88" font-size="12" font-weight="700" text-anchor="middle">通道0（方式3，N=1000）</text>
+        <text x="330" y="106" font-size="11" text-anchor="middle">CLK0=1MHz → OUT0=1kHz</text>
+        <rect x="258" y="132" width="144" height="48" rx="5" fill="#fef3c7" stroke="#d97706"/>
+        <text x="330" y="152" font-size="12" font-weight="700" text-anchor="middle">通道1（方式4，N=500）</text>
+        <text x="330" y="170" font-size="11" text-anchor="middle">CLK1←OUT0, GATE0/1=+5V</text>
+
+        <rect x="525" y="45" width="170" height="135" rx="8" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+        <text x="610" y="74" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">8259A 中断控制器</text>
+        <text x="610" y="100" font-size="12" fill="#7f1d1d" text-anchor="middle">端口：20H/21H (或DDF4/5H)</text>
+        <text x="610" y="122" font-size="12" fill="#7f1d1d" text-anchor="middle">IR0 ← OUT1（接反相器或沿触发）</text>
+        <text x="610" y="146" font-size="12" fill="#7f1d1d" text-anchor="middle">INT → 8086 INTR</text>
+
+        <!-- Arrows -->
+        <line x1="140" y1="88" x2="238" y2="88" stroke="#0f172a" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="189" y="80" font-size="11" text-anchor="middle">数据/控制总线</text>
+        <!-- OUT0 to CLK1 -->
+        <polyline points="402,91 446,91 446,156 404,156" fill="none" stroke="#0f766e" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="466" y="126" font-size="11" fill="#0f766e" font-weight="700">1kHz</text>
+        <!-- OUT1 to IR0 -->
+        <line x1="420" y1="168" x2="523" y2="122" stroke="#dc2626" stroke-width="2" marker-end="url(#ar1)"/>
+        <text x="476" y="160" font-size="11" fill="#dc2626" font-weight="700">OUT1→IR0</text>
+        <!-- INT back to CPU -->
+        <polyline points="610,45 610,16 80,16 80,38" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 3" marker-end="url(#ar1)"/>
+        <text x="350" y="12" font-size="11.5" fill="#dc2626" font-weight="700" text-anchor="middle">INT → CPU INTR（响应中断后在 ISR 重新装入计数器 1 初值并发送 EOI）</text>
+      </svg>`;
+
+    const SVG_SPEAKER_8_7 = `
+      <svg viewBox="0 0 680 205" xmlns="http://www.w3.org/2000/svg">
+        <defs><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#0f172a"/></marker></defs>
+        <rect x="130" y="26" width="165" height="150" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+        <text x="212" y="54" font-size="14" font-weight="800" fill="#115e59" text-anchor="middle">8253（40H~43H）</text>
+        <text x="212" y="76" font-size="12" fill="#0f766e" text-anchor="middle">通道2：42H，控制口：43H</text>
+        <text x="212" y="98" font-size="12" fill="#0f766e" text-anchor="middle">方式3，N = 2386</text>
+        <text x="212" y="122" font-size="11.5" fill="#475569" text-anchor="middle">A1-A1, A0-A0</text>
+        <text x="212" y="142" font-size="11.5" fill="#475569" text-anchor="middle">CS ← 译码 (40H)</text>
+
+        <!-- CLK2 -->
+        <line x1="365" y1="50" x2="297" y2="50" stroke="#0f172a" stroke-width="2" marker-end="url(#ar2)"/>
+        <text x="422" y="54" font-size="12.5" font-weight="700" fill="#1d4ed8">CLK2 = 1.193MHz</text>
+
+        <!-- GATE2 -->
+        <line x1="365" y1="95" x2="297" y2="95" stroke="#0f172a" stroke-width="2" marker-end="url(#ar2)"/>
+        <text x="458" y="99" font-size="12.5" font-weight="700" fill="#0f766e">GATE2 ← 8255A PB0 (61H) 门控</text>
+
+        <!-- OUT2 to AND gate -->
+        <line x1="295" y1="142" x2="430" y2="142" stroke="#0f172a" stroke-width="2"/>
+        <text x="355" y="135" font-size="11.5" font-weight="700">OUT2 (500Hz)</text>
+        <!-- PB1 to AND gate -->
+        <line x1="365" y1="168" x2="430" y2="168" stroke="#0f172a" stroke-width="2"/>
+        <text x="355" y="186" font-size="12" font-weight="700" fill="#dc2626" text-anchor="middle">8255A PB1 (61H) 输出开关</text>
+
+        <!-- AND gate -->
+        <path d="M 430 130 L 462 130 A 24 24 0 0 1 462 178 L 430 178 Z" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+        <text x="452" y="159" font-size="12" font-weight="800" text-anchor="middle">&amp;</text>
+
+        <!-- Speaker -->
+        <line x1="486" y1="154" x2="545" y2="154" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="545,140 562,140 584,122 584,186 562,168 545,168" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+        <text x="625" y="159" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">扬声器 500Hz</text>
+      </svg>`;
+
+    /* ======================== 重点真题与大题数据 ======================== */
+    const QUESTIONS = [
+      {
+        id: "q1", type: "简答题", tag: "高频必考",
+        title: "8086 标志寄存器 FR（PSW）的 9 个标志位及运算出错时的标志位变化",
+        answer: `
+          <div class="diagram-box">${SVG_FR_BITS}<div class="diagram-caption">图：8086 16 位标志寄存器（FR）位分布</div></div>
+          <p><strong>一、6 个状态标志（反映 ALU 运算结果特征，用于错误与条件检测）：</strong></p>
+          <ul class="clean-list">
+            <li><strong>CF（进位/借位标志，D0）</strong>：<strong>无符号数</strong>加减时最高位产生进位/借位则 <code>CF=1</code>（表示无符号数溢出错误）。</li>
+            <li><strong>OF（溢出标志，D11）</strong>：<strong>有符号数</strong>加减结果超出表示范围（如 8 位超出 -128~+127，两正相加得负或两负相加得正）则 <code>OF=1</code>（表示有符号数溢出错误）。</li>
+            <li><strong>ZF（零标志，D6）</strong>：运算结果为 0 则 <code>ZF=1</code>，非 0 则 <code>ZF=0</code>。</li>
+            <li><strong>SF（符号标志，D7）</strong>：与运算结果最高位（符号位）相同，结果为负则 <code>SF=1</code>，正为 0。</li>
+            <li><strong>PF（奇偶标志，D2）</strong>：结果<strong>低 8 位</strong>中 1 的个数为偶数时 <code>PF=1</code>，奇数时 <code>PF=0</code>。</li>
+            <li><strong>AF（辅助进位标志，D4）</strong>：D3 向 D4 有进位/借位时 <code>AF=1</code>，用于 BCD 码调整（如 <code>DAA</code>）。</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>二、3 个控制标志（控制 CPU 工作方式）：</strong></p>
+          <ul class="clean-list">
+            <li><strong>IF（中断允许，D9）</strong>：<code>IF=1</code>（<code>STI</code>）允许响应可屏蔽中断 INTR；<code>IF=0</code>（<code>CLI</code>）关中断。</li>
+            <li><strong>DF（方向标志，D10）</strong>：<code>DF=0</code>（<code>CLD</code>）串操作地址自动递增；<code>DF=1</code>（<code>STD</code>）自动递减。</li>
+            <li><strong>TF（陷阱/单步标志，D8）</strong>：<code>TF=1</code> 时每执行一条指令产生类型 1 单步中断，用于程序调试。</li>
+          </ul>`
+      },
+      {
+        id: "q2", type: "简答题", tag: "必考",
+        title: "8086 中断系统：中断源分类、中断向量表及中断向量的 4 种生成/设置方式",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>中断源分类</strong>：① <strong>硬件中断（外中断）</strong>：由外部引脚引入，分可屏蔽中断（<code>INTR</code>，受 IF 控制，需外设提供类型号）和不可屏蔽中断（<code>NMI</code>，上升沿触发，类型号固定为 2，不受 IF 控制）；② <strong>软件中断（内中断）</strong>：由指令或运算异常触发，包括除法错（类型0）、单步（类型1）、断点 <code>INT 3</code>（类型3）、溢出 <code>INTO</code>（类型4）及软中断指令 <code>INT n</code>。</li>
+            <li><strong>中断向量表</strong>：位于内存最低 1KB 区域（<code>00000H ~ 003FFH</code>），存放 256 个中断服务程序入口地址。每个中断向量占 <strong>4 字节</strong>：类型号 <code>n × 4</code> 处前 2 字节存<strong>偏移地址 IP</strong>，后 2 字节（<code>4n+2</code>）存<strong>段基址 CS</strong>。</li>
+            <li><strong>中断向量的 4 种获取/设置方式</strong>：
+              <ol style="padding-left:18px;margin-top:4px;">
+                <li><strong>内部/专用中断自动固定生成</strong>（如除法错 0、单步 1、NMI 2、断点 3、溢出 4，或 <code>INT n</code> 指令直接给出 n）；</li>
+                <li><strong>外部硬件/8259A 在 INTA 响应周期送出中断类型号 n</strong>（矢量中断，CPU 算 4n 查表）；</li>
+                <li><strong>软件直接写入内存中断向量表</strong>（用 <code>MOV ES:[DI], AX</code> 或 <code>STOSW</code> 串指令，或者用伪指令 <code>AT / ORG</code> 指定）；</li>
+                <li><strong>调用 DOS 系统功能 INT 21H 设置</strong>（<code>AH=25H</code> 设置中断向量，<code>AH=35H</code> 读取保存原向量）。</li>
+              </ol>
+            </li>
+          </ul>`
+      },
+      {
+        id: "q3", type: "简答题", tag: "必考",
+        title: "8259A 的内部组成、工作方式及初始化编程规则",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>核心寄存器</strong>：<strong>IRR</strong>（中断请求寄存器，锁存 IR0~IR7 请求）、<strong>ISR</strong>（中断服务寄存器，记录正在处理的中断级）、<strong>IMR</strong>（中断屏蔽寄存器，某位置 1 则屏蔽该级）、<strong>PR</strong>（优先权判别器）。</li>
+            <li><strong>中断管理方式</strong>：① 优先权管理：<strong>完全嵌套</strong>（IR0 最高~IR7 最低）、<strong>自动循环</strong>、<strong>普通/特殊屏蔽</strong>、特殊完全嵌套；② 中断结束（清 ISR）：<strong>一般 EOI（20H）</strong>、<strong>特殊 EOI</strong>、<strong>自动 EOI</strong>。</li>
+            <li><strong>初始化编程特点（极易考！）</strong>：
+              <ul class="clean-list">
+                <li><strong>ICW1~ICW4（预置命令字）</strong>必须严格按顺序写入：<code>ICW1</code> 写偶地址（<code>A0=0</code>，D4=1），随后 <code>ICW2</code>、<code>[ICW3]</code>（级联时才写）、<code>[ICW4]</code>（ICW1 的 D0=1 时才写）全部写<strong>奇地址（<code>A0=1</code>）</strong>。</li>
+                <li><strong>OCW1~OCW3（操作命令字）</strong>可在初始化后随时任意顺序写入：<code>OCW1</code>（屏蔽字）写<strong>奇地址（A0=1）</strong>；<code>OCW2</code>（EOI，D4D3=00）和 <code>OCW3</code>（D4D3=01）写<strong>偶地址（A0=0）</strong>。</li>
+              </ul>
+            </li>
+          </ul>`
+      },
+      {
+        id: "q4", type: "简答题", tag: "必考",
+        title: "8253 六种工作方式对比（重点：方式 1 何时启动？方式 3 如何产生方波？）",
+        answer: `
+          <table class="data-table">
+            <thead><tr><th>方式</th><th>名称</th><th>启动方式</th><th>GATE 作用</th><th>OUT 波形特点</th><th>自动重装</th></tr></thead>
+            <tbody>
+              <tr><td><strong>方式 0</strong></td><td>计数结束中断</td><td>软件启动</td><td>高电平允许，低暂停</td><td>写控制字变低，计到 0 变高保持 1</td><td>否（一次有效）</td></tr>
+              <tr><td><strong>方式 1</strong></td><td>可编程单稳负脉冲</td><td><strong>硬件启动</strong></td><td><strong>上升沿触发启动</strong></td><td>触发后变低，宽 N·Tclk 负脉冲，到 0 变高</td><td>可重复触发</td></tr>
+              <tr><td><strong>方式 2</strong></td><td>速率发生器</td><td>软件启动</td><td>高允许，低暂停，上升沿重装</td><td>周期性负脉冲（宽 1 个 CLK）</td><td><strong>是</strong></td></tr>
+              <tr><td><strong>方式 3</strong></td><td>方波发生器</td><td>软件启动</td><td>高允许，低迫高，上升沿重装</td><td>周期性对称方波（偶数 N/2；奇数高比低多1）</td><td><strong>是</strong></td></tr>
+              <tr><td><strong>方式 4</strong></td><td>软件触发选通</td><td>软件启动</td><td>高允许，低暂停</td><td>计到 0 输出 1 个 CLK 宽负脉冲</td><td>否（一次有效）</td></tr>
+              <tr><td><strong>方式 5</strong></td><td>硬件触发选通</td><td><strong>硬件启动</strong></td><td><strong>上升沿触发启动</strong></td><td>触发后计到 0 输出 1 个 CLK 宽负脉冲</td><td>可重复触发</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box"><strong>老师点名必背：</strong>① <strong>方式 1 什么时候启动？</strong>CPU 写入计数初值后<strong>并不立即开始计数</strong>，必须等到 <strong>GATE 引脚出现上升沿</strong>时才启动计数（硬件启动），输出宽为 <code>N × Tclk</code> 的单稳负脉冲！② <strong>方式 3 产生方波</strong>：初值 <code>N = f_CLK / f_OUT</code>（如 2MHz 产生 1MHz 方波则 N=2，控制字 <code>36H</code>），二进制最大 65536（写 0 表示 65536），BCD 最大 9999（写 0000 表示 10000）。</div>`
+      },
+      {
+        id: "q5", type: "简答题", tag: "常考",
+        title: "I/O 接口的 7 大功能、端口编址方式及 3 种程序控制传输方式",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>接口 7 大功能</strong>：① 地址译码与设备选择；② 状态信息应答；③ 提供中断信号；④ 数据格式转换（如并/串）；⑤ 电平转换；⑥ 协调速度（缓冲/锁存）；⑦ 时序控制。</li>
+            <li><strong>两种 I/O 编址方式</strong>：
+              ① <strong>统一编址（存储器映像）</strong>：I/O 占用内存地址空间，用普通访存指令（如 MOV）操作；
+              ② <strong>独立编址（I/O 映像，8086 采用）</strong>：单独 64KB I/O 空间（0000H~FFFFH），通过 <code>M/IO#=0</code> 区分，专用 <code>IN / OUT</code> 指令访问（端口 ≤ FFH 可直接寻址，> FFH 必须用 <code>DX</code> 间址）。
+            </li>
+            <li><strong>3 种程序控制传输方式</strong>：① <strong>同步（无条件）传输</strong>（外设常就绪，如开关/LED）；② <strong>异步查询（条件）传输</strong>（先读状态端口，就绪再传，CPU 效率低）；③ <strong>中断传输</strong>（外设就绪主动发中断通知 CPU，效率最高）。</li>
+          </ul>`
+      },
+      {
+        id: "q6", type: "简答题", tag: "必考",
+        title: "串行通信的几种方式、异步数据格式、波特率计算与 RS-232C 电平",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>按同步方式分</strong>：① <strong>异步通信</strong>（以字符为单位，靠起始位 0 + 停止位 1 定界，字符间隔不固定，无需同步时钟线）；② <strong>同步通信</strong>（去掉起止位，以数据块传输，开头加同步字符，需同步时钟，效率高）。</li>
+            <li><strong>按传输方向分</strong>：单工（单向）、半双工（双向交替，不可同时）、全双工（双向同时）。</li>
+            <li><strong>异步帧格式</strong>：空闲高电平 1 → 起始位（1 位低电平 0）→ 数据位（5~8 位，低位先行）→ 奇偶校验位（可选）→ 停止位（1/1.5/2 位高电平 1）。</li>
+            <li><strong>波特率计算公式</strong>：
+              <ul class="clean-list">
+                <li>位传输时间：<code>Td = 1 / 波特率</code>（如 1200bps → <code>Td = 0.833ms</code>，中点采样延时 <code>Td/2 = 0.417ms</code>）；</li>
+                <li>字符传输率：<code>波特率 / 每帧总位数</code>（如 1200bps，1起+8数+1停=10位 → 120 字符/秒）；</li>
+                <li>8251A 所需收发时钟：<code>TxC = RxC = 波特率 × 波特率因子 K</code>（K 常取 16/32/64），故 8253 分频初值 <code>N = f_CLK / (波特率 × K)</code>（例：2MHz / (1200×16) ≈ 104）。</li>
+              </ul>
+            </li>
+            <li><strong>UART 三大错误检测</strong>：① 奇偶错（PE）；② 帧错（FE，缺停止位）；③ 溢出/丢失错（OE，前字节未读被覆盖）。</li>
+            <li><strong>RS-232C 负逻辑电平</strong>：数据线 TxD/RxD 上，<strong>逻辑 1 为 -3V ~ -15V</strong>，<strong>逻辑 0 为 +3V ~ +15V</strong>（控制线相反：有效为 +3~+15V）。</li>
+          </ul>`
+      },
+      {
+        id: "q7", type: "分析题", tag: "试题讲解原题",
+        title: "74LS138 地址译码分析 ①：8 位 I/O 地址求 8253 与 8251A 端口地址",
+        prompt: `<p><strong>题意</strong>：某电路采用 8 位地址映射（A7~A0）。A7、A3 经与门接 74LS138 的高有效使能端 G1；A0 接低有效使能端 G2A（G2B 接地）；A6、A5、A4 分别接输入端 C、B、A。输出 Y2 选通 8253（A1、A2 接 8253 的 A0、A1）；Y3 与 A2（A2=0有效）共同选通 8251A（A1 接 C/D#）。求两芯片地址范围及 8253 计数器 0、8251 控制/状态口地址。</p>`,
+        answer: `
+          <ol class="clean-list">
+            <li><strong>确定使能条件</strong>：<code>G1 = A7·A3 = 1</code> → <code>A7=1, A3=1</code>；低有效使能接 A0 → <code>A0=0</code>（全为偶地址）。</li>
+            <li><strong>确定 3-8 译码器输出</strong>：输入 <code>CBA = A6 A5 A4</code>：
+              <ul class="clean-list">
+                <li>选通 <strong>Y2</strong>（010）：<code>A6=0, A5=1, A4=0</code> → 地址格式 <code>1010 1 A2 A1 0</code>；</li>
+                <li>选通 <strong>Y3</strong>（011）：<code>A6=0, A5=1, A4=1</code> → 地址格式 <code>1011 1 A2 A1 0</code>。</li>
+              </ul>
+            </li>
+            <li><strong>8253 地址范围</strong>：A2A1 取 00~11 → <code>10101000B ~ 10101110B</code>，即 <strong>A8H ~ AEH</strong>（偶地址：A8H、AAH、ACH、AEH）。其中计数器 0（A1A0=00）为 <strong>A8H</strong>。</li>
+            <li><strong>8251A 地址范围</strong>：片选要求 <code>A2=0</code>，A1 接 C/D#（0 为数据口，1 为控制/状态口）→ <code>10111000B ~ 10111010B</code>，即 <strong>B8H ~ BAH</strong>。其中读状态/写命令口（C/D#=1，即 A1=1）为 <strong>BAH</strong>。</li>
+          </ol>`
+      },
+      {
+        id: "q8", type: "分析题", tag: "试题讲解原题",
+        title: "74LS138 地址译码分析 ②：20 位存储扩展地址范围（EPROM 奇偶体 + 8255）",
+        prompt: `<p><strong>题意（综合试题讲解两道高频题）</strong>：<br/>
+          （A）两片 8K×8 EPROM 共 D0~D7、共 A1~A13，用 A0 区分奇偶体；74LS138 使能条件满足 A19~A14 = 110011。<br/>
+          （B）A19、A18 经与门接 G1，A15、A14 接低有效使能端，A17、A16、A13 接 3-8 输入端；Y6 选两片 2732（ROM0 高/低）、Y7 选两片 2732（ROM1 高/低）；Y0 与 A12~A2 经或门选 8255。</p>`,
+        answer: `
+          <p><strong>（A）两片 8K×8 EPROM 分析：</strong></p>
+          <ul class="clean-list">
+            <li>功能：A0 区分奇偶地址，扩展为 <strong>16K × 8 位</strong>存储器；片内 A13~A0 范围 <code>0000H ~ 3FFFH</code>。</li>
+            <li>高位 A19~A14 = <code>1100 11</code> → 组合后地址范围：<code>1100 1100 0000 0000 0000B ~ 1100 1111 1111 1111 1111B</code> = <strong>CC000H ~ CFFFFH</strong>。</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>（B）4 片 2732 + 8255 分析：</strong></p>
+          <ul class="clean-list">
+            <li>使能条件：<code>A19=1, A18=1</code>；<code>A15=0, A14=0</code>；译码输入 <code>CBA = A17 A16 A13</code>。</li>
+            <li><strong>Y6（110）</strong>：<code>A17=1, A16=1, A13=0</code> → <code>1111 000 A12..A0</code> → <strong>F0000H ~ F1FFFH</strong>（ROM0 高/低分奇偶地址）。</li>
+            <li><strong>Y7（111）</strong>：<code>A17=1, A16=1, A13=1</code> → <code>1111 001 A12..A0</code> → <strong>F2000H ~ F3FFFH</strong>（ROM1 高/低分奇偶地址）。</li>
+            <li><strong>Y0（000）选 8255</strong>：<code>A17=0, A16=0, A13=0</code>，且经或门要求 <code>A12~A2 全为 0</code> → <code>1100 0000 0000 0000 00 A1 A0</code> → <strong>C0000H ~ C0003H</strong>。</li>
+          </ul>`
+      },
+      {
+        id: "q9", type: "分析题", tag: "试题讲解原题",
+        title: "8253 方式 0 波形分析与补全",
+        answer: `
+          <div class="diagram-box">${SVG_8253_MODE0}<div class="diagram-caption">图：8253 方式 0（N=4）典型波形及 GATE 暂停示意图</div></div>
+          <p><strong>答题要点（踩分句直接背）：</strong></p>
+          <ul class="clean-list">
+            <li>① 方式 0 为<strong>计数结束中断</strong>，软件启动，计数值一次有效；</li>
+            <li>② 写入控制字后，<code>OUT</code> 立刻变为<strong>低电平 0</strong>；写入计数初值 N 后，在 <code>GATE = 1</code> 时于 CLK 下降沿开始减 1 计数；</li>
+            <li>③ 计数期间若 <strong><code>GATE</code> 变为低电平 0，则暂停计数</strong>，<code>OUT</code> 保持低电平，待 <code>GATE</code> 恢复高电平后继续接着减 1；</li>
+            <li>④ 当计数器减到 <strong>0</strong> 时，<code>OUT</code> 立即由 0 跳变为<strong>高电平 1</strong> 并一直保持，停止计数（如需再次计数必须重新写初值）。</li>
+          </ul>`
+      },
+      {
+        id: "q10", type: "分析题", tag: "复习重点必看",
+        title: "汇编代码改错高频陷阱大全（针对“两行改错如 INC”题型）",
+        prompt: `<pre><code>; 示例含错代码（源自《复习代码》数组每元素加1，找出其中 2 处错误！）
+DATA SEGMENT
+  ARRAY DW 100 DUP(?)
+DATA ENDS
+CODE SEGMENT
+  ASSUME DS:DATA, CS:CODE
+START:
+  MOV AX, DATA
+  MOV DS, AX
+  LEA BX, ARRAY
+  MOV CX, LENGTH ARRAY
+AA1:
+  INC WORD PTR [BX], 1    ; ← 错误1！
+  ADD BX, 2
+  LOOP AA1
+  MOV 4C00H               ; ← 错误2！
+  INT 21H
+CODE ENDS
+END START</code></pre>`,
+        answer: `
+          <ul class="clean-list">
+            <li><strong>错误 1</strong>：<code>INC WORD PTR [BX], 1</code> 错！<code>INC</code> 是单操作数指令，不能带第二个操作数 <code>, 1</code>，应改为 <code>INC WORD PTR [BX]</code>（或改为 <code>ADD WORD PTR [BX], 1</code>）。</li>
+            <li><strong>错误 2</strong>：<code>MOV 4C00H</code> 缺少目的寄存器，应改为 <code>MOV AX, 4C00H</code>。</li>
+          </ul>
+          <div class="tip-box"><strong>考场改错 6 大高频检查清单：</strong>
+            ① <code>INC / DEC</code> 多写了个 <code>, 1</code>；
+            ② <code>MOV DS, DATA</code>（错！段寄存器不能直接送立即数，必须经 AX 中转）；
+            ③ <code>OUT 0DDF3H, AL</code>（错！端口地址 > FFH 时必须先 <code>MOV DX, 0DDF3H</code> 再 <code>OUT DX, AL</code>）；
+            ④ <code>MOV [BX], [SI]</code>（错！内存到内存不能直接 MOV）；
+            ⑤ <code>SHL AL, 4</code>（错！8086 移位超过 1 位必须用 <code>CL</code>：<code>MOV CL, 4</code> 再 <code>SHL AL, CL</code>）；
+            ⑥ 字数组指针只 <code>INC BX</code> 没 <code>ADD BX, 2</code>，或 <code>LDSB</code> 拼写错（正确为 <code>LODSB</code>）、<code>ASSME</code> 拼写错（<code>ASSUME</code>）。
+          </div>`
+      },
+      {
+        id: "q11", type: "设计题", tag: "2023真题/试题讲解",
+        title: "综合设计 ①：8253（DDF0H~DDF3H）+ 8259A 级联产生定时中断（画图 + 初始化 + ISR）",
+        prompt: `<p><strong>题意</strong>：8253 端口地址 <code>DDF0H~DDF3H</code>，计数器 0 方式 3，<code>CLK0=1MHz</code>，输出 <code>OUT0=1kHz</code> 方波；计数器 1 方式 4，用 <code>OUT0</code> 作计数脉冲，计数值 500；计到 0 向 CPU 发中断请求，CPU 响应中断后在中断服务程序中重新写入 500 继续计数。要求：① 画出硬件连接图；② 编写 8253、8259A 初始化、中断向量设置与 ISR。</p>`,
+        answer: `
+          <div class="diagram-box">${SVG_8253_8259}<div class="diagram-caption">图：8253 通道 0/1 级联 + 8259A IR0 定时中断硬件框图</div></div>
+          <p><strong>参数计算：</strong></p>
+          <ul class="clean-list">
+            <li>通道 0：<code>N0 = 1MHz / 1kHz = 1000 = 03E8H</code>；控制字（通道0、16位、方式3、二进制）= <code>00110110B = 36H</code>；端口 <code>DDF0H</code>。</li>
+            <li>通道 1：<code>N1 = 500 = 01F4H</code>；控制字（通道1、16位、方式4、二进制）= <code>01111000B = 78H</code>；端口 <code>DDF1H</code>。（注：2023真题代码误写 <code>01110100B=74H</code> 为方式2，按题意方式 4 严格应为 <strong>78H</strong>！）</li>
+            <li>8259A（设偶地址 <code>20H</code>、奇地址 <code>21H</code>，类型号 <code>E0H~E7H</code>，接 IR0）：<code>ICW1=13H</code>（单片、边沿、需ICW4）、<code>ICW2=E0H</code>、<code>ICW4=01H</code>。</li>
+          </ul>
+          <pre><code>; 1. 初始化 8253（控制口 DDF3H，通道0 DDF0H，通道1 DDF1H）
+MOV DX, 0DDF3H
+MOV AL, 36H          ; 通道0，方式3，16位二进制
+OUT DX, AL
+MOV DX, 0DDF0H
+MOV AX, 1000         ; 03E8H：先写低字节 E8H，再写高字节 03H
+OUT DX, AL
+MOV AL, AH
+OUT DX, AL
+
+MOV DX, 0DDF3H
+MOV AL, 78H          ; 通道1，方式4，16位二进制
+OUT DX, AL
+MOV DX, 0DDF1H
+MOV AX, 500          ; 01F4H：先写低字节 F4H，再写高字节 01H
+OUT DX, AL
+MOV AL, AH
+OUT DX, AL
+
+; 2. 初始化 8259A（20H 偶地址, 21H 奇地址）
+CLI
+MOV AL, 13H          ; ICW1：边沿、单片、需ICW4
+OUT 20H, AL
+MOV AL, 0E0H         ; ICW2：中断类型号 E0H~E7H
+OUT 21H, AL
+MOV AL, 01H          ; ICW4：8086、非自动EOI、全嵌套
+OUT 21H, AL
+MOV AL, 0FEH         ; OCW1：仅开放 IR0 (可选)
+OUT 21H, AL
+
+; 3. 写入类型号 E0H 的中断向量
+MOV AX, 0
+MOV ES, AX
+MOV DI, 0E0H * 4
+MOV AX, OFFSET ISR_PROC
+MOV ES:[DI], AX
+MOV AX, SEG ISR_PROC
+MOV ES:[DI+2], AX
+STI
+MAIN_LOOP: JMP MAIN_LOOP
+
+; 4. 中断服务子程序
+ISR_PROC PROC FAR
+  PUSH AX
+  PUSH DX
+  MOV DX, 0DDF1H     ; 重装计数器 1 初值 500
+  MOV AX, 500
+  OUT DX, AL
+  MOV AL, AH
+  OUT DX, AL
+  MOV AL, 20H        ; 向 8259A 偶地址发一般 EOI
+  OUT 20H, AL
+  POP DX
+  POP AX
+  IRET
+ISR_PROC ENDP</code></pre>
+          <div class="tip-box"><strong>避坑提醒：</strong>① 注意 <code>MOV DX, 0DDF3H</code>（课件 Slide 7 把第一行控制口笔误写成 DDF0H，实际应为控制口 DDF3H！）；② EOI 命令 <code>20H</code> 是 <code>OCW2</code>，必须写给 <strong>8259A 偶地址（A0=0）</strong>，千万别写错成奇地址！</div>`
+      },
+      {
+        id: "q12", type: "设计题", tag: "复习重点附图",
+        title: "综合设计 ②：【例 8-7】8253 计数器 2 + 8255A 控制扬声器发 500Hz 声音（按 Esc 停止）",
+        prompt: `<p><strong>题意（《接口复习重点》唯一附图！）</strong>：用 8253 计数器 2 控制扬声器发出 500Hz 声音，按 Esc 键停止。已知 <code>CLK2 = 1.193MHz</code>，8253 地址 <code>40H~43H</code>，8255A 地址 <code>60H~63H</code>。PB0 控制 GATE2（PB0=1 计数），PB1 控制输出与门开关（PB1=1 发声）。</p>`,
+        answer: `
+          <div class="diagram-box">${SVG_SPEAKER_8_7}<div class="diagram-caption">图：例 8-7 8253 通道 2 + 8255A 控制扬声器硬件电路图</div></div>
+          <ul class="clean-list">
+            <li><strong>计数初值</strong>：<code>N = 1,193,000 / 500 = 2386</code>（<code>0952H</code>）。</li>
+            <li><strong>8253 控制字</strong>：通道 2（10）、16 位先低后高（11）、方式 3 方波（011）、二进制（0）→ <code>10110110B = B6H</code>，写控制口 <code>43H</code>；初值写通道 2 口 <code>42H</code>。</li>
+            <li><strong>8255A 控制</strong>：读 <code>61H</code>（PB 口），与 <code>03H</code> 相或（使 <code>PB1=1, PB0=1</code>）开启计数和发声；按下 Esc（ASCII <code>1BH</code>）后与 <code>0FCH</code> 相与（使 <code>PB1=0, PB0=0</code>）关闭发声。</li>
+          </ul>
+          <pre><code>; 1. 初始化 8253 通道 2
+MOV AL, 0B6H        ; 通道2，先低后高，方式3，二进制
+OUT 43H, AL
+MOV AX, 2386        ; 1.193MHz / 500Hz = 2386
+OUT 42H, AL         ; 先送低 8 位
+MOV AL, AH
+OUT 42H, AL         ; 再送高 8 位
+
+; 2. 打开 8255A PB0(GATE2) 和 PB1(输出开关)
+IN  AL, 61H
+OR  AL, 03H         ; PB1=1, PB0=1，开始发 500Hz 声音
+OUT 61H, AL
+
+; 3. 等待按下 Esc 键 (1BH)
+WAIT_ESC:
+  MOV AH, 01H       ; DOS 键盘输入检测
+  INT 21H
+  CMP AL, 1BH       ; 是否 Esc 键？
+  JNE WAIT_ESC
+
+; 4. 关闭发声
+IN  AL, 61H
+AND AL, 0FCH        ; PB1=0, PB0=0，停止发声
+OUT 61H, AL</code></pre>`
+      },
+      {
+        id: "q13", type: "设计题", tag: "试题讲解原题",
+        title: "综合设计 ③：8255A（C0H~C3H）+ 8253（C8H~CBH）开关控制 LED 0.5s 亮/0.5s 灭",
+        prompt: `<p><strong>题意</strong>：查询 8255A 的 PA0 开关，用 PB0 控制 8253 的 GATE；8253 输入 <code>CLK = 2MHz</code>，输出驱动 LED 以 0.5s 亮、0.5s 灭（即 1Hz 方波）闪烁。8255 地址 <code>C0H~C3H</code>，8253 地址 <code>C8H~CBH</code>。</p>`,
+        answer: `
+          <ul class="clean-list">
+            <li><strong>8255A 控制字</strong>：A 口方式 0 输入、B 口方式 0 输出、C 口输入 → <code>10011001B = 99H</code>（写 <code>C3H</code>）。</li>
+            <li><strong>8253 级联分频</strong>：总分频系数 <code>2MHz / 1Hz = 2×10⁶</code>，单通道最大 65536 不够，必须两级级联：通道 0 计 <code>1000</code>（方式 2/3，BCD 控制字 <code>35H</code> 或二进制 <code>36H</code>），通道 1 计 <code>2000</code>（方式 3 方波，BCD 控制字 <code>77H</code> 或二进制 <code>76H</code>）。</li>
+          </ul>
+          <pre><code>; 初始化 8255A (控制口 0C3H)
+MOV AL, 99H
+OUT 0C3H, AL
+
+; 初始化 8253 通道 0 (方式2 BCD, 初值 1000 -> 1000H)
+MOV AL, 35H
+OUT 0CBH, AL
+MOV AL, 00H
+OUT 0C8H, AL
+MOV AL, 10H
+OUT 0C8H, AL
+
+; 初始化 8253 通道 1 (方式3 BCD, 初值 2000 -> 2000H)
+MOV AL, 77H
+OUT 0CBH, AL
+MOV AL, 00H
+OUT 0C9H, AL
+MOV AL, 20H
+OUT 0C9H, AL
+
+; 查询 PA0 控制 PB0 (GATE)
+CHECK:
+  IN   AL, 0C0H      ; 读 PA 口
+  TEST AL, 01H       ; 检测 PA0
+  JZ   LED_ON        ; 假设低电平开关按下
+  MOV  AL, 00H       ; 关闭 GATE (PB0=0)
+  OUT  0C1H, AL
+  JMP  CHECK
+LED_ON:
+  MOV  AL, 01H       ; 打开 GATE (PB0=1)
+  OUT  0C1H, AL
+  JMP  CHECK</code></pre>`
+      },
+      {
+        id: "q14", type: "设计题", tag: "试题讲解原题",
+        title: "综合设计 ④：8255A（A0H~A3H）+ 8259A（A8H~A9H）按键触发 IR7 中断输出 00111100B",
+        prompt: `<p><strong>题意</strong>：8255 PA0 按键产生上升沿中断接入 8259 IR7；响应中断后向 8255 PB 口输出 <code>00111100B</code>。8255 地址 <code>A0H~A3H</code>，8259 地址 <code>A8H~A9H</code>；中断类型号 <code>A0H~A7H</code>，完全嵌套，一般 EOI，屏蔽 IR0~IR4。</p>`,
+        answer: `
+          <ul class="clean-list">
+            <li><strong>8255A</strong>：A 方式 0 输入、B 方式 0 输出 → <code>99H</code>（写 <code>A3H</code>）。</li>
+            <li><strong>8259A</strong>（偶地址 <code>A8H</code>，奇地址 <code>A9H</code>）：
+              <code>ICW1 = 13H</code>（边沿、单片、需ICW4，写 A8H）；
+              <code>ICW2 = 0A0H</code>（类型号 A0H~A7H，故 IR7 为 <strong>0A7H</strong>，写 A9H）；
+              <code>ICW4 = 01H</code>（8086、全嵌套、非自动EOI，写 A9H）；
+              <code>OCW1 = 00011111B = 1FH</code>（屏蔽 IR0~IR4，开放 IR5~IR7，写 A9H）；
+              中断结束 <code>OCW2 = 20H</code>（一般 EOI，写 A8H）。
+            </li>
+          </ul>
+          <pre><code>; 1. 初始化 8255A
+MOV AL, 99H
+OUT 0A3H, AL
+
+; 2. 填类型号 0A7H 的中断向量表
+CLI
+CLD
+MOV AX, 0
+MOV ES, AX
+MOV DI, 4 * 0A7H
+MOV AX, OFFSET INTPROC
+STOSW
+MOV AX, SEG INTPROC
+STOSW
+
+; 3. 初始化 8259A (A8H 偶, A9H 奇)
+MOV AL, 13H          ; ICW1 -> A8H
+OUT 0A8H, AL
+MOV AL, 0A0H         ; ICW2 -> A9H (IR0~IR7 -> A0H~A7H)
+OUT 0A9H, AL
+MOV AL, 01H          ; ICW4 -> A9H
+OUT 0A9H, AL
+MOV AL, 1FH          ; OCW1 -> A9H (屏蔽 IR0~IR4)
+OUT 0A9H, AL
+STI
+
+WAIT_LOOP: JMP WAIT_LOOP
+
+; 4. 中断服务子程序
+INTPROC PROC FAR
+  PUSH AX
+  MOV AL, 00111100B
+  OUT 0A1H, AL       ; 输出到 8255 PB 口
+  MOV AL, 20H        ; 发一般 EOI 到 8259A 偶地址 A8H
+  OUT 0A8H, AL
+  POP AX
+  IRET
+INTPROC ENDP</code></pre>
+          <div class="tip-box"><strong>注意修正课件笔误：</strong>原课件 Slide 20~22 中把 A8/A9 奇偶口写反了、把 0A7H 漏写成 07H、把 ES 拼成 EX，上面代码已全部修正为标准正确写法！</div>`
+      },
+      {
+        id: "q15", type: "设计题", tag: "串口必看",
+        title: "综合设计 ⑤：8253 + 8251A 异步串行接口初始化与查询收发（1200bps, K=16）",
+        prompt: `<p><strong>题意</strong>：8251A 异步方式，1200bps，波特率因子 16，8 位数据，1 位停止，无校验。8253 端口 <code>A0H~A6H</code>（CLK0=2MHz），8251A 端口 <code>B0H</code>（数据）、<code>B2H</code>（控制/状态）。</p>`,
+        answer: `
+          <ul class="clean-list">
+            <li><strong>8253 初值</strong>：<code>TxC = RxC = 1200 × 16 = 19200Hz</code> → <code>N = 2,000,000 / 19200 ≈ 104</code>（只写低 8 位即可，控制字 <code>00010110B = 16H</code> 或 16 位 <code>36H</code>）。</li>
+            <li><strong>8251A 初始化顺序</strong>：先写 3 个 00H + 复位字 <code>40H</code>（确保进入方式字状态）→ 写<strong>方式字</strong> <code>01001110B = 4EH</code>（1位停止 <code>01</code>、无校验 <code>00</code>、8位数据 <code>11</code>、因子×16 <code>10</code>）→ 写<strong>操作命令字</strong> <code>00010101B = 15H</code>（或 <code>45H</code> 含清错，允许收发 RXE=1, TXEN=1）。</li>
+            <li><strong>查询状态位</strong>：读 <code>B2H</code>，<code>D0 (TxRDY) = 1</code> 允许发送；<code>D1 (RxRDY) = 1</code> 表示收到数据可读。</li>
+          </ul>
+          <pre><code>; 初始化 8253 通道 0 提供 19.2kHz 时钟
+MOV AL, 36H
+OUT 0A6H, AL
+MOV AL, 104
+OUT 0A0H, AL
+MOV AL, 0
+OUT 0A0H, AL
+
+; 初始化 8251A (控制/状态口 B2H，数据口 B0H)
+MOV AL, 4EH          ; 方式字：1停止、无校验、8数据、×16
+OUT 0B2H, AL
+MOV AL, 15H          ; 命令字：清错误标志、允许接收和发送
+OUT 0B2H, AL
+
+; 查询发送子程序（发送 BL 中字符）
+SEND_CHAR:
+  IN   AL, 0B2H
+  TEST AL, 01H       ; 检查 D0 = TxRDY
+  JZ   SEND_CHAR
+  MOV  AL, BL
+  OUT  0B0H, AL
+  RET
+
+; 查询接收子程序（结果存 AL）
+RECV_CHAR:
+  IN   AL, 0B2H
+  TEST AL, 02H       ; 检查 D1 = RxRDY
+  JZ   RECV_CHAR
+  IN   AL, 0B0H
+  RET</code></pre>`
+      },
+      {
+        id: "q16", type: "汇编题", tag: "汇编高频",
+        title: "汇编程序设计 ①：数据分组移位、奇偶分离、正负数分离、小写转大写",
+        answer: `
+          <p><strong>1）判断 MEM 奇偶（奇数存 MEMA，偶数存 MEMB）：</strong></p>
+          <pre><code>MOV AX, MEM
+TEST AX, 0001H       ; 检测最低位（或用 SHR AX, 1 后 JC + RCL 恢复）
+JNZ IS_ODD
+MOV MEMB, AX
+JMP DONE
+IS_ODD:
+MOV MEMA, AX
+DONE:</code></pre>
+          <p><strong>2）以 '$' 结束的字符串小写字母转大写：</strong></p>
+          <pre><code>LEA BX, STR
+A1:
+  MOV AL, [BX]
+  CMP AL, '$'
+  JE  DONE
+  CMP AL, 'a'
+  JB  NEXT
+  CMP AL, 'z'
+  JA  NEXT
+  SUB AL, 20H        ; 小写转大写减 20H
+  MOV [BX], AL
+NEXT:
+  INC BX
+  JMP A1
+DONE:</code></pre>
+          <p><strong>3）将 DX 按 4 位一组拆到 AL、BL、CL、DL 低 4 位：</strong></p>
+          <pre><code>MOV AX, DX
+AND AL, 0FH          ; AL = D3~D0
+MOV BL, DL
+MOV CL, 4
+SHR BL, CL           ; BL = D7~D4
+AND AH, 0FH          ; 暂存 D11~D8
+MOV DL, DH
+SHR DL, CL           ; DL = D15~D12
+MOV CL, AH           ; CL = D11~D8</code></pre>`
+      },
+      {
+        id: "q17", type: "汇编题", tag: "汇编高频",
+        title: "汇编程序设计 ②：带符号最大值/冒泡排序、压缩 BCD 累加、XLAT 查表与串传送",
+        answer: `
+          <p><strong>1）带符号字节数组从大到小冒泡排序（注意带符号用 JGE / JG！）：</strong></p>
+          <pre><code>MOV CX, COUNT - 1
+LOOP1:
+  MOV DX, CX
+  MOV SI, 0
+LOOP2:
+  MOV AL, BUFF[SI]
+  CMP AL, BUFF[SI+1]
+  JGE COT            ; 带符号数比较：>= 不交换（无符号用 JAE）
+  XCHG AL, BUFF[SI+1]
+  MOV BUFF[SI], AL
+COT:
+  INC SI
+  LOOP LOOP2
+  MOV CX, DX
+  LOOP LOOP1</code></pre>
+          <p><strong>2）100 个压缩 BCD 字节求和（重点掌握 <code>DAA</code> 十进制调整）：</strong></p>
+          <pre><code>LEA BX, XBCD
+MOV CX, 100
+MOV AX, 0
+AGAIN:
+  ADD  AL, [BX]
+  DAA                ; 低字节 BCD 调整（进位送 CF）
+  XCHG AL, AH
+  ADC  AL, 0         ; 高字节加进位
+  DAA                ; 高字节 BCD 调整
+  XCHG AH, AL
+  INC  BX
+  LOOP AGAIN
+MOV YBCD, AX</code></pre>
+          <p><strong>3）查表转换（XLAT）与数据块传送（REP MOVSW）：</strong></p>
+          <pre><code>; XLAT：BX=表首址，AL=索引，执行 XLAT 后 AL = DS:[BX+AL]
+LEA BX, TABLE
+MOV AL, [SI]
+XLAT
+
+; 数据块传送：DS:SI -> ES:DI，CX=字数
+CLD
+REP MOVSW</code></pre>`
+      },
+      {
+        id: "j18", type: "简答题", tag: "第2章",
+        title: "8086 最小模式与最大模式的区别，以及基本读/写总线周期（T1~T4）逐拍动作",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>模式切换引脚 <code>MN/MX#</code></strong>：接 <code>+5V</code> 为<strong>最小模式（单处理器）</strong>，8086 引脚直接输出 <code>M/IO#、RD#、WR#、ALE、DT/R#、DEN#、INTA#</code>，外配 3 片 74LS373 地址锁存器 + 2 片 74LS245 双向缓冲器；接 <code>GND</code> 为<strong>最大模式（多处理器）</strong>，CPU 输出 <code>S2#~S0#</code> 状态码由外部 <strong>8288 总线控制器</strong>译码生成总线控制信号。</li>
+            <li><strong>基本总线周期 T1~T4</strong>：
+              <br/>• <strong>T1</strong>：输出 20 位地址与 <code>BHE#</code>、<code>M/IO#</code>，发出 <code>ALE</code> 脉冲在其下降沿锁存地址；
+              <br/>• <strong>T2</strong>：撤地址，读周期 <code>AD15~AD0</code> 浮空且 <code>RD#=0</code>，写周期送数据且 <code>WR#=0</code>，<code>DEN#=0</code>；
+              <br/>• <strong>T3</strong>：传输数据并检测 <code>READY</code>，若慢速外设拉低 <code>READY</code> 则插入若干等待周期 <code>Tw</code>；
+              <br/>• <strong>T4</strong>：读周期前沿采样数据，随后撤销读写命令与数据选通，周期结束。</li>
+          </ul>`
+      },
+      {
+        id: "j19", type: "简答题", tag: "第6章",
+        title: "DMA（直接存储器存取）传输原理、总线申请过程（HOLD / HLDA）及与中断方式的区别",
+        answer: `
+          <ul class="clean-list">
+            <li><strong>DMA 原理</strong>：由专用 DMA 控制器（如 8237A）临时接管系统地址、数据与控制总线，<strong>绕开 CPU 直接在高速外设与主存之间成块传送数据</strong>。</li>
+            <li><strong>总线交接 4 步</strong>：① 外设向 DMAC 发 <code>DREQ</code>；② DMAC 向 8086 发总线请求 <code>HOLD=1</code>；③ 8086 在当前总线周期结束后让出总线（三态浮空）并回送 <code>HLDA=1</code>；④ DMAC 完成成块高速传送后撤销 <code>HOLD</code>，归还总线控制权。</li>
+            <li><strong>DMA vs 中断</strong>：中断每传 1 字节都要靠 CPU 执行指令（压栈/读入/存内存/弹栈），开销大；DMA 仅在块首尾由 CPU 初始化与收尾，传送期间完全不占用 CPU 指令周期，速率最高！</li>
+          </ul>`
+      },
+      {
+        id: "j20", type: "分析题", tag: "第2~3章",
+        title: "8086 运算标志位逐位判定实战（ADD / SUB / INC 后 CF、ZF、SF、OF、PF 全解析）",
+        prompt: `<p>设初始 <code>AL = 7AH</code>，<code>BL = 48H</code>，依次分析执行下列独立指令后 <code>AL</code> 与 <code>CF、ZF、SF、OF、PF</code> 的值：① <code>ADD AL, BL</code>；② <code>SUB AL, BL</code>；③ <code>ADD AL, 86H</code>；④ <code>INC AL</code>（原 <code>CF=1</code>）。</p>`,
+        answer: `
+          <ol class="clean-list">
+            <li><strong><code>ADD AL, BL</code>（<code>7AH + 48H = C2H</code> = <code>1100_0010B</code>）</strong>：无进位 <code>CF=0</code>；非零 <code>ZF=0</code>；最高位为 1 故 <code>SF=1</code>；两正数（+122 + +72）相加得负数故溢出 <strong><code>OF=1</code></strong>；低 8 位含 3 个 1（奇）故 <code>PF=0</code>。</li>
+            <li><strong><code>SUB AL, BL</code>（<code>7AH - 48H = 32H</code> = <code>0011_0010B</code>）</strong>：无借位 <code>CF=0</code>；<code>ZF=0</code>；<code>SF=0</code>；<code>OF=0</code>；含 3 个 1 故 <code>PF=0</code>。</li>
+            <li><strong><code>ADD AL, 86H</code>（<code>7AH + 86H = 100H → AL = 00H</code>）</strong>：产生最高位进位 <strong><code>CF=1</code></strong>；结果为 0 故 <strong><code>ZF=1</code></strong>；<code>SF=0</code>；异号相加绝不溢出故 <code>OF=0</code>；00H 含 0 个 1（偶）故 <strong><code>PF=1</code></strong>！</li>
+            <li><strong><code>INC AL</code>（<code>7AH → 7BH</code>）</strong>：<strong>重要考点：<code>INC/DEC</code> 绝不影响 <code>CF</code>！</strong>故 <code>CF</code> 仍保持原值 <code>1</code>；<code>ZF=0, SF=0, OF=0</code>；<code>7BH=0111_1011B</code> 含 6 个 1（偶）故 <code>PF=1</code>。</li>
+          </ol>`
+      },
+      {
+        id: "j21", type: "分析题", tag: "第7章",
+        title: "8253 级联分频设计：2MHz 输入时钟产生 0.5Hz 方波（超 65536 上限必考题型！）",
+        prompt: `<p>已知 8253 输入时钟 <code>CLK0 = 2MHz</code>，要求输出周期为 2 秒（即 <code>0.5Hz</code>）的对称方波，控制口地址 <code>43H</code>，通道 0/1 端口 <code>40H / 41H</code>。请设计硬件连接与初始化程序。</p>`,
+        answer: `
+          <p><strong>1）分频计算与硬件连接：</strong>总分频系数 <code>N = 2,000,000 / 0.5 = 4,000,000 &gt; 65536</code>，单通道无法完成，必须<strong>两级级联</strong>：把通道 0 的 <code>OUT0</code> 连接到通道 1 的 <code>CLK1</code>，<code>GATE0/GATE1</code> 均接 <code>+5V</code>。</p>
+          <p>拆分初值：通道 0 分频 <strong><code>N0 = 2000</code></strong>（方式 2 或 3，输出 1kHz），通道 1 分频 <strong><code>N1 = 2000</code></strong>（必须用<strong>方式 3 方波</strong>，输出 0.5Hz 对称方波！），总分频 = <code>2000 × 2000 = 4,000,000</code>。</p>
+          <pre><code>; 通道0：方式2（或3）、先低后高、二进制 -> 00 11 010 0 B = 34H
+MOV AL, 34H
+OUT 43H, AL
+MOV AX, 2000      ; 07D0H
+OUT 40H, AL       ; 先送低字节 D0H
+MOV AL, AH
+OUT 40H, AL       ; 再送高字节 07H
+
+; 通道1：方式3（方波）、先低后高、二进制 -> 01 11 011 0 B = 76H
+MOV AL, 76H
+OUT 43H, AL
+MOV AX, 2000
+OUT 41H, AL
+MOV AL, AH
+OUT 41H, AL</code></pre>`
+      },
+      {
+        id: "j22", type: "设计题", tag: "第5章",
+        title: "8086 16 位 RAM 扩展设计：用 2 片 62256（32K×8）构成 64KB 内存（起始地址 20000H）",
+        answer: `
+          <ol class="clean-list">
+            <li><strong>容量与芯片分组</strong>：<code>64KB = 32K 字</code>，需 2 片 62256：<strong>偶地址体（低体）</strong>接数据总线 <code>D0~D7</code>，<strong>奇地址体（高体）</strong>接 <code>D8~D15</code>。</li>
+            <li><strong>片内地址线连接（跳开 A0！）</strong>：32KB 芯片有 15 根地址线 <code>A14~A0</code>，分别接 CPU 的 <strong><code>A15~A1</code></strong>！</li>
+            <li><strong>高位地址译码</strong>：地址范围 <code>20000H ~ 2FFFFH</code>，高位 <code>A19~A16 = 0010B</code> 保持不变，且访存 <code>M/IO# = 1</code>，译码产生低有效组片选 <code>CS_group#</code>。</li>
+            <li><strong>RAM 奇偶体独立读写选通（与 ROM 的最大区别！）</strong>：
+              <br/>• 偶片片选：<code>CS_even# = CS_group# OR A0</code>（仅当 <code>A0=0</code> 时选中偶片写低字节或整字）；
+              <br/>• 奇片片选：<code>CS_odd# = CS_group# OR BHE#</code>（仅当 <code>BHE#=0</code> 时选中奇片写高字节或整字）；
+              <br/>• 两片 <code>OE#</code> 均接 <code>MEMR#</code>，<code>WE#</code> 均接 <code>MEMW#</code>。</li>
+          </ol>`
+      },
+      {
+        id: "j23", type: "设计题", tag: "第7章",
+        title: "8255A 方式 1 选通中断输出握手流程（OBF# / ACK# / INTR）与 BSR 置位开中断编程",
+        answer: `
+          <p><strong>1）A 口方式 1 输出 4 步硬件握手流程：</strong></p>
+          <ol class="clean-list">
+            <li>CPU 执行 <code>OUT</code> 将字节写入 A 口输出锁存器，硬件自动拉低 <strong><code>OBF# = 0</code>（PC7）</strong>通知外设“数据已备好”，同时清除 <code>INTR</code>；</li>
+            <li>外设检测到 <code>OBF# = 0</code> 后取走数据，并回送负脉冲应答信号 <strong><code>ACK# = 0</code>（PC6）</strong>；</li>
+            <li>8255A 收到 <code>ACK#</code> 后自动将 <code>OBF#</code> 恢复为高电平 <code>1</code>；</li>
+            <li>若内部中断允许触发器 <strong><code>INTE_A = 1</code>（由 PC6 按位置 1 控制！）</strong>，8255A 立即拉高 <strong><code>INTR = 1</code>（PC3）</strong>向 CPU 申请下一次发送中断！</li>
+          </ol>
+          <p><strong>2）初始化与 BSR 开中断汇编（设控制口 63H）：</strong></p>
+          <pre><code>; 方式字：A口方式1输出(1 01 0 0 0 0 0 B = A0H)
+MOV AL, 0A0H
+OUT 63H, AL
+; BSR 置位控制字（D7=0）：将 PC6(位号110)置1(D0=1)以开放 INTE_A -> 0000_1101B = 0DH
+MOV AL, 0DH
+OUT 63H, AL</code></pre>`
+      },
+      {
+        id: "j24", type: "汇编题", tag: "第4章",
+        title: "汇编综合实战：两 64 位无符号数相加（ADC 进位链）与字符串小写字母计数",
+        answer: `
+          <p><strong>1）多字节/多字高精度相加（核心：先 <code>CLC</code>，循环内用 <code>ADC</code>，且用 <code>INC/LEA</code> 保护 CF 不变！）：</strong></p>
+          <pre><code>; NUM1、NUM2 各占 4 个字（64位，低字在低地址），结果存 NUM1
+LEA SI, NUM1
+LEA DI, NUM2
+MOV CX, 4
+CLC                ; 首次相加前清 CF=0
+ADD_LP:
+  MOV AX, [SI]
+  ADC AX, [DI]     ; 带进位相加
+  MOV [SI], AX
+  INC SI           ; 注意：必须用 INC（不影响 CF），绝不能用 ADD SI, 2（会破坏 CF）！
+  INC SI
+  INC DI
+  INC DI
+  LOOP ADD_LP</code></pre>
+          <p><strong>2）统计字符串中 'a'~'z' 小写字母个数存 COUNT：</strong></p>
+          <pre><code>LEA SI, STR_BUF
+MOV CX, LEN
+XOR BL, BL         ; 计数器清零
+CNT_LP:
+  MOV AL, [SI]
+  CMP AL, 'a'
+  JB  NEXT_CH
+  CMP AL, 'z'
+  JA  NEXT_CH
+  INC BL           ; 落在 'a'~'z' 内计数+1
+NEXT_CH:
+  INC SI
+  LOOP CNT_LP
+MOV COUNT, BL</code></pre>`
+      }
+    ];
+
+    /* ======================== 九章知识点精讲数据（16大深度专题） ======================== */
+    const KNOWLEDGE = [
+      {
+        tag: "第 1~2 章", badge: "badge-teal", title: "微机组成、三总线与 8086 CPU 内部结构（BIU & EU）",
+        html: `
+          <div class="kp-sub">1. 微机体系结构、三总线与 8086 基本指标</div>
+          <p class="kp-desc">冯·诺依曼结构微机由 CPU（运算器 + 控制器）、存储器、I/O 接口及<strong>三大系统总线</strong>（<strong>地址总线 AB</strong> 单向决定寻址空间、<strong>数据总线 DB</strong> 双向决定一次传送字长、<strong>控制总线 CB</strong> 传送读写与中断/DMA 联络信号）组成。</p>
+          <ul class="clean-list">
+            <li><strong>8086 核心参数（高频填空）</strong>：<strong>16 位内部与外部数据总线</strong>（8088 外部仅 8 位）、<strong>20 位地址总线（可直接寻址 2²⁰ = 1MB 内存）</strong>、<strong>16 位 I/O 端口地址（独立编址 64KB I/O 空间）</strong>、256 级中断，支持单机最小模式与多机最大模式。</li>
+          </ul>
+          <div class="kp-sub">2. BIU 与 EU 双部件并行流水线</div>
+          <ul class="clean-list">
+            <li><strong>总线接口单元（BIU）</strong>：负责 CPU 与外部内存、I/O 端口的全部数据交换（取指令、读操作数、写运算结果），内含 4 个 16 位段寄存器（CS/DS/SS/ES）、指令指针 IP、<strong>20 位物理地址加法器</strong>与 <strong>6 字节预取指令队列</strong>（8088 为 4 字节）。</li>
+            <li><strong>执行单元（EU）</strong>：负责从队列取出指令译码并执行，内含 8 个通用寄存器、16 位 ALU、内部暂存器与标志寄存器 FR。<strong>并行原理</strong>：只要队列空出 ≥ 2 字节且总线空闲，BIU 自动预取后续指令，使<strong>取指与执行重叠并行</strong>，显著提升效率（遇到跳转指令时清空指令队列）。</li>
+          </ul>
+          <div class="kp-sub">3. 14 个 16 位内部寄存器功能与隐含约定速记</div>
+          <ul class="clean-list">
+            <li><strong>4 个数据寄存器（均可拆高/低 8 位）</strong>：<code>AX</code>（累加器，乘除/I/O/查表隐含使用）、<code>BX</code>（基址寄存器，唯一可用于间址的数据寄存器）、<code>CX</code>（计数寄存器，<code>LOOP/REP</code> 用 CX，多位移位/循环移位用 <code>CL</code>）、<code>DX</code>（数据寄存器，&gt;FFH 端口号存放及 16 位乘除高 16 位）。</li>
+            <li><strong>4 个指针/变址寄存器（不可拆 8 位）</strong>：<code>SP</code>（堆栈顶指针，默认配 SS）、<code>BP</code>（堆栈基址指针，默认配 SS）、<code>SI</code>（源变址，默认配 DS）、<code>DI</code>（目的变址，串操作默认配 ES）。</li>
+            <li><strong>4 个段寄存器 + IP + FR</strong>：<code>CS:IP</code> 指向下一条待取指令；<code>SS:SP</code> 指向栈顶（压栈 SP-2，弹栈 SP+2，低地址方向生长）；<code>DS</code> 指向默认数据段；<code>ES</code> 指向附加数据段。</li>
+          </ul>`
+      },
+      {
+        tag: "第 2 章", badge: "badge-teal", title: "标志寄存器 FR（9 位全解）、复用引脚与三周期关系",
+        html: `
+          <div class="kp-sub">1. 标志寄存器 FR（6 状态 + 3 控制，计算题必考！）</div>
+          <ul class="clean-list">
+            <li><strong><code>CF</code>（D0，进位/借位标志）</strong>：<strong>无符号数</strong>加减运算最高位（D7 或 D15）产生进位或借位时 <code>CF=1</code>；移位指令移出的最后一位也送入 CF。</li>
+            <li><strong><code>PF</code>（D2，奇偶标志）</strong>：仅看运算结果的<strong>低 8 位</strong>中“1”的个数——偶数个 1 则 <code>PF=1</code>，奇数个 1 则 <code>PF=0</code>（16 位运算也只看低 8 位！）。</li>
+            <li><strong><code>AF</code>（D4，辅助进位标志）</strong>：加减时低半字节向高半字节（D3→D4）有进位/借位则 <code>AF=1</code>，专供 BCD 调整指令（DAA/DAS）使用。</li>
+            <li><strong><code>ZF</code>（D6，零标志）</strong>：运算结果全为 0 时 <code>ZF=1</code>，否则为 0。</li>
+            <li><strong><code>SF</code>（D7，符号标志）</strong>：与运算结果最高位（符号位）完全一致，1 表负、0 表正。</li>
+            <li><strong><code>OF</code>（D11，溢出标志）</strong>：<strong>带符号数</strong>加减超出补码范围（8 位 -128~+127，16 位 -32768~+32767）时 <code>OF=1</code>。<strong>秒算口诀</strong>：同号相加得异号、或异号相减得与减数同号，必溢出（等价于最高位进位 ⊕ 次高位进位 = 1）！</li>
+            <li><strong>3 个控制标志</strong>：<code>TF</code>（D8，单步陷阱标志，为 1 时每执行一条指令产生类型 1 中断）、<code>IF</code>（D9，可屏蔽中断允许，<code>STI</code> 置 1 开中断 / <code>CLI</code> 清 0 关中断）、<code>DF</code>（D10，串操作方向，<code>CLD</code> 清 0 地址递增 / <code>STD</code> 置 1 地址递减）。</li>
+          </ul>
+          <div class="kp-sub">2. 三组关键分时复用引脚与三周期层级</div>
+          <ul class="clean-list">
+            <li><code>AD15~AD0</code>（双向三态）：<strong>T1</strong> 传低 16 位地址（需外接 74LS373 用 <code>ALE</code> 下降沿锁存），<strong>T2~T4</strong> 传 16 位数据。</li>
+            <li><code>A19/S6~A16/S3</code>（输出三态）：<strong>T1</strong> 传高 4 位地址，<strong>T2~T4</strong> 传状态码（S4S3 指示当前所用段寄存器）。</li>
+            <li><code>BHE#/S7</code>（输出）：<strong>T1</strong> 低电平有效，选通高 8 位数据总线（奇地址体）；<strong>T2~T4</strong> 为状态。</li>
+            <li><strong>时钟周期 &lt; 总线周期 &lt; 指令周期</strong>：<strong>时钟周期 T</strong>（主频倒数，如 5MHz 为 200ns）→ <strong>总线周期</strong>（BIU 访存/I/O 一次，基本含 <strong>T1~T4 共 4 个 T</strong>，若外设慢使 <code>READY=0</code> 则在 T3 与 T4 间插入若干等待周期 <code>Tw</code>）→ <strong>指令周期</strong>（取指+译码+执行一条完整指令，含若干时钟周期及 0~2 个以上总线周期）。</li>
+          </ul>`
+      },
+      {
+        tag: "第 2 章", badge: "badge-blue", title: "8086 分段存储、20 位物理地址与奇偶分体结构",
+        html: `
+          <div class="kp-sub">1. 分段机制与逻辑地址 → 物理地址映射</div>
+          <p class="kp-desc">8086 内部寄存器只有 16 位（直接寻址仅 64KB），为访问 20 位地址线（1MB）空间，采用<strong>分段管理</strong>：每个逻辑段最大 64KB、最小 16B，段起始物理地址低 4 位必为 0（能被 16 整除，称为节边界）；不同逻辑段可以<strong>相邻、完全重叠或部分重叠</strong>！</p>
+          <ul class="clean-list">
+            <li><strong>物理地址公式</strong>：<code>20位物理地址 PA = 16位段基址 × 16（左移4位末位补0H） + 16位段内偏移量 EA</code>。</li>
+            <li><strong>一对多映射特点</strong>：同一物理地址可对应多个不同逻辑地址（如 <code>2000:0100H</code> 与 <code>2010:0000H</code> 均指向 <code>20100H</code>），但一个逻辑地址唯一确定一个物理地址。</li>
+          </ul>
+          <div class="kp-sub">2. 小端存放规则与 512KB 奇偶分体总线控制</div>
+          <ul class="clean-list">
+            <li><strong>小端模式（Little-Endian）</strong>：多字节数据<strong>低字节存低地址、高字节存高地址</strong>（如字 <code>1234H</code> 存放在 <code>20000H</code> 时，<code>[20000H]=34H</code>、<code>[20001H]=12H</code>）。</li>
+            <li><strong>奇偶分体</strong>：1MB 内存物理拆为 512KB <strong>偶地址体（低体）</strong>（接 <code>D7~D0</code>，由 <code>A0=0</code> 选中）和 512KB <strong>奇地址体（高体）</strong>（接 <code>D15~D8</code>，由 <code>BHE#=0</code> 选中）。</li>
+            <li><strong>对准字 vs 非对准字</strong>：偶地址开头的字（对准字）令 <code>(BHE#,A0)=(0,0)</code>，仅需 <strong>1 个总线周期</strong>一次读出；奇地址开头的字（非对准字）跨两个字边界，CPU 自动拆成 <strong>2 个总线周期</strong>（第 1 周期 <code>(0,1)</code> 读低字节，第 2 周期 <code>(1,0)</code> 读高字节），效率减半！</li>
+          </ul>`
+      },
+      {
+        tag: "第 3 章", badge: "badge-blue", title: "8086 寻址方式、段超越规则与 6 大类核心指令",
+        html: `
+          <div class="kp-sub">1. 8 种寻址方式与默认段寄存器速查</div>
+          <ul class="clean-list">
+            <li><strong>立即寻址</strong>：<code>MOV AX, 34EAH</code>（操作数紧跟操作码，<strong>只能作源操作数，绝不能作目的操作数</strong>）。</li>
+            <li><strong>寄存器寻址</strong>：<code>MOV BP, SP</code>（CPU 内部执行最快，不访问内存）。</li>
+            <li><strong>直接寻址</strong>：<code>MOV AX, [3E4CH]</code> 或 <code>MOV AX, VAR</code>（默认段 DS，可加段超越前缀如 <code>ES:[3E4CH]</code>）。</li>
+            <li><strong>寄存器间接寻址</strong>：<code>MOV DX, [SI]</code>（方括号内<strong>只允许 <code>BX / BP / SI / DI</code></strong>！用 <code>BP</code> 默认 SS，用 <code>BX/SI/DI</code> 默认 DS；严禁写 <code>[AX] / [CX] / [DX]</code>！）。</li>
+            <li><strong>寄存器相对 / 基址变址 / 相对基址变址</strong>：<code>[BX+36H]</code>、<code>[BX+SI]</code>、<code>[BP+DI+8AH]</code>（合法组合铁律：<strong>基址 BX/BP 最多选 1 个 + 变址 SI/DI 最多选 1 个</strong>，严禁 <code>[BX+BP]</code> 或 <code>[SI+DI]</code>！）。</li>
+            <li><strong>隐含串寻址</strong>（源 <code>DS:SI</code> → 目的 <code>ES:DI</code>，且目的串 ES 不可超越）与 <strong>I/O 端口寻址</strong>（端口 ≤ FFH 直接寻址 <code>IN AL, 60H</code>；端口 &gt; FFH 必须先送 DX 再间接寻址 <code>IN AL, DX</code>）。</li>
+          </ul>
+          <div class="kp-sub">2. 六大类指令高频细节与易错指令对比</div>
+          <ul class="clean-list">
+            <li><strong>数据传送</strong>：均不影响标志位（除 POPF/SAHF）；<code>MOV</code> 不允许两内存间直传、不允许立即数直接送段寄存器、不允许 <code>MOV CS, XX</code>；<code>LEA BX, VAR</code> 取偏移地址（可算复杂表达式 <code>[BX+SI+6]</code>），而 <code>MOV BX, OFFSET VAR</code> 仅能取静态变量偏移；<code>PUSH/POP</code> 只能操作 <strong>16 位字</strong>（不可 <code>PUSH AL</code>）。</li>
+            <li><strong>算术运算</strong>：<code>ADD/ADC/SUB/SBB/CMP</code> 影响 6 个状态标志；<strong><code>INC/DEC</code> 不影响 CF 且只能有 1 个操作数</strong>；<code>MUL</code> 无符号乘（8 位 <code>AL×src→AX</code>，16 位 <code>AX×src→DX:AX</code>）；<code>DIV</code>（8 位 <code>AX÷src→商AL余AH</code>，16 位 <code>DX:AX÷src→商AX余DX</code>）；带符号扩展 <code>CBW</code>（AL→AX）、<code>CWD</code>（AX→DX:AX）。</li>
+            <li><strong>逻辑与移位</strong>：<code>AND/OR/XOR/TEST</code> 会使 <code>CF=0, OF=0</code>（<code>TEST</code> 做与运算只改标志不改结果）；<code>NOT</code> 不影响任何标志；<code>SHL/SAL</code> 算术/逻辑左移（乘 2）；<code>SHR</code> 逻辑右移补 0（无符号除 2）；<code>SAR</code> 算术右移补符号位（带符号除 2）；<strong>8086 移位次数 &gt; 1 必须先装入 <code>CL</code></strong>（如 <code>MOV CL, 4 / SHL AX, CL</code>）。</li>
+            <li><strong>转移控制</strong>：<code>CMP</code> 后<strong>无符号数用 Above/Below（<code>JA/JAE/JB/JBE</code>）</strong>，<strong>有符号数用 Greater/Less（<code>JG/JGE/JL/JLE</code>）</strong>；<code>LOOP</code> 自动 <code>CX-1</code> 非零跳（不影响标志位，初值 CX=0 会循环 65536 次！）。</li>
+          </ul>`
+      },
+      {
+        tag: "第 4 章", badge: "badge-purple", title: "汇编语言语句格式、伪指令、操作符与 DOS 功能调用",
+        html: `
+          <div class="kp-sub">1. 指令性语句 vs 指示性语句（伪指令）</div>
+          <ul class="clean-list">
+            <li><strong>指令性语句</strong>：由 CPU 运行时执行，汇编后生成对应机器码（格式：<code>[标号:] 助记符 操作数 [;注释]</code>）。</li>
+            <li><strong>指示性语句（伪指令）</strong>：仅指挥汇编器（MASM）分配内存、定义常量/段/子程序，<strong>不生成机器代码</strong>。</li>
+          </ul>
+          <div class="kp-sub">2. 常用伪指令与 5 大分析操作符</div>
+          <ul class="clean-list">
+            <li><strong>符号常量</strong>：<code>PORT EQU 1234H</code>（同一程序不可重定义，不占内存）；<code>CNT = 10</code>（可重复赋值修改）。</li>
+            <li><strong>数据定义</strong>：<code>DB</code>（1B）、<code>DW</code>（2B）、<code>DD</code>（4B）；<code>10 DUP(0)</code> 分配 10 个 0；<code>DB 'ABC'</code> 按 ASCII 存 3 字节；<code>?</code> 预留未初始化单元。</li>
+            <li><strong>段与子程序</strong>：<code>ASSUME CS:CODE, DS:DATA</code> 仅通知汇编器，<strong>程序开头仍必须手写 <code>MOV AX, DATA / MOV DS, AX</code> 装载 DS！</strong> <code>PROC NEAR</code>（段内 CALL 只压 IP，RET 弹 IP）vs <code>PROC FAR</code>（段间 CALL 压 CS、IP，RETF 弹 IP、CS）。</li>
+            <li><strong>5 大分析操作符 + PTR</strong>：<code>SEG</code>（段基址）、<code>OFFSET</code>（偏移量）、<code>TYPE</code>（DB=1/DW=2/DD=4/NEAR=-1/FAR=-2）、<code>LENGTH</code>（首层 DUP 重复数，无 DUP 为 1）、<code>SIZE</code>（= LENGTH × TYPE）；<code>BYTE PTR / WORD PTR</code> 用于消除存储器与立即数操作时的类型歧义（如 <code>MOV BYTE PTR [BX], 5</code>）。</li>
+            <li><strong>常用 DOS 中断（<code>INT 21H</code>）</strong>：<code>AH=01H</code> 键盘输入 1 字符回显存 AL；<code>AH=02H</code> 显示 DL 字符；<code>AH=09H</code> 显示以 <code>'$'</code> 结尾的字符串（首址 DS:DX）；<code>AH=4CH</code> 返回 DOS 结束程序。</li>
+          </ul>`
+      },
+      {
+        tag: "第 5 章", badge: "badge-purple", title: "存储器分类、性能指标与 8086 ROM / RAM 扩展设计",
+        html: `
+          <div class="kp-sub">1. 主存三大指标、芯片对比与接口寄存器</div>
+          <ul class="clean-list">
+            <li><strong>三大指标</strong>：<strong>存储容量</strong>（位扩展拼数据线、字扩展拼地址线与片选）、<strong>存取速度</strong>（存取时间 T_A &lt; 存取周期 T_C）、<strong>可靠性</strong>（MTBF）。</li>
+            <li><strong>SRAM vs DRAM vs EPROM</strong>：<strong>SRAM</strong>（如 6116/6264/62256）用 6 管触发器保存、速度快、无需刷新、作 Cache；<strong>DRAM</strong> 用电容电荷保存、集成度高便宜、<strong>必须定期刷新</strong>、作主存；<strong>EPROM</strong>（如 2764/27128/27256）紫外线擦除只读、掉电不丢。</li>
+            <li><strong>常用芯片引脚速记</strong>：<code>6116</code>=2K×8（11根地址A0~A10）；<code>6264/2764</code>=8K×8（13根A0~A12）；<code>27128</code>=16K×8（14根A0~A13）；<code>62256/27256</code>=32K×8（15根A0~A14）。</li>
+          </ul>
+          <div class="kp-sub">2. 8086 16位存储器扩展设计 4 步通法（必考大题！）</div>
+          <ul class="clean-list">
+            <li><strong>① 算芯片数与奇偶分组</strong>：16 位系统先统一单位（<code>32K 字 = 64KB</code>）。例：32K×8 芯片扩 32K 字需 <code>(32K×16)/(32K×8)=2片</code>：<strong>偶地址体</strong>接 <code>D0~D7</code>，<strong>奇地址体</strong>接 <code>D8~D15</code>。</li>
+            <li><strong>② 接片内地址线（核心：跳过 A0！）</strong>：因为每对偶/奇片并行提供 16 位字，故 CPU 的 <code>A1</code> 接芯片 <code>A0</code>，<code>A2</code> 接芯片 <code>A1</code> … 如 32KB 芯片接 <strong><code>A15~A1</code></strong>！</li>
+            <li><strong>③ 高位地址译码产生组片选</strong>：列出首末 20 位二进制地址，不变的高位（如 <code>10000H~1FFFFH</code> 中 <code>A19~A16=0001B</code>）送 74LS138/门电路，<strong>注意内存译码务必带 <code>M/IO#=1</code></strong>（最大模式或独立控制信号用 <code>MEMR#/MEMW#</code>）。</li>
+            <li><strong>④ ROM 与 RAM 读写控制核心区别</strong>：
+              <br/>• <strong>ROM（只读）</strong>：直接用组片选同时选通偶/奇两片，<code>OE#</code> 接 <code>MEMR#</code>，始终按 16 位读出即可；
+              <br/>• <strong>RAM（可读可写）</strong>：因存在写低字节、写高字节、写整字 3 种写操作，<strong>偶片片选/写选通必须逻辑结合 <code>A0=0</code></strong>（如 <code>CS_even# = CS_group# OR A0</code>），<strong>奇片片选/写选通必须逻辑结合 <code>BHE#=0</code></strong>（<code>CS_odd# = CS_group# OR BHE#</code>）！</li>
+          </ul>`
+      },
+      {
+        tag: "第 6 章", badge: "badge-amber", title: "I/O 接口编址、74LS138 地址译码与 4 种 I/O 传送方式",
+        html: `
+          <div class="kp-sub">1. I/O 接口三类信息与 7 大功能 &amp; 两种编址方式</div>
+          <p class="kp-desc">接口内部常设<strong>数据口、状态口、控制口</strong>三类端口，承担地址译码、速度匹配（锁存/缓冲）、信号电平与数据格式转换、时序协调与中断申请 7 大职责。</p>
+          <ul class="clean-list">
+            <li><strong>独立编址（8086 采用）</strong>：I/O 与内存空间分开（64KB I/O，<code>M/IO#=0</code>），用专用 <code>IN/OUT</code> 指令访问，不挤占内存空间、译码电路简单；</li>
+            <li><strong>统一编址（存储器映射）</strong>：I/O 占用部分内存地址，可用全部访存指令操作，但减少了可用内存容量。</li>
+          </ul>
+          <div class="kp-sub">2. 74LS138 地址译码算范围 4 步满分法（必考大题！）</div>
+          <ol class="clean-list">
+            <li><strong>锁死使能端</strong>：74LS138 有效必满足 <strong><code>G1=1, G2A#=0, G2B#=0</code></strong>，立即固定高位地址及 <code>M/IO#</code>（I/O=0，内存=1）或 <code>A0</code> 的值；</li>
+            <li><strong>确定输出编号对应 CBA</strong>：若芯片 <code>CS#</code> 接 <code>Yi#</code>，把十进制 <code>i</code> 写成 3 位二进制赋给 <code>C(高位) B A(低位)</code> 所连地址线；</li>
+            <li><strong>标出自由片内地址线</strong>：直接接至接口芯片 <code>A1/A0</code>（或 <code>C/D#</code>）的线可自由取 0/1；若有未参与译码的悬空高位线则产生<strong>部分译码（重叠地址）</strong>；</li>
+            <li><strong>拼二进制转十六进制</strong>：8 位 I/O 写 <code>A7~A0</code>（若 8086 挂低 8 位数据线常将 <code>A0=0</code> 接入使能，端口全为偶地址步进 2，如 <code>60H, 62H, 64H, 66H</code>）。</li>
+          </ol>
+          <div class="kp-sub">3. 4 种 I/O 数据传送方式对比（含 DMA）</div>
+          <ul class="clean-list">
+            <li><strong>无条件（同步）传送</strong>：外设始终就绪（LED、拨码开关），直接 <code>IN/OUT</code>；</li>
+            <li><strong>程序查询（异步条件）传送</strong>：CPU 循环读状态口查 <code>READY/BUSY</code> 位，就绪后再读写数据口——硬件简单但 <strong>CPU 忙等利用率极低</strong>；</li>
+            <li><strong>中断传送</strong>：外设就绪后发 <code>INTR</code>，CPU 暂停现行程序转 ISR 处理后返回——实现主机与外设并行，适合中低速随机事件；</li>
+            <li><strong>DMA（直接存储器存取，如 8237A）</strong>：由 DMA 控制器接管总线（经 <code>HOLD/HLDA</code> 申请），<strong>不经过 CPU 直接在高速外设与内存之间成块高速传输</strong>，传输速率最高！</li>
+          </ul>`
+      },
+      {
+        tag: "第 7 章（上）", badge: "badge-green", title: "可编程并行接口芯片 8255A 精讲（3 方式 + 2 控制字）",
+        html: `
+          <div class="kp-sub">1. 内部结构、分组与端口地址（占 4 个端口）</div>
+          <p class="kp-desc">8255A 内含 3 个 8 位并行数据口（A、B、C）和 1 个只写控制口，逻辑上划为 <strong>A 组（PA + PC 高 4 位 PC7~PC4）</strong> 与 <strong>B 组（PB + PC 低 4 位 PC3~PC0）</strong>。由 <code>A1 A0</code> 选择：<code>00</code>=A 口、<code>01</code>=B 口、<code>10</code>=C 口、<code>11</code>=控制口。</p>
+          <div class="kp-sub">2. 三种工作方式核心区别</div>
+          <ul class="clean-list">
+            <li><strong>方式 0（基本 I/O）</strong>：无联络信号，适合无条件或简单查询 I/O；A、B、C 高、C 低 4 部分可独立设入/出；<strong>输出有锁存、输入无锁存</strong>。</li>
+            <li><strong>方式 1（选通 I/O）</strong>：带硬件握手联络与中断申请；仅 A、B 口支持，各自借用 C 口 <strong>3 根联络线</strong>（输入：<code>STB#</code>、<code>IBF</code>、<code>INTR</code>；输出：<code>OBF#</code>、<code>ACK#</code>、<code>INTR</code>），<strong>输入与输出均有锁存</strong>！</li>
+            <li><strong>方式 2（双向选通 I/O）</strong>：<strong>仅 A 口支持</strong>，分时双向收发数据，借用 C 口高 5 位（<code>PC7~PC3</code>）作联络线（若 B 口同时工作于方式 1 占用 <code>PC2~PC0</code>，则 C 口 8 线全作联络线）。</li>
+          </ul>
+          <div class="kp-sub">3. 两个控制字（同写控制口，靠最高位 D7 区分！）</div>
+          <ul class="clean-list">
+            <li><strong>方式选择控制字（<code>D7 = 1</code>）</strong>：<code>1 | D6D5(A式:00=0,01=1,1X=2) | D4(A向:1入0出) | D3(C高向) | D2(B式:0=0,1=1) | D1(B向) | D0(C低向)</code>。
+              <br/>考场常用速记：全方式 0 时，A入B出C入 = <code>99H</code>；A出B入C入 = <code>8BH</code>；A出B出C出 = <code>80H</code>；A入B入C入 = <code>9BH</code>。</li>
+            <li><strong>C 口按位置 1 / 清 0 控制字（BSR，<code>D7 = 0</code>）</strong>：<code>0 X X X | D3D2D1(位号 000~111 对应 PC0~PC7) | D0(1置1 / 0清0)</code>。
+              <br/><strong>关键应用</strong>：① 在方式 0 中单独控制某根 C 口输出线（如给 ADC 发启动脉冲）；② 在方式 1/2 中通过给对应 <code>PC4/PC6/PC2</code> 置 1/清 0 来开关内部中断允许触发器 <strong><code>INTE</code></strong>！</li>
+          </ul>`
+      },
+      {
+        tag: "第 7 章（下）", badge: "badge-green", title: "可编程定时/计数器 8253 精讲（结构、控制字与级联）",
+        html: `
+          <div class="kp-sub">1. 芯片特性、端口与内部三寄存器（占 4 个端口）</div>
+          <p class="kp-desc">8253 内含 <strong>3 个完全独立的 16 位减 1 计数器</strong>（通道 0/1/2），最高计数频率 <strong>2MHz</strong>（8254 可达 8~10MHz）。每通道有 <code>CLK</code>（下降沿减 1）、<code>GATE</code>（门控）、<code>OUT</code>（输出）3 条线，内部有初值寄存器 CR、减 1 计数执行单元 CE、输出锁存器 OL。<code>A1 A0</code>：<code>00/01/10</code>=通道 0/1/2，<code>11</code>=控制口（只写）。</p>
+          <div class="kp-sub">2. 控制字格式、计数初值公式与锁存读数</div>
+          <ul class="clean-list">
+            <li><strong>方式控制字</strong>：<code>D7D6(SC:00/01/10选通道) | D5D4(RL:00锁存当前值,01只低8,10只高8,11先低后高) | D3D2D1(M:工作方式0~5) | D0(0二进制/1 BCD)</code>。</li>
+            <li><strong>初值公式</strong>：<strong><code>N = 定时时间 / T_CLK = f_CLK / f_OUT</code></strong>。二进制范围 1~65536（写 <strong><code>0000H</code> 表最大 65536</strong>）；BCD 范围 1~9999（写 <strong><code>0000H</code> 表 10000</strong>）。</li>
+            <li><strong>级联扩频（超上限必用！）</strong>：如 1MHz 时钟产生 1Hz 秒脉冲需分频 <code>1,000,000 &gt; 65536</code>，可将通道 0（如 N0=1000）的 <code>OUT0</code> 接到通道 1（N1=1000）的 <code>CLK1</code>，总分频比 = <strong><code>N0 × N1</code></strong>！</li>
+            <li><strong>动态读计数值（先锁存再读！）</strong>：欲在不中断计数的情况下读当前值，需先向控制口写 <code>RL1RL0=00</code> 的锁存命令字（如锁存通道 0 写 <code>00H</code>），再从对应通道口按原顺序读出低/高字节。</li>
+          </ul>
+          <div class="kp-sub">3. 六种方式两维度快速分类</div>
+          <ul class="clean-list">
+            <li><strong>软件启动（写初值且 GATE=1 即启动）</strong>：方式 <strong>0、2、3、4</strong>；<strong>硬件启动（写完初值等待 GATE 上升沿触发！）</strong>：方式 <strong>1、5</strong>。</li>
+            <li><strong>周期自动重装（连续波形）</strong>：方式 <strong>2（速率发生器，每 N 拍出 1 拍负脉冲）</strong>、方式 <strong>3（方波发生器，偶 N 严格 50% 对称方波，奇 N 高 (N+1)/2 低 (N-1)/2）</strong>；其余 0/1/4/5 仅单次计数！</li>
+          </ul>`
+      },
+      {
+        tag: "第 8 章", badge: "badge-blue", title: "串行通信、8251A 初始化与 RS-232C 电气标准",
+        html: `
+          <div class="kp-sub">1. 串行通信制式、帧格式与波特率计算（高频计算题！）</div>
+          <ul class="clean-list">
+            <li><strong>三种通信制式</strong>：<strong>单工</strong>（单向如广播）、<strong>半双工</strong>（双向分时共用一线如对讲机）、<strong>全双工</strong>（收发双线同时传输如 UART/电话）。</li>
+            <li><strong>异步帧格式（低位 LSB 先行）</strong>：空闲高 <code>1</code> → <strong>1 位起始位（低 <code>0</code>）</strong> → 5~8 位数据位 → [可选 1 位奇/偶校验位] → <strong>1 / 1.5 / 2 位停止位（高 <code>1</code>）</strong>。</li>
+            <li><strong>两大必背计算公式</strong>：
+              <br/>① <strong>字符传输速率</strong> = <code>波特率 (bps) / 每帧总位数</code>（例：9600bps、1 起始 + 8 数据 + 1 校验 + 1 停止 = 11 位 → <code>9600 / 11 ≈ 872 字符/秒</code>）；
+              <br/>② <strong>8251A 收发时钟频率</strong>：<strong><code>f_TxC = f_RxC = 波特率 × 波特率因子 K</code></strong>（异步 <code>K = 16 / 32 / 64</code>，用于在每个码元中点精准采样；同步 <code>K = 1</code>）。</li>
+            <li><strong>接收三大错误标志</strong>：奇偶错 <strong>PE</strong>、帧格式错 <strong>FE</strong>（未检测到有效高电平停止位）、溢出/覆盖错 <strong>OE</strong>（前字节未读走新字节覆盖）。</li>
+          </ul>
+          <div class="kp-sub">2. 8251A 端口、初始化顺序与 RS-232C 电平</div>
+          <ul class="clean-list">
+            <li><strong>仅占 2 个端口</strong>：<code>C/D#=0</code>（偶）数据口；<code>C/D#=1</code>（奇）写方式字/命令字、读状态字（<code>D0=TxRDY</code> 发送就绪、<code>D1=RxRDY</code> 接收就绪、<code>D2=TxE</code> 发送空、<code>D3~D5=PE/OE/FE</code>）。</li>
+            <li><strong>严格初始化 4 步（考场必背顺序！）</strong>：① 若无硬件复位，向控制口连写 3 个 <code>00H</code> 再写 <strong><code>40H</code>（内部软复位）</strong> → ② 写<strong>方式选择字</strong>（如异步 1 停/无校验/8 数据/×16 = <code>0100_1110B = 4EH</code>） → ③ [仅同步模式] 写 1~2 个同步字符 → ④ 写<strong>操作命令字</strong>（置 TxEN/RxEN/清错，如 <code>15H</code> 或 <code>37H</code>）。</li>
+            <li><strong>RS-232C 标准（负逻辑！）</strong>：数据线 TxD/RxD 上 <strong>逻辑 1 = -3V ~ -15V</strong>，<strong>逻辑 0 = +3V ~ +15V</strong>；控制线有效为正电平 +3V~+15V；TTL 与 RS-232 间需经 <strong>MAX232 / MC1488 / MC1489</strong> 电平转换；直连上限约 12~15m。</li>
+          </ul>`
+      },
+      {
+        tag: "第 9 章（上）", badge: "badge-red", title: "8086 中断分类、响应 4 步过程与中断向量表",
+        html: `
+          <div class="kp-sub">1. 中断分类、响应条件与优先级排序</div>
+          <ul class="clean-list">
+            <li><strong>内部中断（软中断/异常，不受 IF 屏蔽！）</strong>：类型 0（除法错/除 0）、类型 1（单步 TF=1）、类型 3（断点 INT 3）、类型 4（溢出 INTO 且 OF=1）、软中断 <code>INT n</code>（0~255）。</li>
+            <li><strong>外部硬件中断</strong>：<strong>NMI</strong>（类型 2，不可屏蔽，<strong>上升沿触发</strong>，不受 IF 限制，用于掉电/内存校验等紧急故障）；<strong>INTR</strong>（可屏蔽，<strong>高电平触发</strong>，须满足 <code>IF=1</code> 且外设未屏蔽且当前指令结束才响应）。</li>
+            <li><strong>优先级（高 → 低）</strong>：内部中断（除单步） &gt; <code>NMI</code> &gt; <code>INTR</code> &gt; 单步中断（类型 1）。</li>
+          </ul>
+          <div class="kp-sub">2. 8086 响应可屏蔽中断全过程（必背！）</div>
+          <ol class="clean-list">
+            <li>CPU 连续发出 <strong>2 个 <code>INTA#</code> 负脉冲</strong>：第 1 个冻结 8259A 优先级，第 2 个从数据总线读入 8 位中断类型号 <code>n</code>；</li>
+            <li>自动将 <strong>标志寄存器 FR 压栈</strong>，并硬件自动清零 <strong><code>IF=0, TF=0</code></strong>（关中断防重入，若需允许中断嵌套则在 ISR 中用 <code>STI</code> 手动开中断！）；</li>
+            <li>自动将返回断点 <strong>CS 压栈</strong>，再将 <strong>IP 压栈</strong>（压栈顺口溜：<strong>F-C-I</strong>）；</li>
+            <li>计算向量首址 <code>4 × n</code>，从 <code>0000:4n</code> 取低字送 <strong>IP</strong>、从 <code>0000:4n+2</code> 取高字送 <strong>CS</strong>，跳转执行 ISR；结尾用 <strong><code>IRET</code></strong> 反向弹栈恢复 IP → CS → FR。</li>
+          </ol>
+          <div class="kp-sub">3. 中断向量表布局</div>
+          <p class="kp-desc">固定位于内存最低端 <strong><code>00000H ~ 003FFH</code>（共 1KB）</strong>，容纳 256 个中断向量，每项占 <strong>4 字节（低 2 字节 IP，高 2 字节 CS）</strong>。例：类型号 <code>0E0H</code> → 偏移地址 <code>0E0H × 4 = 0380H</code>（<code>0380H~0381H</code> 存 IP，<code>0382H~0383H</code> 存 CS）。</p>`
+      },
+      {
+        tag: "第 9 章（下）", badge: "badge-red", title: "可编程中断控制器 8259A 全解（ICW1~4 & OCW1~3 & 级联）",
+        html: `
+          <div class="kp-sub">1. 四大内部寄存器与级联规模</div>
+          <ul class="clean-list">
+            <li><strong>IRR</strong>（中断请求寄存器，锁存 IR0~IR7 待处理请求）、<strong>IMR</strong>（中断屏蔽寄存器，某位 <strong>1=屏蔽、0=开放</strong>）、<strong>PR</strong>（优先级判别器，全嵌套下 IR0 最高、IR7 最低）、<strong>ISR</strong>（中断服务寄存器，响应某级时置 1，收到 EOI 清 0）。</li>
+            <li><strong>级联能力</strong>：1 片管 8 级，1 主 8 从（最多 9 片）经 <code>CAS0~CAS2</code> 级联最多管 <strong>64 级</strong>；主片 <code>SP#/EN#=1</code>，从片 <code>SP#/EN#=0</code>。</li>
+          </ul>
+          <div class="kp-sub">2. 初始化命令字 ICW1~ICW4（必须严格按序写入！）</div>
+          <table class="data-table">
+            <thead><tr><th>命令字</th><th>写入端口</th><th>格式与关键位</th><th>考场高频值</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ICW1</strong></td><td>偶地址 (A0=0)</td><td class="left"><code>0001 | LTIM(0边沿/1电平) | 0 | SNGL(1单片/0级联) | IC4(1需ICW4)</code></td><td>单片边沿 <code>13H</code><br/>级联边沿 <code>11H</code></td></tr>
+              <tr><td><strong>ICW2</strong></td><td>奇地址 (A0=1)</td><td class="left">高 5 位 <code>T7~T3</code> 设 IR0~IR7 起始类型号（低 3 位自动填 0~7）</td><td>如 <code>08H</code>/<code>E0H</code></td></tr>
+              <tr><td><strong>ICW3</strong></td><td>奇地址 (仅级联)</td><td class="left">主片：某位置 1 表该 IR 接从片；从片：低 3 位写接入主片 IR 编号</td><td>接 IR2：主 <code>04H</code><br/>从 <code>02H</code></td></tr>
+              <tr><td><strong>ICW4</strong></td><td>奇地址 (A0=1)</td><td class="left"><code>000 | SFNM | BUF M/S | AEOI(0非自动) | uPM(1=8086)</code></td><td>8086 常用 <code>01H</code></td></tr>
+            </tbody>
+          </table>
+          <div class="kp-sub">3. 操作命令字 OCW1~OCW3（随时可写，端口极易考错！）</div>
+          <ul class="clean-list">
+            <li><strong>OCW1（写奇地址 A0=1）</strong>：设置 IMR 屏蔽字（<strong>1 屏蔽、0 开放</strong>！例：仅开放 IR0 写 <code>FEH</code>；仅开放 IR7 写 <code>7FH</code>；开放 IR0 和 IR3 写 <code>F6H</code>）。</li>
+            <li><strong>OCW2（写偶地址 A0=0，D4D3=00）</strong>：中断结束命令，<strong>普通 EOI = <code>20H</code></strong>（ISR 返回前发送，清当前最高优先级的 ISR 位；<strong>级联时若响应从片中断，必须先给从片发 20H，再给主片发 20H！</strong>）。</li>
+            <li><strong>OCW3（写偶地址 A0=0，D4D3=01）</strong>：用于设置特殊屏蔽方式、查询方式或读出 IRR（写 <code>0AH</code>）/ ISR（写 <code>0BH</code>）状态。</li>
+          </ul>`
+      },
+      {
+        tag: "第 2 章深化", badge: "badge-teal", title: "8086 最小模式 vs 最大模式 & 读/写总线周期时序（T1~T4）",
+        html: `
+          <div class="kp-sub">1. 最小模式与最大模式核心区别（MN/MX# 引脚决定）</div>
+          <ul class="clean-list">
+            <li><strong>最小模式（<code>MN/MX# = +5V</code>，单处理器）</strong>：所有总线控制信号直接由 8086 引脚产生——<code>M/IO#</code>、<code>RD#</code>、<code>WR#</code>、<code>ALE</code>、<code>DT/R#</code>、<code>DEN#</code>、<code>INTA#</code>、<code>HOLD/HLDA</code>；常配 <strong>3 片 74LS373（地址锁存）+ 2 片 74LS245（双向数据缓冲）</strong>。</li>
+            <li><strong>最大模式（<code>MN/MX# = GND</code>，多处理器/协处理器 8087）</strong>：8086 改输出 3 位状态信号 <code>S2# S1# S0#</code>，由外部 <strong>8288 总线控制器</strong>译码生成 <code>MRDC#/MWTC#/IORC#/IOWC#/ALE/INTA#</code> 等控制信号。</li>
+          </ul>
+          <div class="kp-sub">2. 典型读/写总线周期 T1~T4 逐拍时序动作</div>
+          <ul class="clean-list">
+            <li><strong>T1 拍（送地址并锁存）</strong>：<code>AD15~AD0</code>、<code>A19~A16</code>、<code>BHE#</code> 输出 20 位地址，<code>M/IO#</code> 输出访存/I/O 属性，<strong><code>ALE</code> 发出高脉冲</strong>，其下降沿将地址锁存入 74LS373。</li>
+            <li><strong>T2 拍（撤地址、发读写命令）</strong>：复用线撤除地址，读周期 <code>AD15~AD0</code> 转高阻态等待输入、<code>RD#</code> 拉低；写周期直接把待写数据放到 <code>AD15~AD0</code>、<code>WR#</code> 拉低；<code>DEN#</code> 变低选通 74LS245。</li>
+            <li><strong>T3 拍（数据传送与 READY 采样）</strong>：读周期外设把数据放上总线；CPU 在 T3 采样 <code>READY</code>——若为 0 则插入若干 <code>Tw</code> 等待周期直到外设就绪。</li>
+            <li><strong>T4 拍（采数与结束）</strong>：读周期 CPU 在 T4 前沿采样数据，随后撤销 <code>RD#/WR#/DEN#</code>，总线周期圆满结束！</li>
+          </ul>`
+      },
+      {
+        tag: "第 7 章深化", badge: "badge-green", title: "8253 六种工作方式波形、GATE 门控与初值边界全对比表",
+        html: `
+          <p class="kp-desc">8253 波形补全与方式辨析是每届期末必考拉分大题，请重点对比<strong>启动时机、GATE 行为、OUT 初始/结束电平与是否自动重装</strong>：</p>
+          <table class="data-table">
+            <thead>
+              <tr><th>方式</th><th>名称与用途</th><th>启动方式</th><th>OUT 初态 → 波形特征</th><th>GATE 作用</th><th>自动重装</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>方式 0</strong></td><td>计数结束中断</td><td>软件启动</td><td class="left">初态低；计满 N 拍后<strong>变高并保持</strong></td><td class="left">高允许/低暂停</td><td>否</td></tr>
+              <tr><td><strong>方式 1</strong></td><td>可编程单稳负脉冲</td><td><strong>硬件(GATE↑)</strong></td><td class="left">初态高；GATE↑后变低持续 N 拍再回高</td><td class="left">上升沿触发/可重触发</td><td>否</td></tr>
+              <tr><td><strong>方式 2</strong></td><td>速率发生器（分频）</td><td>软件启动</td><td class="left">初态高；每 N 拍末出 <strong>1 拍低脉冲</strong></td><td class="left">低强制变高暂停；上升沿重装</td><td><strong>是</strong></td></tr>
+              <tr><td><strong>方式 3</strong></td><td>方波发生器</td><td>软件启动</td><td class="left">初态高；周期方波（偶 N 对称，奇 N 高多1拍）</td><td class="left">低强制变高暂停；上升沿重装</td><td><strong>是</strong></td></tr>
+              <tr><td><strong>方式 4</strong></td><td>软件触发选通</td><td>软件启动</td><td class="left">初态高；计满 N 拍后出 <strong>1 拍低脉冲</strong></td><td class="left">高允许/低暂停</td><td>否</td></tr>
+              <tr><td><strong>方式 5</strong></td><td>硬件触发选通</td><td><strong>硬件(GATE↑)</strong></td><td class="left">初态高；GATE↑后计 N 拍出 <strong>1 拍低脉冲</strong></td><td class="left">上升沿触发/可重触发</td><td>否</td></tr>
+            </tbody>
+          </table>
+          <div class="tip-box">
+            <strong>⚡ 波形作图 3 条抢分铁律：</strong>① 写初值后，计数器是在<strong>下一个 CLK 下降沿</strong>把初值从 CR 装入 CE，再过 N 个下降沿计到 0；② <strong>方式 1 和方式 5</strong> 写完初值绝对不计数，必须等到 <strong>GATE 上升沿</strong>才开始！③ 方式 2/3 若设初值 <code>N=1</code> 非法（最小初值为 2）。
+          </div>`
+      },
+      {
+        tag: "第 7/9 章深化", badge: "badge-red", title: "8255A 方式 1/2 联络线详表 & 8259A 四种设置中断向量法",
+        html: `
+          <div class="kp-sub">1. 8255A 方式 1 与方式 2 借用 C 口联络线速查</div>
+          <table class="data-table">
+            <thead><tr><th>端口/方向</th><th>借用 C 口引脚</th><th>核心握手信号含义</th><th>内部中断允许位 INTE</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A 口方式 1 输入</strong></td><td><code>PC4, PC5, PC3</code></td><td class="left"><code>PC4=STB#</code>(外设选通), <code>PC5=IBF</code>(缓冲满), <code>PC3=INTR</code></td><td>由 <strong>PC4</strong> 置位/复位控制</td></tr>
+              <tr><td><strong>A 口方式 1 输出</strong></td><td><code>PC7, PC6, PC3</code></td><td class="left"><code>PC7=OBF#</code>(输出满), <code>PC6=ACK#</code>(外设应答), <code>PC3=INTR</code></td><td>由 <strong>PC6</strong> 置位/复位控制</td></tr>
+              <tr><td><strong>B 口方式 1 输入</strong></td><td><code>PC2, PC1, PC0</code></td><td class="left"><code>PC2=STB#</code>, <code>PC1=IBF</code>, <code>PC0=INTR</code></td><td>由 <strong>PC2</strong> 置位/复位控制</td></tr>
+              <tr><td><strong>B 口方式 1 输出</strong></td><td><code>PC1, PC2, PC0</code></td><td class="left"><code>PC1=OBF#</code>, <code>PC2=ACK#</code>, <code>PC0=INTR</code></td><td>由 <strong>PC2</strong> 置位/复位控制</td></tr>
+              <tr><td><strong>A 口方式 2 双向</strong></td><td><code>PC7~PC3</code> (5线)</td><td class="left"><code>PC7=OBF#, PC6=ACK#, PC4=STB#, PC5=IBF, PC3=INTR</code></td><td>INTE1=PC6(发) / INTE2=PC4(收)</td></tr>
+            </tbody>
+          </table>
+          <div class="kp-sub">2. 8086 设置中断向量表的 4 种标准方法（考场必会！）</div>
+          <ul class="clean-list">
+            <li><strong>方法 1（直接写入内存 0000:4n）</strong>：<code>CLI</code> → <code>XOR AX, AX / MOV ES, AX</code> → <code>MOV BX, n*4</code> → <code>MOV WORD PTR ES:[BX], OFFSET ISR</code> → <code>MOV WORD PTR ES:[BX+2], SEG ISR</code> → <code>STI</code>。</li>
+            <li><strong>方法 2（借助串传送 <code>STOSW</code> 写入 0000:4n）</strong>：<code>ES=0, DI=n*4, CLD</code> → <code>MOV AX, OFFSET ISR / STOSW</code> → <code>MOV AX, SEG ISR / STOSW</code>。</li>
+            <li><strong>方法 3（调用 DOS <code>INT 21H</code> 的 25H 号功能——最安全！）</strong>：<code>MOV DX, OFFSET ISR</code>，<code>MOV AX, SEG ISR / MOV DS, AX</code>（注意保护原 DS！），<code>MOV AL, n</code>（类型号），<code>MOV AH, 25H</code>，<code>INT 21H</code>。</li>
+            <li><strong>方法 4（读/改结合：先用 DOS 35H 号功能保存原向量再写新向量）</strong>：<code>AH=35H, AL=n, INT 21H</code> 读回原向量至 <code>ES:BX</code> 保存，再用 25H 写入新向量，程序退出前恢复现场。</li>
+          </ul>`
+      },
+      {
+        tag: "考场总攻", badge: "badge-amber", title: "汇编改错 12 大高频陷阱 & 芯片初始化万能代码模板",
+        html: `
+          <div class="kp-sub">1. 8086 汇编分析与改错 12 大高频雷区</div>
+          <ol class="clean-list">
+            <li><strong>两内存单元直接传送</strong>：<code>MOV [SI], [DI]</code> 非法 → 借寄存器 <code>MOV AL, [DI] / MOV [SI], AL</code>。</li>
+            <li><strong>立即数直接送段寄存器</strong>：<code>MOV DS, 2000H</code> 非法 → <code>MOV AX, 2000H / MOV DS, AX</code>。</li>
+            <li><strong><code>INC/DEC</code> 误写两个操作数</strong>：<code>INC BX, 1</code> 非法 → <code>INC BX</code>（单操作数且不影响 CF）。</li>
+            <li><strong>移位次数 &gt; 1 写立即数</strong>：<code>SHL AL, 4</code> 在 8086 非法 → <code>MOV CL, 4 / SHL AL, CL</code>。</li>
+            <li><strong>非法间址寄存器组合</strong>：<code>[AX] / [CX] / [DX] / [BX+BP] / [SI+DI]</code> 全部非法！</li>
+            <li><strong>端口地址 &gt; FFH 直接寻址</strong>：<code>OUT 200H, AL</code> 非法 → <code>MOV DX, 200H / OUT DX, AL</code>（且 I/O 只能用 <code>AL/AX</code>，不能用 <code>BL/DL</code>！）。</li>
+            <li><strong>操作数类型不匹配或未指明大小</strong>：<code>MOV AX, BL</code> 非法；<code>MOV [BX], 5</code> 歧义 → <code>MOV BYTE PTR [BX], 5</code>。</li>
+            <li><strong><code>PUSH/POP</code> 操作 8 位寄存器</strong>：<code>PUSH AL</code> 非法，必须 16 位 <code>PUSH AX</code>。</li>
+            <li><strong><code>CS</code> 作目的操作数 / <code>POP CS</code></strong>：8086 禁止直接改写 CS（需靠转移/调用/返回）。</li>
+            <li><strong><code>XCHG</code> 用立即数或段寄存器</strong>：<code>XCHG AX, 10H</code> / <code>XCHG DS, ES</code> 均非法。</li>
+            <li><strong><code>DIV</code> 除前未清空高半部</strong>：16 位无符号除法前须 <code>XOR DX, DX</code>；带符号 <code>IDIV</code> 前须 <code>CWD</code>（8 位用 <code>CBW</code>）。</li>
+            <li><strong>ISR 忘记保护现场与发 EOI</strong>：中断服务程序必须 <code>PUSH/POP</code> 所用寄存器，返回前给 8259A 偶口送 <code>20H</code>，末尾用 <strong><code>IRET</code></strong>（不是 <code>RET</code>！）。</li>
+          </ol>
+          <div class="kp-sub">2. 三大芯片初始化汇编速背模板</div>
+          <pre><code>; === 8255A（控制口 63H：A口方式0入、B口方式0出、C口入 -> 99H）===
+MOV AL, 99H
+OUT 63H, AL
+
+; === 8253（控制口 43H，通道0口 40H：方式3方波、先低后高、二进制，N=1000=03E8H）===
+MOV AL, 36H       ; 00 11 011 0 B
+OUT 43H, AL
+MOV AX, 1000
+OUT 40H, AL       ; 先送低 8 位 E8H
+MOV AL, AH
+OUT 40H, AL       ; 再送高 8 位 03H
+
+; === 8259A（单片，偶口 20H，奇口 21H：边沿触发、类型号 08H~0FH、只开 IR0）===
+CLI
+MOV AL, 13H       ; ICW1 -> 偶口
+OUT 20H, AL
+MOV AL, 08H       ; ICW2 -> 奇口
+OUT 21H, AL
+MOV AL, 01H       ; ICW4 -> 奇口
+OUT 21H, AL
+MOV AL, 0FEH      ; OCW1 -> 奇口（仅开 IR0，其余屏蔽）
+OUT 21H, AL
+STI               ; 开中断！</code></pre>`
+      }
+    ];
+
+    /* ======================== 填空校验数据 ======================== */
+    const BLANK_RULES = {
+      cw: [
+        { id: "cw_1", accepted: ["36h", "036h", "00110110b", "00110110"], display: "36H" },
+        { id: "cw_2", accepted: ["78h", "078h", "01111000b", "01111000"], display: "78H" },
+        { id: "cw_3", accepted: ["b6h", "0b6h", "10110110b", "10110110"], display: "B6H" },
+        { id: "cw_4", accepted: ["99h", "099h", "10011001b", "10011001"], display: "99H" },
+        { id: "cw_5", accepted: ["13h", "013h", "00010011b", "00010011"], display: "13H" },
+        { id: "cw_6", accepted: ["01h", "1h", "00000001b", "00000001"], display: "01H" },
+        { id: "cw_7", accepted: ["20h", "020h", "00100000b", "00100000"], display: "20H" },
+        { id: "cw_8", accepted: ["7fh", "07fh", "01111111b", "01111111"], display: "7FH" }
+      ],
+      intc: [
+        { id: "intc_1", accepted: ["0", "0000h", "0h"], display: "0" },
+        { id: "intc_2", accepted: ["8*4", "32", "20h", "08h*4", "4*8"], display: "8*4" },
+        { id: "intc_3", accepted: ["offset"], display: "OFFSET" },
+        { id: "intc_4", accepted: ["seg"], display: "SEG" },
+        { id: "intc_5", accepted: ["sti"], display: "STI" },
+        { id: "intc_6", accepted: ["20h", "020h"], display: "20H" },
+        { id: "intc_7", accepted: ["iret"], display: "IRET" }
+      ]
+    };
+
+    /* ======================== 18 道考前易错速测 ======================== */
+    const QUIZ_DATA = [
+      {
+        q: "1. 8086 CPU 中，反映有符号数加减运算结果是否超出范围的标志位是？",
+        opts: ["A. CF", "B. OF", "C. AF", "D. PF"],
+        ans: 1, exp: "OF（溢出标志）判断有符号数溢出；CF（进位标志）判断无符号数溢出。"
+      },
+      {
+        q: "2. 8086 中若 CS = 2000H，IP = 0120H，则下一条指令的 20 位物理地址是？",
+        opts: ["A. 20120H", "B. 21200H", "C. 02120H", "D. 20012H"],
+        ans: 0, exp: "物理地址 = CS × 16 + IP = 20000H + 0120H = 20120H。"
+      },
+      {
+        q: "3. 8086 访问存放在奇地址边界上的一个 16 位字，需要几个总线周期？",
+        opts: ["A. 1 个", "B. 2 个", "C. 3 个", "D. 4 个"],
+        ans: 1, exp: "偶地址对准字需 1 个总线周期；奇地址非对准字跨两个字单元，需 2 个总线周期。"
+      },
+      {
+        q: "4. 8086 存储器接口中，BHE# = 0 且 A0 = 1 表示当前总线上进行的操作是？",
+        opts: ["A. 16 位字传输", "B. 低 8 位（偶地址）字节传输", "C. 高 8 位（奇地址）字节传输", "D. 无效操作"],
+        ans: 2, exp: "(BHE#, A0) = (0,0) 16位字；(0,1) 高8位奇地址；(1,0) 低8位偶地址；(1,1) 无效。"
+      },
+      {
+        q: "5. 下列 8086 汇编指令中，语法完全正确的是？",
+        opts: ["A. INC WORD PTR [BX], 1", "B. MOV DS, 2000H", "C. SHL AL, 4", "D. OUT DX, AL"],
+        ans: 3, exp: "INC 为单操作数指令；DS 不能直接送立即数；8086 移位大于 1 必须用 CL；OUT DX, AL 正确。"
+      },
+      {
+        q: "6. 8086 对带符号数进行大小比较后，实现“大于则跳转”应使用哪条指令？",
+        opts: ["A. JA", "B. JG", "C. JAE", "D. JBE"],
+        ans: 1, exp: "带符号数用 Greater/Less（JG/JL）；无符号数用 Above/Below（JA/JB）。"
+      },
+      {
+        q: "7. 8255A 的三种工作方式中，只能由 A 口工作、且支持分时双向传输的是？",
+        opts: ["A. 方式 0", "B. 方式 1", "C. 方式 2", "D. C 口置位方式"],
+        ans: 2, exp: "方式 2（双向选通 I/O）只有 A 口支持，需借用 C 口 5 根联络线。"
+      },
+      {
+        q: "8. 8255A 写入控制口时，如何区分“方式选择控制字”和“C 口置 1/清 0 控制字”？",
+        opts: ["A. 看 D0 位", "B. 看 D7 位（1 为方式字，0 为 C 口置位/复位字）", "C. 看写入的端口是 A 口还是 C 口", "D. 看写顺序"],
+        ans: 1, exp: "两者都写入控制口，最高位 D7=1 识别为方式控制字，D7=0 识别为 C 口按位置位/复位字。"
+      },
+      {
+        q: "9. 8253 工作在方式 1（可编程单稳负脉冲）时，计数器在什么时刻启动计数？",
+        opts: ["A. 写入方式控制字后立即启动", "B. 写入计数初值后立即启动", "C. 写入初值后，等待 GATE 引脚出现上升沿时启动", "D. GATE 为低电平时启动"],
+        ans: 2, exp: "方式 1 和方式 5 都是硬件触发启动：写完初值不计数，必须等 GATE 上升沿触发才开始计数。"
+      },
+      {
+        q: "10. 8253 中，哪两种工作方式适合作为周期性频率/波形发生器（计数值自动重装）？",
+        opts: ["A. 方式 0 和方式 1", "B. 方式 2 和方式 3", "C. 方式 4 和方式 5", "D. 方式 0 和方式 4"],
+        ans: 1, exp: "方式 2（速率发生器，周期负脉冲）和方式 3（方波发生器）支持自动重装初值。"
+      },
+      {
+        q: "11. 8253 二进制计数模式下，若想实现最大计数次数 65536，应写入的计数初值是？",
+        opts: ["A. 65535 (FFFFH)", "B. 0 (0000H)", "C. 9999", "D. 10000"],
+        ans: 1, exp: "16 位减 1 计数器写 0000H 时先减 1 变成 FFFFH，共减 65536 次回到 0。"
+      },
+      {
+        q: "12. 8086 系统中，中断类型号为 0E0H 的中断向量存放在内存 0000H 段的哪个偏移地址？",
+        opts: ["A. 00E0H ~ 00E3H", "B. 01C0H ~ 01C3H", "C. 0380H ~ 0383H", "D. 03E0H ~ 03E3H"],
+        ans: 2, exp: "0E0H × 4 = 380H，占 4 字节（0380H~0381H 存 IP，0382H~0383H 存 CS）。"
+      },
+      {
+        q: "13. 8086 响应中断时，自动压入堆栈的顺序（先入栈 → 后入栈）是？",
+        opts: ["A. IP → CS → FR", "B. FR → CS → IP", "C. CS → IP → FR", "D. AX → BX → CX"],
+        ans: 1, exp: "先压入标志寄存器 FR（并清 IF=0, TF=0），再压入 CS，最后压入 IP；IRET 按相反顺序弹出。"
+      },
+      {
+        q: "14. 关于 8259A 的命令字端口（A0=0 为偶地址，A0=1 为奇地址），下列写入错误的是？",
+        opts: ["A. ICW1 写入偶地址", "B. ICW2 和 ICW4 写入奇地址", "C. OCW1（屏蔽字）写入奇地址", "D. OCW2（EOI 命令 20H）写入奇地址"],
+        ans: 3, exp: "OCW2（EOI）和 OCW3 都必须写入偶地址（A0=0）！OCW1 写入奇地址（A0=1）。"
+      },
+      {
+        q: "15. 单片 8259A 在完全嵌套方式下，若 IR0~IR7 同时发出请求，优先级最高的是？",
+        opts: ["A. IR0", "B. IR7", "C. 随机选择", "D. 由 OCW2 决定"],
+        ans: 0, exp: "完全嵌套方式具有固定优先级：IR0 最高，IR1 次之，…，IR7 最低。"
+      },
+      {
+        q: "16. 8251A 异步通信波特率为 1200bps，波特率因子为 16，则 TxC/RxC 时钟频率应为？",
+        opts: ["A. 75 Hz", "B. 1200 Hz", "C. 19200 Hz", "D. 115200 Hz"],
+        ans: 2, exp: "收发时钟频率 = 波特率 × 波特率因子 = 1200 × 16 = 19200 Hz。"
+      },
+      {
+        q: "17. 在 EIA RS-232C 串行接口标准中，数据线 TxD/RxD 上逻辑“1”对应的电压范围是？",
+        opts: ["A. +3V ~ +15V", "B. -3V ~ -15V", "C. 0V ~ +5V", "D. 0V ~ +3.3V"],
+        ans: 1, exp: "RS-232C 数据线采用负逻辑：逻辑 1 为 -3V ~ -15V，逻辑 0 为 +3V ~ +15V。"
+      },
+      {
+        q: "18. 74LS138 译码器正常输出有效低电平片选信号的前提条件是？",
+        opts: ["A. G1=0, G2A=1, G2B=1", "B. G1=1, G2A=0, G2B=0", "C. G1=1, G2A=1, G2B=1", "D. 任意使能均可"],
+        ans: 1, exp: "74LS138 的 G1 高电平有效，G2A 与 G2B 低电平有效，必须同时满足 G1=1、G2A=0、G2B=0。"
+      },
+      {
+        q: "19. 8086 CPU 内部 BIU 预取指令队列的容量为多少字节？",
+        opts: ["A. 4 字节", "B. 6 字节", "C. 8 字节", "D. 16 字节"],
+        ans: 1, exp: "8086 的指令队列为 6 字节（8088 为 4 字节），空出 ≥2 字节且总线空闲时 BIU 自动预取指令实现与 EU 并行。"
+      },
+      {
+        q: "20. 在 8086 寄存器间接寻址中，当方括号内使用 BP 作为基址寄存器（如 MOV AX, [BP+4]）且未加段超越时，默认访问哪个逻辑段？",
+        opts: ["A. 代码段 CS", "B. 数据段 DS", "C. 堆栈段 SS", "D. 附加段 ES"],
+        ans: 2, exp: "SP 与 BP 默认配合堆栈段 SS；BX、SI、DI 默认配合数据段 DS（串操作目的 DI 固定用 ES）。"
+      },
+      {
+        q: "21. 执行指令 INC BX 后，下列哪个标志位**绝对不会**受到影响？",
+        opts: ["A. ZF", "B. SF", "C. OF", "D. CF"],
+        ans: 3, exp: "INC 和 DEC 指令影响 ZF/SF/OF/PF/AF，但专门设计为不影响 CF，以便在多字节 ADC 循环中安全递增地址指针！"
+      },
+      {
+        q: "22. 下列 8086 存储器操作数寻址写法中，哪一项是**非法**的？",
+        opts: ["A. [BX+SI+10H]", "B. [BP+DI]", "C. [BX+BP]", "D. [DI+20H]"],
+        ans: 2, exp: "基址寄存器（BX/BP）最多选 1 个，变址寄存器（SI/DI）最多选 1 个，绝不允许 [BX+BP] 或 [SI+DI]！"
+      },
+      {
+        q: "23. 欲在不打断 8253 正常计数的情况下读取某通道当前计数值，应先向控制口写入 RL1 RL0 为何值的锁存命令字？",
+        opts: ["A. 00", "B. 01", "C. 10", "D. 11"],
+        ans: 0, exp: "RL1 RL0 = 00 表示将当前计数执行单元 CE 的值瞬间锁存到输出锁存器 OL 中供 CPU 稳定读取。"
+      },
+      {
+        q: "24. 在 8255A 方式 1 中断工作时，用于设置/清除内部中断允许触发器 INTE 的控制字是？",
+        opts: [
+          "A. 方式选择控制字（D7=1）",
+          "B. C 口按位置 1 / 清 0 控制字 BSR（D7=0）",
+          "C. 写入 A 口数据",
+          "D. 8259A 的 ICW4"
+        ],
+        ans: 1, exp: "8255A 方式 1/2 内部 INTE 位借用 C 口对应引脚（PC4/PC6/PC2），必须向控制口写 D7=0 的 BSR 位控字开启或关闭！"
+      },
+      {
+        q: "25. 两片 8259A 级联（1 主 1 从）且工作在非自动 EOI 模式下，当从片上的某级中断服务程序执行完毕返回前，应如何发送 EOI（20H）命令？",
+        opts: [
+          "A. 仅向主片偶口发 20H",
+          "B. 仅向从片偶口发 20H",
+          "C. 先向从片偶口发 20H，再向主片偶口发 20H（主从两片都必须发！）",
+          "D. 向奇地址口发 20H"
+        ],
+        ans: 2, exp: "从片中断触发时，从片和主片的 ISR 对应位均被置 1，因此返回前必须分别向从片偶口和主片偶口各发送一次 20H 清除 ISR。"
+      },
+      {
+        q: "26. 8251A 异步通信模式下，初始化时若需通过软件命令执行内部复位，应向控制口（C/D#=1）写入什么命令字？",
+        opts: ["A. 20H", "B. 40H", "C. 4EH", "D. 15H"],
+        ans: 1, exp: "8251A 操作命令字 D6=IR（内部复位），写 40H（0100_0000B）可使芯片复位返回等待写入方式字的状态。"
+      },
+      {
+        q: "27. 8086 工作在最小模式（MN/MX# = +5V）下，外设/DMA 控制器向 CPU 申请总线控制权及 CPU 批准应答所用的一对引脚是？",
+        opts: ["A. INTR 与 INTA#", "B. HOLD 与 HLDA", "C. RQ#/GT0#", "D. RD# 与 WR#"],
+        ans: 1, exp: "最小模式使用 HOLD（总线保持请求）和 HLDA（总线保持应答）实现 DMA 总线交接；最大模式改用双向引脚 RQ#/GT#。"
+      },
+      {
+        q: "28. 用 8086 扩展 16 位 RAM 时，某条指令仅向奇地址单元写入 1 个字节（高 8 位数据总线 D15~D8），此时总线信号 (BHE#, A0) 应为？",
+        opts: ["A. (0, 0)", "B. (0, 1)", "C. (1, 0)", "D. (1, 1)"],
+        ans: 1, exp: "BHE#=0 选通高 8 位奇地址体，A0=1 屏蔽低 8 位偶地址体，故 (BHE#, A0) = (0, 1) 专用于访问高 8 位奇地址字节！"
+      }
+    ];
+
+    /* ======================== 状态与渲染 ======================== */
+    const STORAGE_KEY = "jiekou_review_state_v1";
+    let state = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"mastered":[],"starred":[]}');
+    let currentFilter = "all";
+    let searchKeyword = "";
+    let selfTestMode = false;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateProgress();
+    }
+
+    function updateProgress() {
+      const total = QUESTIONS.length;
+      const done = state.mastered.length;
+      document.getElementById("progressFill").style.width = (total ? Math.round(done / total * 100) : 0) + "%";
+      document.getElementById("progressText").textContent = `${done}/${total}`;
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsList");
+      const kw = searchKeyword.trim().toLowerCase();
+      const list = QUESTIONS.filter(q => {
+        if (currentFilter === "unmastered" && state.mastered.includes(q.id)) return false;
+        if (currentFilter === "starred" && !state.starred.includes(q.id)) return false;
+        if (!["all", "unmastered", "starred"].includes(currentFilter) && q.type !== currentFilter) return false;
+        if (kw) {
+          return (q.title + " " + q.type + " " + q.tag + " " + (q.prompt || "") + " " + q.answer).toLowerCase().includes(kw);
+        }
+        return true;
+      });
+
+      if (!list.length) {
+        container.innerHTML = `<div class="empty-state">未找到匹配题目，换个筛选条件或关键词试试吧！</div>`;
+        return;
+      }
+
+      const badgeMap = { "简答题": "badge-teal", "分析题": "badge-amber", "设计题": "badge-red", "汇编题": "badge-blue" };
+      container.innerHTML = list.map((q, idx) => {
+        const isM = state.mastered.includes(q.id);
+        const isS = state.starred.includes(q.id);
+        return `
+          <article class="card">
+            <div class="card-header">
+              <div class="card-title">
+                <span class="badge ${badgeMap[q.type] || 'badge-teal'}">${q.type}</span>
+                <span class="badge badge-purple">${q.tag}</span>
+                <span>${idx + 1}. ${q.title}</span>
+              </div>
+              <div class="actions-row">
+                <button class="btn btn-sm star-btn ${isS ? 'is-starred' : ''}" onclick="toggleStar('${q.id}')">${isS ? '★ 已收藏' : '☆ 收藏'}</button>
+                <button class="btn btn-sm mastered-btn ${isM ? 'is-mastered' : ''}" onclick="toggleMastered('${q.id}')">${isM ? '✓ 已掌握' : '标记掌握'}</button>
+              </div>
+            </div>
+            ${q.prompt ? `<div>${q.prompt}</div>` : ""}
+            <div class="answer-box ${selfTestMode ? 'masked' : ''}" id="ans_${q.id}">
+              <div class="mask-overlay" onclick="revealAnswer('${q.id}')"><span>点击揭晓答案（自测模式）</span></div>
+              ${q.answer}
+            </div>
+          </article>`;
+      }).join("");
+    }
+
+    window.revealAnswer = (id) => { const el = document.getElementById("ans_" + id); if (el) el.classList.remove("masked"); };
+    window.toggleMastered = (id) => {
+      const i = state.mastered.indexOf(id);
+      if (i >= 0) state.mastered.splice(i, 1); else state.mastered.push(id);
+      saveState(); renderQuestions();
+    };
+    window.toggleStar = (id) => {
+      const i = state.starred.indexOf(id);
+      if (i >= 0) state.starred.splice(i, 1); else state.starred.push(id);
+      saveState(); renderQuestions();
+    };
+
+    function renderKnowledge() {
+      const kw = searchKeyword.trim().toLowerCase();
+      const grid = document.getElementById("knowledgeGrid");
+      const list = KNOWLEDGE.filter(k => !kw || (k.title + k.html).toLowerCase().includes(kw));
+      grid.innerHTML = list.length ? list.map(k => `
+        <div class="card" style="margin-bottom:0;">
+          <div class="card-title" style="margin-bottom:10px;">
+            <span class="badge ${k.badge}">${k.tag}</span>
+            <span>${k.title}</span>
+          </div>
+          ${k.html}
+        </div>`).join("") : `<div class="empty-state">未找到匹配知识点</div>`;
+    }
+
+    /* ======================== 互动控制字计算器 ======================== */
+    function renderBits(bits, labels) {
+      return `<div class="bit-boxes">${bits.split("").map((b, i) => `
+        <div class="bit-cell"><span class="bn">D${7-i}</span><span class="bv">${b}</span><span class="bl">${labels[i]}</span></div>
+      `).join("")}</div>`;
+    }
+
+    window.calc8253 = () => {
+      const sc = document.getElementById("t8253_sc").value;
+      const rl = document.getElementById("t8253_rl").value;
+      const m = document.getElementById("t8253_m").value;
+      const bcd = document.getElementById("t8253_bcd").value;
+      const bin = sc + rl + m + bcd;
+      const hex = parseInt(bin, 2).toString(16).toUpperCase().padStart(2, "0") + "H";
+      const clk = parseFloat(document.getElementById("t8253_clk").value) || 0;
+      const out = parseFloat(document.getElementById("t8253_out").value) || 0;
+      let nInfo = "";
+      if (clk > 0 && out > 0) {
+        const n = Math.round(clk / out);
+        const maxN = bcd === "1" ? 10000 : 65536;
+        if (n > maxN) {
+          nInfo = `⚠️ 计数初值 N = ${n} 超出单通道上限（${maxN}），需要两级计数器级联分频！`;
+        } else {
+          const hexN = (n === 65536 ? 0 : n).toString(16).toUpperCase().padStart(4, "0");
+          const low = bcd === "1" ? String(n % 100).padStart(2, "0") + "H (BCD)" : hexN.slice(2) + "H";
+          const high = bcd === "1" ? String(Math.floor(n / 100) % 100).padStart(2, "0") + "H (BCD)" : hexN.slice(0, 2) + "H";
+          nInfo = `计数初值 N = ${n}（十六进制 ${hexN}H）｜先写低字节：${low}，再写高字节：${high}`;
+        }
+      }
+      document.getElementById("res8253").innerHTML = `
+        <div>8253 控制字：<strong>${bin}B</strong> ＝ <strong style="color:#2dd4bf;font-size:18px;">${hex}</strong></div>
+        ${renderBits(bin, ["SC1","SC0","RL1","RL0","M2","M1","M0","BCD"])}
+        <div style="margin-top:10px;color:#fde68a;">${nInfo}</div>`;
+    };
+
+    window.calc8255 = () => {
+      const bin = "1"
+        + document.getElementById("t8255_am").value
+        + document.getElementById("t8255_ad").value
+        + document.getElementById("t8255_ch").value
+        + document.getElementById("t8255_bm").value
+        + document.getElementById("t8255_bd").value
+        + document.getElementById("t8255_cl").value;
+      const hex = parseInt(bin, 2).toString(16).toUpperCase().padStart(2, "0") + "H";
+      document.getElementById("res8255").innerHTML = `
+        <div>8255A 方式控制字：<strong>${bin}B</strong> ＝ <strong style="color:#2dd4bf;font-size:18px;">${hex}</strong></div>
+        ${renderBits(bin, ["标志1","A式","A式","A向","C高","B式","B向","C低"])}`;
+    };
+
+    window.calcBaud = () => {
+      const baud = parseFloat(document.getElementById("tbaud_rate").value) || 1200;
+      const k = parseFloat(document.getElementById("tbaud_k").value) || 16;
+      const clk = parseFloat(document.getElementById("tbaud_clk").value) || 2000000;
+      const bits = parseFloat(document.getElementById("tbaud_bits").value) || 10;
+      const tdMs = (1000 / baud).toFixed(3);
+      const halfMs = (500 / baud).toFixed(3);
+      const txc = baud * k;
+      const n = Math.round(clk / txc);
+      const cps = (baud / bits).toFixed(1);
+      document.getElementById("resBaud").innerHTML = `
+        <div>每一位时间 Td = <strong>${tdMs} ms</strong>（接收端中点采样延时 Td/2 = <strong>${halfMs} ms</strong>）</div>
+        <div>8251A 收发时钟 TxC/RxC = ${baud} × ${k} = <strong style="color:#2dd4bf;">${txc} Hz</strong></div>
+        <div>8253 分频计数初值 N = ${clk} / ${txc} ≈ <strong style="color:#fde68a;">${n}</strong>（${n.toString(16).toUpperCase()}H）</div>
+        <div>每秒最多传输字符数 = ${baud} / ${bits} = <strong>${cps} 字符/秒</strong></div>`;
+    };
+
+    /* ======================== 填空批改 ======================== */
+    window.checkGroup = (g) => {
+      const rules = BLANK_RULES[g];
+      let ok = 0;
+      rules.forEach(r => {
+        const el = document.getElementById(r.id);
+        const v = el.value.trim().toLowerCase().replace(/\s+/g, "");
+        if (r.accepted.includes(v)) { el.classList.add("correct"); el.classList.remove("wrong"); ok++; }
+        else { el.classList.add("wrong"); el.classList.remove("correct"); }
+      });
+      const msg = document.getElementById(g + "Msg");
+      msg.style.color = ok === rules.length ? "var(--success)" : "var(--danger)";
+      msg.textContent = `批改结果：答对 ${ok} / ${rules.length} 空${ok === rules.length ? " 🎉 全部正确！" : ""}`;
+    };
+
+    window.showGroup = (g) => {
+      BLANK_RULES[g].forEach(r => {
+        const el = document.getElementById(r.id);
+        el.value = r.display;
+        el.classList.remove("wrong"); el.classList.add("correct");
+      });
+      const msg = document.getElementById(g + "Msg");
+      msg.style.color = "var(--primary)";
+      msg.textContent = "已填入标准参考答案。";
+    };
+
+    /* ======================== 18 题速测 ======================== */
+    let quizPicks = {};
+    let quizSubmitted = false;
+
+    function renderQuiz() {
+      const box = document.getElementById("quizContainer");
+      box.innerHTML = QUIZ_DATA.map((item, qi) => {
+        const picked = quizPicks[qi];
+        const opts = item.opts.map((o, oi) => {
+          let cls = "quiz-option";
+          if (!quizSubmitted) { if (picked === oi) cls += " selected"; }
+          else {
+            if (oi === item.ans) cls += " opt-correct";
+            else if (picked === oi) cls += " opt-wrong";
+          }
+          return `<button class="${cls}" onclick="pickQuiz(${qi},${oi})">${o}</button>`;
+        }).join("");
+        const exp = quizSubmitted ? `<div class="tip-box" style="margin-top:8px;"><strong>解析：</strong>${item.exp}</div>` : "";
+        return `<div class="card"><div class="card-title" style="margin-bottom:10px;">${item.q}</div>${opts}${exp}</div>`;
+      }).join("");
+    }
+
+    window.pickQuiz = (qi, oi) => { if (quizSubmitted) return; quizPicks[qi] = oi; renderQuiz(); };
+
+    document.getElementById("submitQuizBtn").addEventListener("click", () => {
+      quizSubmitted = true;
+      let sc = 0;
+      QUIZ_DATA.forEach((it, i) => { if (quizPicks[i] === it.ans) sc++; });
+      const sum = document.getElementById("quizSummary");
+      sum.style.display = "block";
+      sum.innerHTML = `<h3>测验得分：${sc} / ${QUIZ_DATA.length}（${Math.round(sc / QUIZ_DATA.length * 100)} 分）</h3>
+        <p style="color:var(--muted);margin-top:4px;">绿色为正确答案，红色为误选项，下方已展开全部逐题解析。</p>`;
+      renderQuiz();
+      sum.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+
+    document.getElementById("resetQuizBtn").addEventListener("click", () => {
+      quizPicks = {}; quizSubmitted = false;
+      document.getElementById("quizSummary").style.display = "none";
+      renderQuiz();
+    });
+
+    /* ======================== 导航与事件 ======================== */
+    function switchTab(tabName, pushHistory = true) {
+      const btn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+      const panel = document.getElementById("tab-" + tabName);
+      if (!btn || !panel) return;
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      panel.classList.add("active");
+      if (pushHistory && window.history && window.history.pushState) {
+        try { window.history.pushState({ tab: tabName }, "", "#" + tabName); } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.getElementById("navTabs").addEventListener("click", (e) => {
+      const btn = e.target.closest(".nav-tab");
+      if (!btn) return;
+      switchTab(btn.dataset.tab, true);
+    });
+
+    window.addEventListener("popstate", (e) => {
+      const tab = e.state && e.state.tab ? e.state.tab : "questions";
+      switchTab(tab, false);
+    });
+
+    const backTopBtn = document.createElement("button");
+    backTopBtn.className = "back-top-btn";
+    backTopBtn.textContent = "↑ 回顶部";
+    backTopBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(backTopBtn);
+    window.addEventListener("scroll", () => {
+      backTopBtn.classList.toggle("show", window.scrollY > 320);
+    });
+    try { window.history.replaceState({ tab: "questions" }, "", "#questions"); } catch (_) {}
+
+    document.getElementById("typeFilters").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll("#typeFilters .chip").forEach(c => c.classList.remove("active"));
+      chip.classList.add("active");
+      currentFilter = chip.dataset.filter;
+      renderQuestions();
+    });
+
+    document.getElementById("toggleTestMode").addEventListener("click", (e) => {
+      selfTestMode = !selfTestMode;
+      e.target.textContent = `切换：自测遮罩模式（${selfTestMode ? "开" : "关"}）`;
+      renderQuestions();
+    });
+
+    document.getElementById("resetProgressBtn").addEventListener("click", () => {
+      if (!confirm("确定清空所有已掌握与收藏记录吗？")) return;
+      state = { mastered: [], starred: [] };
+      saveState(); renderQuestions();
+    });
+
+    const searchInput = document.getElementById("globalSearch");
+    const searchClear = document.getElementById("searchClear");
+    searchInput.addEventListener("input", () => {
+      searchKeyword = searchInput.value;
+      searchClear.style.display = searchKeyword ? "block" : "none";
+      renderQuestions(); renderKnowledge();
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = ""; searchKeyword = "";
+      searchClear.style.display = "none";
+      renderQuestions(); renderKnowledge();
+    });
+
+    /* ======================== 初始化 ======================== */
+    updateProgress();
+    renderQuestions();
+    renderKnowledge();
+    calc8253();
+    calc8255();
+    calcBaud();
+    renderQuiz();
+  </script>
+  <script src="ak-review.js"></script>
+</body>
+</html>
