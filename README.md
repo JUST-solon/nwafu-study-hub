@@ -3,7 +3,7 @@
 > 将四门西北农林科技大学计算机相关专业核心课程的期末复习与交互式刷题网站整合到同一仓库中：**纯静态、零构建、开箱即用**，既支持一键开启 **GitHub Pages** 作为四合一门户访问，也支持各子目录独立部署至 **Netlify** 或本地双击直接离线学习。
 
 ![Courses](https://img.shields.io/badge/Courses-4%20%E9%97%A8%E6%A0%B8%E5%BF%83%E8%AF%BE%E7%A8%8B-2563eb?style=flat-square)
-![Questions](https://img.shields.io/badge/Questions-442%20%E9%81%93%E7%B2%BE%E9%80%89%E8%80%83%E9%A2%98-16a34a?style=flat-square)
+![Questions](https://img.shields.io/badge/Questions-485%20%E9%81%93%E7%B2%BE%E9%80%89%E8%80%83%E9%A2%98-16a34a?style=flat-square)
 ![OOAD Diagrams](https://img.shields.io/badge/OOAD%20Diagrams-101%20%E5%BC%A0%E5%B5%8C%E5%85%A5%E5%BC%8F%E8%AF%BE%E4%BB%B6%E5%8E%9F%E5%9B%BE-7c3aed?style=flat-square)
 ![Verilog Library](https://img.shields.io/badge/Verilog%20Library-16%20%E5%A5%97%E6%A0%87%E5%87%86%E6%A8%A1%E5%9D%97-ea580c?style=flat-square)
 ![Static](https://img.shields.io/badge/Tech-Pure%20HTML%20%2F%20CSS%20%2F%20JS-0f172a?style=flat-square)
@@ -18,12 +18,12 @@
 
 | 课程网站 | 目录路径 | 线上地址（Netlify） | 核心内容规模 | 特色交互工具 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. 数值分析学习站** | [`./numerical/`](./numerical/) | https://nwafu-numerical-ak.netlify.app | **8 章 · 68 条深度考点 · 177 道高频考题** | KaTeX 数学公式渲染、实习作业全收录、错题本/收藏/随机测验 |
+| **1. 数值分析学习站** | [`./numerical/`](./numerical/) | https://nwafu-numerical-ak.netlify.app | **8 章 · 68 条深度考点 · 194 道高频考题** | KaTeX 数学公式渲染、实习作业全收录、错题本/收藏/随机测验 |
 | **2. OOAD 面向对象分析与设计** | [`./ooad/`](./ooad/) | https://nwafu-ooad-ak.netlify.app | **18 章 · 116 条图文考点 · 101 张课件原图 · 160 道真题** | 图文嵌入式精讲（每图配「结合图解」拆解）、灯箱幻灯片、18 份原版 PDF |
 | **3. 计算机硬件编程 / FPGA 与 Verilog** | [`./fpga/`](./fpga/) | https://nwafu-fpga-ak.netlify.app | **16 大深度考点 · 16 套 Verilog 代码库 · 28 大题 + 25 速测** | 一键复制 Verilog-2001 标准代码与 Testbench、SVG 框图/波形、FSM 12 空填空、名词翻卡 |
-| **4. 微机原理与接口技术** | [`./jiekou/`](./jiekou/) | https://nwafu-jiekou-ak.netlify.app | **16 大深度考点 · 24 道综合大题 + 28 道速测** | 8253 / 8255A / 8251A 实时控制字计算器、控制字互动填空、芯片初始化模板 |
+| **4. 微机原理与接口技术** | [`./jiekou/`](./jiekou/) | https://nwafu-jiekou-ak.netlify.app | **16 大深度考点 · 44 道大题与书面作业 + 34 道速测** | 8253 / 8255A / 8251A 实时控制字计算器、控制字互动填空、芯片初始化模板 |
 
-> **总计**：4 门核心课程 · **58 个知识模块** · **442 道精选考题** · **101 张高清课件原图** · **16 套标准 Verilog 模块**。
+> **总计**：4 门核心课程 · **58 个知识模块** · **485 道精选考题** · **101 张高清课件原图** · **16 套标准 Verilog 模块**。
 
 ---
 
@@ -32,7 +32,7 @@
 ### 1. 数值分析学习站（`numerical/`）
 面向《数值分析》期末复习与计算题强化，兼顾概念辨析、误差分析、迭代收敛判定与综合手算推导：
 - **8 大章 68 条系统考点**：覆盖绪论与误差分析、插值法（Lagrange / Newton / Hermite / 样条）、函数逼近与最小二乘拟合、数值积分与微分（Newton-Cotes / 复化公式 / Romberg / Gauss 求积）、线性方程组直接法（Gauss 消元 / LU / Cholesky / 追赶法）、迭代法（Jacobi / Gauss-Seidel / SOR 及谱半径收敛判据）、非线性方程求根（二分 / 不动点 / Newton / 弦截法）、矩阵特征值与特征向量（幂法 / 反幂法）。
-- **177 道分层题库**：完整收录第 1~4 章实习作业原题，并按相同题型与难度拓展全书 8 章高频考题——含 **73 道单选、11 道多选、23 道判断、50 道填空、20 道综合计算分析题**，全站支持 **KaTeX** 清晰排版数学公式。
+- **194 道分层题库**：完整收录第 1~6 章实习作业原题，并按相同题型与难度拓展全书 8 章高频考题——含 **73 道单选、11 道多选、23 道判断、50 道填空、20 道综合计算分析题**，全站支持 **KaTeX** 清晰排版数学公式。
 - **高效刷题体验**：按章节/题型/未掌握筛选、随机 20 题测验、答题卡跳转、闪卡背题、错题本与本地 `localStorage` 进度自动保存。
 
 ### 2. 面向对象分析与设计学习站（`ooad/`）
@@ -51,7 +51,7 @@
 针对《微机原理与接口技术》芯片多、寄存器与控制字易混淆的痛点，内置实时计算与互动强化工具：
 - **16 大深度考点精讲**：全面覆盖 8086 BIU/EU 内部结构、标志寄存器 FR、存储器分段与奇偶分体机制、最小/最大模式与 T1~T4 总线时序、寻址方式与核心指令、ROM/RAM 存储器扩展、74LS138 地址译码、8255A（方式 0/1/2 及联络线详表）、8253（6 种工作方式波形与 GATE 对比）、8251A 与 RS-232C 串行通信、8086 中断系统与 8259A（ICW1~ICW4 / OCW1~OCW3 全解与四种中断向量设置法）、考场汇编改错 12 大陷阱及标准初始化模板。
 - **芯片控制字实时互动计算器**：可交互选择工作模式与参数，实时生成并解析 **8253 计数初值与控制字**、**8255A 方式控制字**、**8251A 方式/命令字及波特率分频系数**。
-- **52 道精选真题与易错速测**：包含 **24 道重点真题与接口编程大题**、**28 道易错速测单选**与控制字互动填空，并支持刷题进度追踪。
+- **78 道精选真题、书面作业与易错速测**：包含 **44 道重点真题、接口大题与6次书面作业（附原版硬件电路图）**、**34 道易错速测单选**与控制字互动填空，并支持刷题进度追踪。
 
 ---
 
@@ -70,7 +70,7 @@ nwafu-study-hub/
 ├── README.md                  # 本文件：四站统一总览与详细说明
 ├── index.html                 # 四合一统一入口门户页（支持本地直接打开 & GitHub Pages）
 ├── .gitignore
-├── numerical/                 # 数值分析学习站（8章68考点 · 177题 · KaTeX）
+├── numerical/                 # 数值分析学习站（8章68考点 · 194题 · KaTeX）
 │   ├── index.html
 │   ├── data.js                # 题库与章节知识点数据
 │   ├── app.js / styles.css
@@ -97,7 +97,7 @@ nwafu-study-hub/
 │   ├── README.md
 │   └── assets/
 └── jiekou/                    # 微机原理与接口技术复习站
-    ├── index.html             # 16大考点 + 24大题 + 28速测 + 8253/8255A/8251A计算器
+    ├── index.html             # 16大考点 + 44大题 + 34速测 + 8253/8255A/8251A计算器
     ├── ak-review.js / ak-review.css
     ├── README.md
     └── assets/

@@ -215,6 +215,9 @@
       padding: 12px; margin: 12px 0; overflow-x: auto; text-align: center;
     }
     .diagram-box svg { max-width: 100%; height: auto; }
+    .hw-fig { margin: 12px 0; text-align: center; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px; }
+    .hw-fig img { max-width: 100%; height: auto; display: block; margin: 0 auto; border-radius: 4px; }
+    .hw-fig-cap { margin-top: 6px; font-size: 12.5px; color: #475569; font-weight: 600; }
     .diagram-caption { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
     /* Grids */
@@ -320,11 +323,11 @@
 
   <nav class="nav-wrap">
     <div class="nav-tabs" id="navTabs">
-      <button class="nav-tab active" data-tab="questions">📝 重点真题与大题 (24)</button>
+      <button class="nav-tab active" data-tab="questions">📝 重点真题与大题 (44)</button>
       <button class="nav-tab" data-tab="knowledge">📚 九章知识点精讲 (16专题)</button>
       <button class="nav-tab" data-tab="tools">🧮 控制字与译码互动工具</button>
       <button class="nav-tab" data-tab="blanks">✍️ 控制字与代码填空</button>
-      <button class="nav-tab" data-tab="quiz">🎯 考前易错速测 (28题)</button>
+      <button class="nav-tab" data-tab="quiz">🎯 考前易错速测 (34题)</button>
     </div>
   </nav>
 
@@ -342,6 +345,7 @@
           <button class="chip" data-filter="分析题">分析与改错题</button>
           <button class="chip" data-filter="设计题">硬件与接口设计大题</button>
           <button class="chip" data-filter="汇编题">汇编程序设计</button>
+          <button class="chip" data-filter="homework">📚 书面作业原题</button>
           <button class="chip" data-filter="unmastered">仅看未掌握</button>
           <button class="chip" data-filter="starred">⭐ 收藏重点</button>
         </div>
@@ -1368,6 +1372,919 @@ NEXT_CH:
   INC SI
   LOOP CNT_LP
 MOV COUNT, BL</code></pre>`
+      },
+      {
+        id: "hw01", type: "简答题", tag: "书面作业 · 第1次",
+        title: "【第2章 1、2题】8086 CPU 内部组成（BIU 与 EU）及预取指令队列的并行操作原理",
+        answer: `
+          <p><strong>1. 8086 CPU 的两部分及主要功能：</strong></p>
+          <ul class="clean-list">
+            <li><strong>总线接口部件（BIU, Bus Interface Unit）</strong>：负责 CPU 与存储器、I/O 端口之间的数据传送。内部含 4 个 16 位段寄存器（CS/DS/SS/ES）、指令指针 IP、20 位物理地址加法器（<code>段基址×16 + 偏移量</code>）、6 字节指令队列缓冲器及总线控制逻辑。</li>
+            <li><strong>执行部件（EU, Execution Unit）</strong>：负责指令的译码与执行。内部含 16 位算术逻辑单元 ALU、通用寄存器组（AX/BX/CX/DX、SP/BP/SI/DI）、标志寄存器 FR 及 EU 控制电路。</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>2. 预取指令队列的好处与内部并行操作：</strong></p>
+          <ul class="clean-list">
+            <li><strong>好处</strong>：减少 CPU 等待取指的空闲时间，消除大部分取指周期开销，显著提高总线利用率与指令执行速度（流水线雏形）。</li>
+            <li><strong>并行体现</strong>：当 EU 正在执行当前指令时，只要 6 字节指令队列中空出至少 2 个字节且总线空闲，BIU 就自动预取后续指令填入队列——即<strong>“取指（BIU）”与“执行（EU）”并行重叠工作</strong>（遇转移/调用指令时队列清空重取）。</li>
+          </ul>`
+      },
+      {
+        id: "hw02", type: "分析题", tag: "书面作业 · 第1次",
+        title: "【第1次作业 1、2、3 / 第2章13题】堆栈段物理地址、SP 入栈变化、数据段基址与奇地址 6 字节读取次数",
+        answer: `
+          <p><strong>（1）已知 (SS)=2360H，(SP)=0800H，求堆栈段物理地址范围及压入 20 字节后的 SP：</strong></p>
+          <ul class="clean-list">
+            <li>栈底/当前栈顶物理地址：<code>(SS)&lt;&lt;4 + (SP) = 23600H + 0800H = 23E00H</code>，故当前已分配堆栈段物理地址范围为 <strong>23600H ～ 23E00H</strong>（完整 64KB 逻辑段为 23600H ～ 335FFH）。</li>
+            <li>堆栈向低地址生长，存入 20 字节（<code>20D = 14H</code>）后：<code>SP = 0800H - 14H = <strong>07ECH</strong></code>。</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>（2）数据段位于 B4000H ～ C3FFFH，求 DS 内容：</strong></p>
+          <p>64KB 段起始物理地址右移 4 位（去掉末位 0），得 <strong><code>(DS) = B400H</code></strong>。</p>
+          <p style="margin-top:8px;"><strong>（3）已知 (DS)=7F06H，偏移 0075H 起连续存放 6 字节 11H、22H、33H、44H、55H、66H，求物理地址与最少读内存次数：</strong></p>
+          <ul class="clean-list">
+            <li>首字节物理地址：<code>7F060H + 0075H = 7F0D5H</code>，6 字节物理地址依次为：<br/>
+              <code>7F0D5H: 11H</code>、<code>7F0D6H: 22H</code>、<code>7F0D7H: 33H</code>、<code>7F0D8H: 44H</code>、<code>7F0D9H: 55H</code>、<code>7F0DAH: 66H</code>。</li>
+            <li><strong>访问次数</strong>：8086 为 16 位数据总线（偶地址对准 1 次读 2 字节），因首地址 <code>7F0D5H</code> 为<strong>奇地址</strong>，至少需要 <strong>4 次</strong>读存储器操作，按小端序依次读出：<strong><code>11H</code>（高8位奇体）→ <code>3322H</code>（字）→ <code>5544H</code>（字）→ <code>66H</code>（低8位偶体）</strong>。</li>
+          </ul>`
+      },
+      {
+        id: "hw03", type: "分析题", tag: "书面作业 · 第2次",
+        title: "【第2次作业 4、5 / 第3章2题】8086 源/目的操作数寻址方式判别与存储器物理地址计算（全 14 小题）",
+        answer: `
+          <p><strong>一、指出各指令目的操作数与源操作数的寻址方式（8 小题）：</strong></p>
+          <table class="mini-table">
+            <tr><th>指令</th><th>目的操作数寻址方式</th><th>源操作数寻址方式</th></tr>
+            <tr><td><code>(1) MOV AX, [SI]</code></td><td>寄存器寻址</td><td>寄存器间接寻址</td></tr>
+            <tr><td><code>(2) MOV DI, 100</code></td><td>寄存器寻址</td><td>立即寻址</td></tr>
+            <tr><td><code>(3) MOV [BX], AL</code></td><td>寄存器间接寻址</td><td>寄存器寻址</td></tr>
+            <tr><td><code>(4) MOV [BX][SI], CX</code></td><td>基址加变址寻址</td><td>寄存器寻址</td></tr>
+            <tr><td><code>(5) ADD AX, 106H[SI]</code></td><td>寄存器寻址</td><td>寄存器相对寻址（变址）</td></tr>
+            <tr><td><code>(6) PUSH AX</code></td><td>寄存器间接寻址（隐含 SS:SP）</td><td>寄存器寻址</td></tr>
+            <tr><td><code>(7) AND DS:[BP], AX</code></td><td>带段超越的寄存器间接寻址</td><td>寄存器寻址</td></tr>
+            <tr><td><code>(8) OR AX, DX</code></td><td>寄存器寻址</td><td>寄存器寻址</td></tr>
+          </table>
+          <p style="margin-top:10px;"><strong>二、已知 DS=2000H, SS=1500H, ES=3200H, SI=0A0H, BX=100H, BP=10H, VAL偏移=50H，求源操作数寻址方式与物理地址（6 小题）：</strong></p>
+          <table class="mini-table">
+            <tr><th>指令</th><th>源操作数寻址方式</th><th>物理地址计算</th></tr>
+            <tr><td><code>(1) MOV AX, [100H]</code></td><td>直接寻址</td><td><code>20000H + 0100H = <strong>20100H</strong></code></td></tr>
+            <tr><td><code>(2) MOV CX, ES:[BX]</code></td><td>带段超越的寄存器间接寻址</td><td><code>32000H + 0100H = <strong>32100H</strong></code></td></tr>
+            <tr><td><code>(3) MOV DX, [BX][SI]</code></td><td>基址加变址寻址</td><td><code>20000H + 100H + 0A0H = <strong>201A0H</strong></code></td></tr>
+            <tr><td><code>(4) MOV AX, VAL[SI]</code></td><td>寄存器相对（变址）寻址</td><td><code>20000H + 50H + 0A0H = <strong>200F0H</strong></code></td></tr>
+            <tr><td><code>(5) MOV BX, 1234[BX]</code></td><td>寄存器相对（基址）寻址</td><td><code>1234D=4D2H → 20000H+4D2H+100H = <strong>205D2H</strong></code></td></tr>
+            <tr><td><code>(6) MOV AX, [BP]</code></td><td>寄存器间接寻址（BP 默认用 SS!）</td><td><code>15000H + 0010H = <strong>15010H</strong></code></td></tr>
+          </table>`
+      },
+      {
+        id: "hw04", type: "分析题", tag: "书面作业 · 第2次",
+        title: "【第3章 第7题 全15小题】8086 指令序列执行结果逐题精解（含 AAA/DAA/AAD/AAM/DIV/CBW/移位）",
+        answer: `
+          <table class="mini-table">
+            <tr><th>题号</th><th>指令序列</th><th>执行结果与速算解析</th></tr>
+            <tr><td>(1)</td><td><code>MOV DX,2000H / MOV BX,1000H / XCHG BX,DX</code></td><td><strong>BX=2000H, DX=1000H</strong>（两寄存器互换）</td></tr>
+            <tr><td>(2)</td><td><code>MOV AX,1234H / PUSH AX / POP BX</code></td><td><strong>AX=1234H, BX=1234H</strong>（入栈不破坏 AX）</td></tr>
+            <tr><td>(3)</td><td><code>LEA DX,[2000H] / MOV BX,DX</code></td><td><strong>BX=2000H</strong>（LEA 取有效偏移地址 2000H）</td></tr>
+            <tr><td>(4)</td><td><code>MOV AL,08 / ADD AL,08 / AAA</code></td><td><strong>AX=0106H</strong>（设原 AH=0：8+8=16=10H 且 AF=1，AAA 调为非压缩 BCD：AL=06H, AH加1→01H）</td></tr>
+            <tr><td>(5)</td><td><code>MOV AL,48H / ADD AL,39H / DAA</code></td><td><strong>AL=87H</strong>（48H+39H=81H 且 AF=1，DAA 加 06H 修正为 87H）</td></tr>
+            <tr><td>(6)</td><td><code>AND AL,AL / MOV AL,80 / ADC AL,AL</code></td><td><strong>AL=0A0H (160)</strong>（AND 使 CF=0；80=50H，50H+50H+0=A0H）</td></tr>
+            <tr><td>(7)</td><td><code>MOV DX,0FFFH / NEG DX</code></td><td><strong>DX=0F001H</strong>（求补：0000H − 0FFFH = F001H）</td></tr>
+            <tr><td>(8)</td><td><code>MOV BL,08H / ROR BL,1</code></td><td><strong>BL=04H, CF=0</strong>（00001000B 循环右移 1 位→00000100B）</td></tr>
+            <tr><td>(9)</td><td><code>SUB AX,AX / AND DX,AX</code></td><td><strong>DX=0000H</strong>（SUB 自身使 AX=0，与 0 相与清零）</td></tr>
+            <tr><td>(10)</td><td><code>MOV CL,3 / MOV AH,42H / SHR AH,CL</code></td><td><strong>AH=08H, CF=0</strong>（42H=01000010B 逻辑右移 3 位得 00001000B=08H，第3次移出位为 0）</td></tr>
+            <tr><td>(11)</td><td><code>MOV AX,34EBH / MOV CL,5FH / DIV CL</code></td><td><strong>AX=398EH</strong>（13547÷95 = 商 142=8EH 存 AL，余 57=39H 存 AH）</td></tr>
+            <tr><td>(12)</td><td><code>MOV AL,98H / CBW</code></td><td><strong>AX=0FF98H</strong>（98H 最高位为 1，符号扩展至 AH=FFH）</td></tr>
+            <tr><td>(13)</td><td><code>MOV BL,9 / MOV AX,0702H / AAD / DIV BL</code></td><td><strong>AX=0008H</strong>（AAD 将 0702H 化为 AL=7×10+2=72=48H, AH=0；72÷9=8 余 0）</td></tr>
+            <tr><td>(14)</td><td><code>MOV AL,08 / MOV BL,09 / MUL BL / AAM</code></td><td><strong>AX=0702H</strong>（8×9=72=48H，AAM 除以 10 得非压缩 BCD：AH=07H, AL=02H）</td></tr>
+            <tr><td>(15)</td><td><code>MOV [1000H], WORD PTR 12H / MOV BX, [1000H]</code></td><td><strong>BX=0012H</strong>（字操作写入 0012H 再读入 BX）</td></tr>
+          </table>`
+      },
+      {
+        id: "hw05", type: "分析题", tag: "书面作业 · 第2次",
+        title: "【第2次作业 第6题】8086 汇编指令纠错大全（17 小题逐条诊断与修改）",
+        answer: `
+          <ol class="clean-list" style="padding-left:20px;">
+            <li><code>PUSH CL</code>：<strong>有错</strong>。堆栈操作必须为 16 位，改为 <code>PUSH CX</code>。</li>
+            <li><code>ADC AX, 0ABH</code>：<strong>无错</strong>（带进位加，结果取决于当前 CF 值）。</li>
+            <li><code>OUT 3EBH, AX</code>：<strong>有错</strong>。端口地址 &gt; FFH 须用 DX 间接寻址：<code>MOV DX, 3EBH / OUT DX, AX</code>。</li>
+            <li><code>MUL AL, CL</code>：<strong>有错</strong>。MUL 目的操作数隐含为 AL/AX，改为 <code>MUL CL</code>。</li>
+            <li><code>MUL AX, 25</code>：<strong>有错</strong>。MUL 不能用立即数且目的隐含：<code>MOV BX, 25 / MUL BX</code>。</li>
+            <li><code>ROL DX, 5</code>：<strong>有错</strong>。8086 移位次数 &gt; 1 必须放入 CL：<code>MOV CL, 5 / ROL DX, CL</code>。</li>
+            <li><code>CALL FAR SUM</code>：<strong>无错</strong>（显式指定远调用属性）。</li>
+            <li><code>POP FR</code>：<strong>有错</strong>。标志寄存器不能直接作为 POP 操作数，应改为 <strong><code>POPF</code></strong>（⚠️ 注意原作业打印答案误写为 PUSHF，出栈标志应为 <code>POPF</code>！）。</li>
+            <li><code>MOV 234H, BX</code>：<strong>有错</strong>。立即数不能作目的操作数，改为 <code>MOV BX, 234H</code> 或 <code>MOV [234H], BX</code>。</li>
+            <li><code>INC [SI]</code>：<strong>有错</strong>。操作数类型不明确，改为 <code>INC BYTE PTR [SI]</code> 或 <code>INC WORD PTR [SI]</code>。</li>
+            <li><code>ADD [BX], 456H</code>：<strong>有错</strong>。未指明字/字节长度，改为 <code>ADD WORD PTR [BX], 456H</code>。</li>
+            <li><code>INT 0</code>：<strong>有错（不宜手动调用）</strong>。0 号中断为除法溢出硬件内部中断，通常由除零/商溢出自动触发。</li>
+            <li><code>DIV AX, BX</code>：<strong>有错</strong>。被除数隐含在 AX 或 DX:AX，改为 <code>DIV BX</code>。</li>
+            <li><code>DEC [BP]</code>：<strong>有错</strong>。类型不明确且 BP 默认段为 SS，改为 <code>DEC WORD PTR [BP]</code>（若访问数据段加 <code>DS:</code>）。</li>
+            <li><code>XLAT BX</code>：<strong>有错</strong>。XLAT 为无操作数（隐含 BX 表首址、AL 索引）查表指令，改为 <code>XLAT</code>。</li>
+            <li><code>ADD CX+1</code>：<strong>有错</strong>。语法非法且缺少双操作数，改为 <code>INC CX</code> 或 <code>ADD CX, 1</code>。</li>
+            <li><code>DAA AX</code>：<strong>有错</strong>。DAA 专门调整隐含的 AL，不带操作数，改为 <code>DAA</code>。</li>
+          </ol>`
+      },
+      {
+        id: "hw06", type: "汇编题", tag: "书面作业 · 第3次",
+        title: "【第3次作业】寄存器拆分、DX 低→高分 4 组、MEM 奇偶分存及统计 9 数中偶数个数",
+        answer: `
+          <p><strong>1）将 AX 高 8 位送 BL、低 8 位送 DL（作业 8）：</strong></p>
+          <pre><code>MOV BL, AH
+MOV DL, AL
+MOV AX, 4C00H
+INT 21H</code></pre>
+          <p><strong>2）将 DX 内容按从低位到高位分成 4 组 4-bit，分别送 AL、BL、CL、DL 低 4 位（第4章第2题）：</strong></p>
+          <pre><code>MOV AL, DL
+AND AL, 0FH        ; 低 4 位 (D3~D0) -> AL
+MOV BL, DL
+MOV CL, 4
+SHR BL, CL         ; D7~D4 -> BL 低 4 位
+MOV CH, DH
+AND CH, 0FH        ; D11~D8 暂存 CH
+SHR DH, CL         ; D15~D12 -> DH 低 4 位
+MOV DL, DH         ; D15~D12 -> DL 低 4 位
+MOV CL, CH         ; D11~D8 -> CL 低 4 位（最后覆盖 CL 避免破坏移位计数器！）</code></pre>
+          <p><strong>3）判断 MEM 单元奇偶，奇数存 MEMA，偶数存 MEMB（第4章第3题）：</strong></p>
+          <pre><code>MOV AL, MEM
+TEST AL, 01H       ; 检测最低位 D0（不改变 AL）
+JNZ IS_ODD
+MOV MEMB, AL       ; D0=0 为偶数 -> 存 MEMB
+JMP DONE
+IS_ODD:
+MOV MEMA, AL       ; D0=1 为奇数 -> 存 MEMA
+DONE:</code></pre>
+          <p><strong>4）统计 9 个数中偶数的个数并屏幕显示（作业 9）：</strong></p>
+          <pre><code>DATA SEGMENT
+  BUFF DB 3BH, 47H, 8DH, -75, 0A4H, 69, -2EH, 0CCH, 200
+DATA ENDS
+CODE SEGMENT
+  ASSUME CS:CODE, DS:DATA
+START:
+  MOV AX, DATA
+  MOV DS, AX
+  MOV SI, OFFSET BUFF
+  MOV CX, 9
+  XOR DL, DL             ; 偶数计数器清零
+A1:
+  TEST BYTE PTR [SI], 1  ; 也可用 SHR BYTE PTR [SI],1 + JC NEXT
+  JNZ NEXT
+  INC DL
+NEXT:
+  INC SI
+  LOOP A1
+  ADD DL, 30H            ; ⚠️ 关键：转为 ASCII 码 '0'~'9' 再显示！
+  MOV AH, 2
+  INT 21H
+  MOV AX, 4C00H
+  INT 21H
+CODE ENDS
+END START</code></pre>`
+      },
+      {
+        id: "hw07", type: "汇编题", tag: "书面作业 · 第3次",
+        title: "【第3次作业 第6题 / 作业10】按 DL 的 D3 位做压缩 BCD 加减 & 10 个压缩 BCD 累加显示",
+        answer: `
+          <p><strong>1）根据 DL 的 D3 位对两个压缩 BCD 数 X、Y 做加/减运算，结果存 DX（第4章第6题）：</strong></p>
+          <pre><code>; D3=0 做 X+Y，D3=1 做 X-Y（假设 X、Y 为字节压缩 BCD 数）
+XOR DH, DH
+MOV AL, X
+TEST DL, 08H       ; 检测 D3 位（00001000B）
+JNZ DO_SUB
+ADD AL, Y
+DAA                ; 压缩 BCD 加法调整
+ADC DH, 0          ; 若有百位进位存 DH
+JMP SAVE_RES
+DO_SUB:
+SUB AL, Y
+DAS                ; 压缩 BCD 减法调整
+SBB DH, 0          ; 借位标志
+SAVE_RES:
+MOV DL, AL         ; 结果存于 DX</code></pre>
+          <p><strong>2）10 个两位压缩 BCD 数累加并以 ASCII 显示（作业 10-1，已修正原答案 DEC BX→DEC CX、SUN→SUM 笔误）：</strong></p>
+          <pre><code>DATA SEGMENT
+  TABL  DB 12H, 23H, 34H, 15H, 26H, 17H, 08H, 19H, 10H, 20H
+  COUNT EQU $-TABL
+  SUM   DW ?
+  DISP  DB 4 DUP(?), 0DH, 0AH, '$'
+DATA ENDS
+CODE SEGMENT
+  ASSUME CS:CODE, DS:DATA
+START:
+  MOV AX, DATA
+  MOV DS, AX
+  XOR AX, AX
+  LEA BX, TABL
+  MOV CX, COUNT
+LOP:
+  ADD AL, [BX]
+  DAA
+  JNC LL
+  PUSH AX            ; 处理百位/千位进位（也保持 BCD 格式）
+  MOV AL, AH
+  ADD AL, 1
+  DAA
+  MOV DL, AL
+  POP AX
+  MOV AH, DL
+LL:
+  INC BX
+  DEC CX             ; ⚠️ 原答案误写 DEC BX，循环计数须减 CX！
+  JNZ LOP
+  MOV SUM, AX        ; 保存 4 位压缩 BCD 总和
+  ; 拆分为 4 个 ASCII 数字写入 DISP 并用 09H 功能显示
+  MOV DX, AX
+  MOV CL, 4
+  AND AX, 0F0FH
+  AND DX, 0F0F0H
+  SHR DX, CL
+  LEA BX, DISP
+  ADD DH, 30H
+  MOV [BX], DH
+  ADD AH, 30H
+  MOV [BX+1], AH
+  ADD DL, 30H
+  MOV [BX+2], DL
+  ADD AL, 30H
+  MOV [BX+3], AL
+  LEA DX, DISP
+  MOV AH, 9
+  INT 21H
+  MOV AX, 4C00H
+  INT 21H
+CODE ENDS
+END START</code></pre>`
+      },
+      {
+        id: "hw08", type: "汇编题", tag: "书面作业 · 第3次",
+        title: "【第3次作业 第7题 / 作业11】统计 BLOCK1 与 BLOCK2 对应位不同个数 & 字母串从小到大排序",
+        answer: `
+          <p><strong>1）统计 BLOCK1 和 BLOCK2 两个单元中对应位不同的位数（第4章第7题）：</strong></p>
+          <pre><code>; 设 BLOCK1、BLOCK2 为字节单元（若为字单元改用 AX、CX=16）
+MOV AL, BLOCK1
+XOR AL, BLOCK2     ; 对应位不同则该位为 1，相同为 0
+MOV CX, 8
+XOR BL, BL         ; BL 存放不同位计数
+CNT_LP:
+  SHR AL, 1        ; 逐位移入 CF
+  ADC BL, 0        ; 若 CF=1 则 BL+1
+  LOOP CNT_LP
+MOV DIFF_CNT, BL</code></pre>
+          <p><strong>2）将混乱字母串按 ASCII 从小到大冒泡排序并显示（作业 11，已修正原答案交换与 INT 21H 笔误）：</strong></p>
+          <pre><code>DATA SEGMENT
+  ZZ    DB 'EDKLOMGAXT'
+  COUNT EQU $-ZZ
+        DB 0DH, 0AH, '$'
+DATA ENDS
+CODE SEGMENT
+  ASSUME CS:CODE, DS:DATA
+START:
+  MOV AX, DATA
+  MOV DS, AX
+  MOV DI, COUNT
+LOP:
+  MOV DX, 1          ; 有序标志（1=本轮无交换）
+  DEC DI
+  JZ  DONE
+  MOV CX, DI
+  XOR SI, SI
+L1:
+  MOV AL, ZZ[SI]
+  CMP AL, ZZ[SI+1]
+  JBE A1
+  XCHG AL, ZZ[SI+1]  ; ⚠️ 原答案误写 ZZ[SI]，应与相邻元素 ZZ[SI+1] 交换！
+  MOV ZZ[SI], AL
+  MOV DX, 0          ; 发生了交换
+A1:
+  INC SI
+  LOOP L1
+  CMP DX, 0
+  JE  LOP
+DONE:
+  LEA DX, ZZ
+  MOV AH, 9
+  INT 21H            ; ⚠️ 原答案漏写 INT 21H 且误拼为 INT AX, 4C00H
+  MOV AX, 4C00H
+  INT 21H
+CODE ENDS
+END START</code></pre>`
+      },
+      {
+        id: "hw09", type: "设计题", tag: "书面作业 · 第4次",
+        title: "【第4次作业 第5章 8、9题】8086 奇地址体写 1 字节控制信号 & 16KB ROM(2764) + 16KB RAM(6264) 存储器译码设计",
+        answer: `
+          <p><strong>一、第 5 章第 8 题：8086 向存储器奇地址体写 1 字节数据时的有效控制信号与电平：</strong></p>
+          <table class="mini-table">
+            <tr><th>控制信号</th><th>有效逻辑电平</th><th>作用说明</th></tr>
+            <tr><td><code>M/IO#</code></td><td><strong>高电平（1）</strong></td><td>指示当前访问存储器而非 I/O 端口</td></tr>
+            <tr><td><code>WR#</code></td><td><strong>低电平（0）</strong></td><td>存储器写有效（此时 <code>RD# = 1</code> 无效）</td></tr>
+            <tr><td><code>BHE#</code></td><td><strong>低电平（0）</strong></td><td>选通高 8 位数据总线 D15~D8（奇地址存储体）</td></tr>
+            <tr><td><code>A0</code></td><td><strong>高电平（1）</strong></td><td>屏蔽低 8 位偶地址存储体（仅访问奇地址）</td></tr>
+            <tr><td><code>DT/R#</code> / <code>DEN#</code></td><td><strong>1 / 0</strong></td><td>数据发送方向（CPU→RAM），数据收发器允许有效</td></tr>
+          </table>
+          <p style="margin-top:10px;"><strong>二、第 5 章第 9 题：用 2764（8K×8）、6264（8K×8）与 74LS138 构成 16KB ROM（F0000H起）和 16KB RAM（C0000H起）（8086 最小模式）：</strong></p>
+          <ul class="clean-list">
+            <li><strong>芯片数量与体组织</strong>：每片 8KB，16KB 需 <strong>2 片</strong>并联构成 16 位奇/偶存储体（偶体接 D7~D0，片选加 <code>A0=0</code>；奇体接 D15~D8，片选加 <code>BHE#=0</code>）。片内地址线为 <code>A13～A1</code>（共 13 根 = 8K 字单元 = 16KB）。</li>
+            <li><strong>地址范围精确推算</strong>：
+              <br/>• <strong>16KB ROM（2 片 2764）</strong>：<code>16KB = 4000H</code> → <strong><code>F0000H ～ F3FFFH</code></strong>（<code>A19..A14 = 1111 00B</code>）。
+              <br/>• <strong>16KB RAM（2 片 6264）</strong>：<code>16KB = 4000H</code> → <strong><code>C0000H ～ C3FFFH</code></strong>（<code>A19..A14 = 1100 00B</code>）。</li>
+            <li><strong>74LS138 译码连线方案</strong>：
+              <br/>• 使能端：<code>G1 = A19 &amp; A18 &amp; M/IO#</code>（保证处于 C0000H~FFFFFH 内存区）；<code>G2A# = A15</code>、<code>G2B# = A14</code>（要求 <code>A15=0, A14=0</code>）。
+              <br/>• 选择输入：<code>C = A17</code>、<code>B = A16</code>、<code>A = 0</code>（或令 <code>C=A18, B=A17, A=A16</code> 且 <code>G1=A19 &amp; M/IO#</code>）：
+              <br/>  — 当 <code>A18 A17 A16 = 100B</code>（C0000H~C3FFFH）→ <strong><code>Y4#</code> 有效</strong>，经或门分别与 <code>A0</code> / <code>BHE#</code> 组合选通 6264 偶/奇体！
+              <br/>  — 当 <code>A18 A17 A16 = 111B</code>（F0000H~F3FFFH）→ <strong><code>Y7#</code> 有效</strong>，经或门分别与 <code>A0</code> / <code>BHE#</code> 组合选通 2764 偶/奇体！
+            </li>
+            <li><strong>读写控制线</strong>：2764 仅接 <code>OE# ← RD#</code>（只读）；6264 接 <code>OE# ← RD#</code>、<code>WE# ← WR#</code>。</li>
+          </ul>`
+      },
+      {
+        id: "hw10", type: "设计题", tag: "书面作业 · 第4次",
+        title: "【第4次作业 12 / 第6章11题】74LS244/273 状态位查询输出 & 双输入设备轮询查询程序",
+        answer: `
+          <p><strong>1）作业 12：输入口 74LS244（0E54H）bit1、bit4、bit7 全为 1 时，将 DATA 起 20 字节送输出口 74LS273（01FBH）：</strong></p>
+          <pre><code>; bit7, bit4, bit1 对应掩码 = 1001 0010B = 92H
+LEA SI, DATA
+MOV CX, 20
+TR_LP:
+  MOV DX, 0E54H
+WAITT:
+  IN  AL, DX
+  AND AL, 92H        ; 屏蔽无关位，仅保留 D7、D4、D1
+  CMP AL, 92H        ; 判断三位是否同时为 1
+  JNZ WAITT
+  MOV DX, 01FBH
+  MOV AL, [SI]
+  OUT DX, AL
+  INC SI
+  LOOP TR_LP</code></pre>
+          <p><strong>2）第 6 章第 11 题：状态口 0624H（D0=1 设备1就绪, D1=1 设备2就绪, D3=1 设备1结束, D4=1 设备2结束），数据口 0626H→BUFFER1、0628H→BUFFER2：</strong></p>
+          <pre><code>LEA SI, BUFFER1      ; 1号设备缓冲区指针
+LEA DI, BUFFER2      ; 2号设备缓冲区指针
+XOR BL, BL           ; BL 记录结束标志：bit0=设备1完，bit1=设备2完
+POLL:
+  MOV DX, 0624H
+  IN  AL, DX         ; 读统一状态端口
+  MOV AH, AL         ; 暂存状态字节
+  ; --- 检查 1 号设备 ---
+  TEST BL, 01H
+  JNZ CHK_DEV2       ; 设备 1 已结束则跳过
+  TEST AH, 08H       ; 检 D3（1号结束）
+  JZ  CHK_D1_RDY
+  OR  BL, 01H
+  JMP CHK_DEV2
+CHK_D1_RDY:
+  TEST AH, 01H       ; 检 D0（1号数据就绪）
+  JZ  CHK_DEV2
+  MOV DX, 0626H
+  IN  AL, DX
+  MOV [SI], AL
+  INC SI
+  ; --- 检查 2 号设备 ---
+CHK_DEV2:
+  TEST BL, 02H
+  JNZ CHK_ALL
+  TEST AH, 10H       ; 检 D4（2号结束）
+  JZ  CHK_D2_RDY
+  OR  BL, 02H
+  JMP CHK_ALL
+CHK_D2_RDY:
+  TEST AH, 02H       ; 检 D1（2号数据就绪）
+  JZ  CHK_ALL
+  MOV DX, 0628H
+  IN  AL, DX
+  MOV [DI], AL
+  INC DI
+CHK_ALL:
+  CMP BL, 03H        ; 两个设备是否全部结束？
+  JNE POLL</code></pre>`
+      },
+      {
+        id: "hw11", type: "设计题", tag: "书面作业 · 第4次",
+        title: "【第4次作业 第6章 12、13题】74LS273 控制 8 个阴极低有效 LED：同步闪烁（50ms亮/20ms灭）与逐位循环（1s）",
+        answer: `
+          <p><strong>硬件接口说明：</strong>8086 低 8 位数据线 <code>D7~D0</code> 接 74LS273 的 <code>D7~D0</code>，译码片选与 <code>IOW#</code> 经或门（或与非门反相）提供 <code>CP</code> 上升沿锁存脉冲；输出 <code>Q7~Q0</code> 经限流电阻分别接 8 个 LED 的<strong>阴极</strong>，阳极共接 +5V——因此<strong>输出 0 点亮、输出 1 熄灭</strong>（设端口地址为 <code>PORT = 200H</code>）。</p>
+          <p style="margin-top:8px;"><strong>1）第 12 题：8 个 LED 同时亮 50ms、同时灭 20ms 循环：</strong></p>
+          <pre><code>MOV DX, 200H
+FLASH_LP:
+  MOV AL, 00H        ; 8 位全 0 -> 8 个 LED 同时点亮
+  OUT DX, AL
+  CALL DELAY_50MS
+  MOV AL, 0FFH       ; 8 位全 1 -> 8 个 LED 同时熄灭
+  OUT DX, AL
+  CALL DELAY_20MS
+  JMP FLASH_LP</code></pre>
+          <p style="margin-top:8px;"><strong>2）第 13 题：由低位向高位（LED0 → LED7）依次循环点亮，每灯亮 1 秒：</strong></p>
+          <pre><code>MOV DX, 200H
+MOV AL, 0FEH         ; 1111 1110B -> 仅最低位 LED0 为 0 点亮
+RUN_LP:
+  OUT DX, AL
+  CALL DELAY_1S      ; 调用 1 秒软件延时子程序
+  ROL AL, 1          ; 循环左移：FEH→FDH→FBH→...→7FH→FEH
+  JMP RUN_LP</code></pre>`
+      },
+      {
+        id: "hw12", type: "分析题", tag: "书面作业 · 第4次",
+        title: "【第4次作业 14】执行两字节指令 INT 8 进入中断服务程序时，SP、SS、IP、CS 及栈顶内容精算",
+        answer: `
+          <p><strong>已知：</strong><code>(SP)=0100H, (SS)=3500H, (CS)=9000H, (IP)=0200H</code>，向量表内存 <code>(00020H)=7FH, (00021H)=1AH, (00022H)=07H, (00023H)=6CH</code>，在 <code>90200H</code> 处存放 2 字节指令 <code>INT 8</code>。</p>
+          <ul class="clean-list">
+            <li><strong>① 取指后断点地址</strong>：因 <code>INT 8</code> 占 2 字节，取指后 <code>IP = 0200H + 2H = 0202H</code>，<code>CS = 9000H</code>。</li>
+            <li><strong>② 自动保护现场（依次压栈 3 个字 = 6 字节）</strong>：先后将 <code>FLAGS</code>、<code>CS (9000H)</code>、<code>IP (0202H)</code> 压入堆栈：
+              <br/>• <strong><code>(SP) = 0100H - 6H = 00FAH</code></strong>；
+              <br/>• <strong><code>(SS) = 3500H</code></strong>（堆栈段基址不变）；
+              <br/>• <strong><code>SP 指向的栈顶字单元内容 = 0202H</code></strong>（最后压入的断点 IP）。</li>
+            <li><strong>③ 从中断向量表取入口地址</strong>：类型号 <code>n = 8</code>，向量首址 <code>4 × 8 = 32 = 00020H</code>（小端序：低2字节为 IP，高2字节为 CS）：
+              <br/>• <strong><code>(IP) = [00021H:00020H] = 1A7FH</code></strong>；
+              <br/>• <strong><code>(CS) = [00023H:00022H] = 6C07H</code></strong>。</li>
+          </ul>`
+      },
+      {
+        id: "hw13", type: "设计题", tag: "书面作业 · 第4次",
+        title: "【第4次作业 13 · 附原图】8259A（20H/21H, IRQ7）外中断显示字符串 + 开关触发双软中断 LED 显示",
+        answer: `
+          <div class="hw-fig"><img src="assets/hw/image1.png" alt="作业13：8259A与开关/LED硬件连接图" loading="lazy" /><div class="hw-fig-cap">图：作业 13 硬件连接电路图（8259A + 74LS138 译码 + 74LS273 LED 输出 00F0H + 74LS244 开关输入 00F1H）</div></div>
+          <p><strong>设计要点：</strong>8259A 偶口 <code>20H</code> 写 <code>ICW1=13H</code>（单片、边沿触发、要 ICW4），奇口 <code>21H</code> 依次写 <code>ICW2=08H</code>（类型号 08H~0FH，故 IRQ7 为 <code>0FH</code>）、<code>ICW4=01H</code>（8086 普通 EOI）；写 <code>OCW1=7FH</code> 仅开放 IRQ7。</p>
+          <pre><code>DATA SEGMENT
+  DATA1 DB 0H
+  STR1  DB 'The string is to be printed', 0DH, 0AH, '$'
+DATA ENDS
+CODE SEGMENT
+  ASSUME CS:CODE, DS:DATA
+START:
+  MOV AX, DATA
+  MOV DS, AX
+  CALL INIT8259A
+  CALL REG_SOFT
+  STI
+FIR:
+  MOV DX, 00F1H        ; 读开关状态
+  IN  AL, DX
+  MOV DATA1, AL
+  CMP AL, 1H
+  JNZ SEC
+  INT 60H              ; 软中断 1：LED 显示类型号 60H
+  JMP FIR
+SEC:
+  CMP AL, 2H
+  JNE FIR
+  INT 61H              ; 软中断 2：LED 显示开关值
+  JMP FIR
+
+INIT8259A PROC NEAR
+  MOV AL, 13H          ; ICW1: 边沿触发、单片、需 ICW4
+  OUT 20H, AL
+  MOV AL, 08H          ; ICW2: 类型号 08H~0FH
+  OUT 21H, AL
+  MOV AL, 01H          ; ICW4: 8086 模式、普通 EOI
+  OUT 21H, AL
+  MOV AL, 7FH          ; OCW1: 开放 IR7（0111 1111B）
+  OUT 21H, AL
+  CLI                  ; 直接写中断向量表：0FH × 4 = 3CH
+  PUSH DS
+  XOR AX, AX
+  MOV DS, AX
+  MOV SI, 0FH * 4
+  MOV WORD PTR [SI], OFFSET PRINT_ISR
+  MOV WORD PTR [SI+2], SEG PRINT_ISR
+  POP DS
+  RET
+INIT8259A ENDP
+
+PRINT_ISR PROC FAR     ; IRQ7 硬件中断服务子程序
+  PUSH AX
+  PUSH DX
+  PUSH DS
+  MOV AX, DATA
+  MOV DS, AX
+  LEA DX, STR1
+  MOV AH, 09H
+  INT 21H
+  MOV AL, 20H          ; 普通结束方式必须发非特殊 EOI！
+  OUT 20H, AL
+  POP DS
+  POP DX
+  POP AX
+  IRET
+PRINT_ISR ENDP
+
+REG_SOFT PROC NEAR     ; 用 DOS 25H 功能注册 60H / 61H 软中断
+  PUSH DS
+  MOV AX, SEG MAIN1
+  MOV DS, AX
+  MOV DX, OFFSET MAIN1
+  MOV AX, 2560H
+  INT 21H
+  MOV AX, SEG MAIN2
+  MOV DS, AX
+  MOV DX, OFFSET MAIN2
+  MOV AX, 2561H
+  INT 21H
+  POP DS
+  RET
+REG_SOFT ENDP
+
+MAIN1 PROC FAR         ; ⚠️ 修正原答案 OUT DX, 60H 语法：须经 AL 输出！
+  PUSH AX
+  PUSH DX
+  MOV DX, 00F0H
+  MOV AL, 60H
+  OUT DX, AL
+  POP DX
+  POP AX
+  IRET
+MAIN1 ENDP
+
+MAIN2 PROC FAR
+  PUSH AX
+  PUSH DX
+  MOV DX, 00F0H
+  MOV AL, DATA1
+  OUT DX, AL
+  POP DX
+  POP AX
+  IRET
+MAIN2 ENDP
+CODE ENDS
+END START</code></pre>`
+      },
+      {
+        id: "hw14", type: "设计题", tag: "书面作业 · 第4次",
+        title: "【第4次作业 15 · 附原图】三片 8259A 级联（主 20H/21H + 双从 A0H/B0H 接 IR2/IR0）硬件图与初始化",
+        answer: `
+          <div class="hw-fig"><img src="assets/hw/image2.png" alt="作业15：三片8259A级联硬件连接图" loading="lazy" /><div class="hw-fig-cap">图：作业 15 三片 8259A 级联硬件连接电路图（从1接主 IR2，从2接主 IR0）</div></div>
+          <p><strong>核心控制字推导（电平触发、级联、完全嵌套、普通 EOI）：</strong></p>
+          <ul class="clean-list">
+            <li><strong>ICW1（三片相同）</strong>：<code>0001 1001B = <strong>19H</strong></code>（D4=1, LTIM=1 电平触发, SNGL=0 级联, IC4=1 需 ICW4）。</li>
+            <li><strong>ICW3（级联识别字）</strong>：
+              <br/>• 主片（IR2 与 IR0 接从片）：<code>0000 0101B = <strong>05H</strong></code>；
+              <br/>• 从片 1（接主 IR2）：标识号 2 → <strong><code>02H</code></strong>；
+              <br/>• 从片 2（接主 IR0）：标识号 0 → <strong><code>00H</code></strong>。</li>
+            <li><strong>ICW4（三片相同）</strong>：<code>0000 0001B = <strong>01H</strong></code>（8086、非自动普通 EOI、非缓冲、完全嵌套）。</li>
+            <li><strong>ICW2（高 5 位有效说明）</strong>：作业原题给出 IR3 类型号分别为 C0H/E0H/F0H（原解答按 <code>C0H-3=BDH</code> 写为 <code>BDH/DDH/EDH</code>；<strong>⚠️ 考试提醒</strong>：8259A 硬件规定 ICW2 低 3 位由 IR 序号自动填充，故实际上 8259A 的 IR3 必然是 <code>xxx011B</code> 尾数为 3 或 B，若题目要求 C0H/E0H/F0H 填向量表时仍严格按 <code>C0H*4 / E0H*4 / F0H*4</code> 写入 <code>2050H:11A0H / 22B0H / 33C0H</code>！）。</li>
+          </ul>
+          <pre><code>; === 主片 8259A 初始化（20H / 21H）===
+MOV AL, 19H         ; ICW1: 电平触发、级联、需 ICW4
+OUT 20H, AL
+MOV AL, 0BDH        ; ICW2（按原作业题口径；规范硬件高5位对应 IR0 为 B8H/C0H）
+OUT 21H, AL
+MOV AL, 05H         ; ICW3: IR2 与 IR0 接有从片
+OUT 21H, AL
+MOV AL, 01H         ; ICW4: 普通 EOI、完全嵌套
+OUT 21H, AL
+
+; === 从片 1 初始化（A0H / A1H，接主片 IR2）===
+MOV AL, 19H
+OUT 0A0H, AL
+MOV AL, 0DDH
+OUT 0A1H, AL
+MOV AL, 02H         ; ICW3: 接在主片 IR2
+OUT 0A1H, AL
+MOV AL, 01H
+OUT 0A1H, AL
+
+; === 从片 2 初始化（B0H / B1H，接主片 IR0）===
+MOV AL, 19H
+OUT 0B0H, AL
+MOV AL, 0EDH
+OUT 0B1H, AL
+MOV AL, 00H         ; ICW3: 接在主片 IR0
+OUT 0B1H, AL
+MOV AL, 01H
+OUT 0B1H, AL
+
+; === 写入三个中断向量（段址 2050H，偏移 11A0H / 22B0H / 33C0H）===
+CLI
+XOR AX, AX
+MOV DS, AX
+MOV WORD PTR DS:[0C0H*4],   11A0H
+MOV WORD PTR DS:[0C0H*4+2], 2050H
+MOV WORD PTR DS:[0E0H*4],   22B0H
+MOV WORD PTR DS:[0E0H*4+2], 2050H
+MOV WORD PTR DS:[0F0H*4],   33C0H
+MOV WORD PTR DS:[0F0H*4+2], 2050H
+STI</code></pre>`
+      },
+      {
+        id: "hw15", type: "设计题", tag: "书面作业 · 第5次",
+        title: "【第5次作业 第7章 1、2题】两片 8255A 控制字与初始化 + 方式 2 与方式 0/1 组合时 C 口各位功能",
+        answer: `
+          <p><strong>一、第 7 章第 1 题：两片 8255A 方式控制字与初始化（以 74LS138 译码选中 8255A#1 基址 PORT1、8255A#2 基址 PORT2，8086 偶地址连 A2/A1）：</strong></p>
+          <ul class="clean-list">
+            <li><strong>第 1 片 8255A</strong>（A 方式 0 输出、B 方式 0 输入、C 高输出、C 低输入）：
+              <br/>控制字 = <code>1 00 0 0 0 1 1B = <strong>83H</strong></code>。</li>
+            <li><strong>第 2 片 8255A</strong>（A 方式 0 输入、B 方式 1 输出、C 其余位输出）：
+              <br/>控制字 = <code>1 00 1 0 1 0 0B = <strong>94H</strong></code>（注：B 口方式 1 输出占用 PC2=ACKB#、PC1=OBFB#、PC0=INTRB，其余 PC7~PC3 为方式 0 输出）。</li>
+            <li><strong>初始化程序（假设译码后两片控制口为 CTRL1、CTRL2）</strong>：
+              <pre><code>MOV DX, CTRL1
+MOV AL, 83H       ; 第 1 片 8255A 方式控制字
+OUT DX, AL
+MOV DX, CTRL2
+MOV AL, 94H       ; 第 2 片 8255A 方式控制字
+OUT DX, AL</code></pre>
+            </li>
+          </ul>
+          <p style="margin-top:10px;"><strong>二、第 7 章第 2 题：A 口工作在方式 2（双向选通，固定占用 PC7~PC3）时，三种组合下 C 口各位（PC7~PC0）作用：</strong></p>
+          <table class="mini-table">
+            <tr><th>C 口位</th><th>组合(1)：A方式2 + B方式0输入</th><th>组合(2)：A方式2 + B方式1输入</th><th>组合(3)：A方式2 + B方式1输出</th></tr>
+            <tr><td><code>PC7</code></td><td colspan="3"><code>OBFA#</code>（A 口输出缓冲器满，低有效）</td></tr>
+            <tr><td><code>PC6</code></td><td colspan="3"><code>ACKA#</code>（A 口输出响应信号，低有效）</td></tr>
+            <tr><td><code>PC5</code></td><td colspan="3"><code>IBFA</code>（A 口输入缓冲器满，高有效）</td></tr>
+            <tr><td><code>PC4</code></td><td colspan="3"><code>STBA#</code>（A 口输入选通脉冲，低有效）</td></tr>
+            <tr><td><code>PC3</code></td><td colspan="3"><code>INTRA</code>（A 口中断请求输出，高有效）</td></tr>
+            <tr><td><code>PC2</code></td><td>通用方式 0 输入/输出位</td><td><code>STBB#</code>（B 口输入选通）</td><td><code>ACKB#</code>（B 口输出响应）</td></tr>
+            <tr><td><code>PC1</code></td><td>通用方式 0 输入/输出位</td><td><code>IBFB</code>（B 口输入缓冲器满）</td><td><code>OBFB#</code>（B 口输出缓冲器满）</td></tr>
+            <tr><td><code>PC0</code></td><td>通用方式 0 输入/输出位</td><td><code>INTRB</code>（B 口输入中断请求）</td><td><code>INTRB</code>（B 口输出中断请求）</td></tr>
+          </table>`
+      },
+      {
+        id: "hw16", type: "设计题", tag: "书面作业 · 第5次",
+        title: "【第5次作业 16 & 第7章6题 · 附原图】8253 级联 1 秒定时中断（方式3+方式4）& 速率波+计数 1000 中断（方式2+方式0）",
+        answer: `
+          <div class="hw-fig"><img src="assets/hw/image3.png" alt="作业16：8253与8259A定时1秒中断电路图" loading="lazy" /><div class="hw-fig-cap">图：作业 16 硬件连接电路图（8253 FFF0H~FFF3H + 8259A 20H/21H 每 1 秒定时中断）</div></div>
+          <p><strong>一、作业 16（8253 端口 FFF0H~FFF3H，CLK0=2MHz，通道0 方式3 输出 1kHz 方波 → 通道1 方式4 计数 1000 发 1s 中断）：</strong></p>
+          <ul class="clean-list">
+            <li>通道 0：<code>N0 = 2MHz / 1kHz = 2000 = 07D0H</code>，控制字 <code>0011 0110B = <strong>36H</strong></code>；</li>
+            <li>通道 1：<code>N1 = 1000 = 03E8H</code>，方式 4（软件触发选通，单次计数到 0 输出负脉冲，故每次中断须重装初值 1000！），控制字 <code>0111 1000B = <strong>78H</strong></code>。</li>
+          </ul>
+          <pre><code>; === 8253 初始化（FFF0H~FFF3H）===
+MOV DX, 0FFF3H
+MOV AL, 36H         ; 通道0、先低后高、方式3、二进制
+OUT DX, AL
+MOV DX, 0FFF0H
+MOV AL, 0D0H        ; 2000 = 07D0H 低 8 位
+OUT DX, AL
+MOV AL, 07H         ; 高 8 位
+OUT DX, AL
+
+MOV DX, 0FFF3H
+MOV AL, 78H         ; 通道1、先低后高、方式4、二进制
+OUT DX, AL
+MOV DX, 0FFF1H
+MOV AL, 0E8H        ; 1000 = 03E8H 低 8 位
+OUT DX, AL
+MOV AL, 03H         ; 高 8 位
+OUT DX, AL
+
+; === 8259A 初始化（20H/21H，IR0 类型码 E0H）===
+MOV AL, 13H
+OUT 20H, AL
+MOV AL, 0E0H
+OUT 21H, AL
+MOV AL, 01H
+OUT 21H, AL
+; 写向量 E0H*4 -> SETP（略）
+
+SETP PROC FAR       ; 1 秒中断服务程序（⚠️ 修正原答案 PUSH AL -> PUSH AX！）
+  PUSH AX
+  PUSH DX
+  MOV DX, 0FFF1H    ; 方式 4 不自动重装，须重新写入初值 1000
+  MOV AL, 0E8H
+  OUT DX, AL
+  MOV AL, 03H
+  OUT DX, AL
+  MOV AL, 20H       ; 发普通 EOI
+  OUT 20H, AL
+  POP DX
+  POP AX
+  IRET
+SETP ENDP</code></pre>
+          <p style="margin-top:10px;"><strong>二、第 7 章第 6 题对比（偶地址 0FFF0H/0FFF2H/0FFF4H/0FFF6H，通道0 方式2 1kHz 速率波，通道1 方式0 外部计数 1000 发中断）：</strong></p>
+          <pre><code>; 通道0 方式2：0011 0100B = 34H（N0=2000=07D0H）；通道1 方式0：0111 0000B = 70H（N1=1000=03E8H）
+MOV DX, 0FFF6H
+MOV AL, 34H         ; 通道0 方式2（速率发生器）
+OUT DX, AL
+MOV DX, 0FFF0H
+MOV AL, 0D0H
+OUT DX, AL
+MOV AL, 07H
+OUT DX, AL
+
+MOV DX, 0FFF6H
+MOV AL, 70H         ; 通道1 方式0（计满 1000 变高向 8259A 发上升沿中断）
+OUT DX, AL
+MOV DX, 0FFF2H
+MOV AL, 0E8H
+OUT DX, AL
+MOV AL, 03H
+OUT DX, AL</code></pre>`
+      },
+      {
+        id: "hw17", type: "设计题", tag: "书面作业 · 第5次",
+        title: "【第5次作业 17 · 附原图】8253（D0D0H~D0D3H，CLK=2MHz）三通道级联产生 10μs 方波、1ms 与 1s 负脉冲",
+        answer: `
+          <div class="hw-fig"><img src="assets/hw/image4.png" alt="作业17：8253三通道级联方波与负脉冲电路图" loading="lazy" /><div class="hw-fig-cap">图：作业 17 硬件连接电路图（OUT0→CLK1→OUT1→CLK2 三级级联）</div></div>
+          <ul class="clean-list">
+            <li><strong>通道 0（10μs 方波 = 100kHz）</strong>：方式 3，<code>N0 = 2MHz / 100kHz = 20 = 0014H</code>，控制字 <code>36H</code>；</li>
+            <li><strong>通道 1（每 1ms 负脉冲）</strong>：以 OUT0(10μs) 作 CLK1，方式 2（周期负脉冲！），<code>N1 = 1ms / 10μs = 100 = 0064H</code>，控制字 <code>74H</code>；</li>
+            <li><strong>通道 2（每 1s 负脉冲）</strong>：以 OUT1(1ms) 作 CLK2，方式 2，<code>N2 = 1s / 1ms = 1000 = 03E8H</code>，控制字 <code>B4H</code>。</li>
+          </ul>
+          <pre><code>; 通道 0：方式 3，初值 20 (0014H)
+MOV DX, 0D0D3H
+MOV AL, 36H
+OUT DX, AL
+MOV DX, 0D0D0H
+MOV AL, 14H
+OUT DX, AL
+MOV AL, 00H
+OUT DX, AL
+; 通道 1：方式 2，初值 100 (0064H)
+MOV DX, 0D0D3H
+MOV AL, 74H
+OUT DX, AL
+MOV DX, 0D0D1H
+MOV AL, 64H
+OUT DX, AL
+MOV AL, 00H
+OUT DX, AL
+; 通道 2：方式 2，初值 1000 (03E8H)
+MOV DX, 0D0D3H
+MOV AL, 0B4H
+OUT DX, AL
+MOV DX, 0D0D2H
+MOV AL, 0E8H
+OUT DX, AL
+MOV AL, 03H
+OUT DX, AL</code></pre>`
+      },
+      {
+        id: "hw18", type: "设计题", tag: "书面作业 · 第5次",
+        title: "【第5次作业 18 · 附原图】8253（C0~C3H）+ 8255A（D0~D3H）+ 8259A 控制 8 个指示灯每秒依次闪动",
+        answer: `
+          <div class="hw-fig"><img src="assets/hw/image5.png" alt="作业18：8253+8255+8259控制8个指示灯依次闪动电路图" loading="lazy" /><div class="hw-fig-cap">图：作业 18 硬件连接电路图（8253 1Hz 定时触发 8259A 中断，8255A PA 口驱动 8 盏 LED）</div></div>
+          <p><strong>设计思路：</strong>设 8253 的 <code>CLK0 = 1kHz</code>，通道 0 工作在方式 3（控制字 <code>36H</code>），计数初值 <code>N = 1000 = 03E8H</code>，每秒输出 1Hz 方波触发 8259A 的 <code>IR0</code>（类型号 E0H）；8255A 控制字 <code>80H</code>（PA 方式 0 输出）。每次中断将显示字节循环左移 1 位输出至 PA 口（<code>0D0H</code>）。</p>
+          <pre><code>DATA SEGMENT
+  LED_VAL DB 01H         ; 初始点亮第 0 号灯（若低电平亮则初值 0FEH）
+DATA ENDS
+CODE SEGMENT
+  ASSUME CS:CODE, DS:DATA
+START:
+  MOV AX, DATA
+  MOV DS, AX
+  ; 1) 8253 通道 0 初始化（C0H~C3H，1Hz）
+  MOV AL, 36H
+  OUT 0C3H, AL
+  MOV AL, 0E8H
+  OUT 0C0H, AL
+  MOV AL, 03H
+  OUT 0C0H, AL
+  ; 2) 8255A 初始化（D0H~D3H，A 口方式 0 输出）
+  MOV AL, 80H
+  OUT 0D3H, AL
+  ; 3) 8259A 初始化（20H/21H，边沿触发，类型号 E0H）
+  MOV AL, 13H
+  OUT 20H, AL
+  MOV AL, 0E0H
+  OUT 21H, AL
+  MOV AL, 01H
+  OUT 21H, AL
+  MOV AL, 0FEH           ; 仅开放 IR0
+  OUT 21H, AL
+  ; 注册向量 E0H*4 -> LIGHT 后开中断
+  CLI
+  PUSH DS
+  XOR AX, AX
+  MOV DS, AX
+  MOV WORD PTR DS:[0E0H*4],   OFFSET LIGHT
+  MOV WORD PTR DS:[0E0H*4+2], SEG LIGHT
+  POP DS
+  STI
+WAIT_LP:
+  JMP WAIT_LP
+
+LIGHT PROC FAR           ; ⚠️ 已修正原答案 PUSH AL -> PUSH AX 并用 ROL 精简！
+  PUSH AX
+  PUSH DS
+  MOV AX, DATA
+  MOV DS, AX
+  MOV AL, LED_VAL
+  OUT 0D0H, AL           ; 送 8255A 的 PA 口点亮当前灯
+  ROL AL, 1              ; 循环左移，为下一秒做准备
+  MOV LED_VAL, AL
+  MOV AL, 20H            ; 发普通 EOI
+  OUT 20H, AL
+  POP DS
+  POP AX
+  IRET
+LIGHT ENDP
+CODE ENDS
+END START</code></pre>`
+      },
+      {
+        id: "hw19", type: "设计题", tag: "书面作业 · 第5次",
+        title: "【第5次作业 19 / 教材 7.12 · 附原图7-47】8088 + 8253（100Hz 方波）+ 8255A 波段开关控制 LED 显示",
+        answer: `
+          <div class="hw-fig"><img src="assets/hw/image6.png" alt="教材7.12题目说明" loading="lazy" /><img src="assets/hw/image7.png" alt="图7-47 I/O接口电路框图" loading="lazy" style="margin-top:8px;" /><div class="hw-fig-cap">图：教材 7.12 原题与图 7-47 I/O 接口电路框图</div></div>
+          <p><strong>（1）8253 与 8255A 端口地址分析：</strong></p>
+          <ul class="clean-list">
+            <li>译码信号仅由 <code>IO/M#=1</code> 与 <code>A15</code> 经与门决定：
+              <br/>• <strong>8253</strong>：<code>A15=0</code> 时 <code>CS#=0</code> 选中，地址范围 <strong>0000H ～ 7FFFH</strong>（常取 <code>0000H~0003H</code>）；
+              <br/>• <strong>8255A</strong>：<code>A15=1</code> 时 <code>CS#=0</code> 选中，地址范围 <strong>8000H ～ FFFFH</strong>（常取 <code>8000H~8003H</code>）。</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>（2）8253 与 8255A 初始化程序：</strong></p>
+          <ul class="clean-list">
+            <li>8253 通道 1：<code>CLK1 = 1MHz</code>，输出 <code>100Hz</code> 方波（方式 3），<code>N1 = 1M / 100 = 10000 = 2710H</code>，控制字 <code>0111 0110B = <strong>76H</strong></code>。</li>
+            <li>8255A：A 口方式 0 输出、B 口方式 0 输入、C 口方式 0 输入，控制字 <code>1000 1011B = <strong>8BH</strong></code>。</li>
+          </ul>
+          <pre><code>; 8253 通道 1 初始化（0000H~0003H）
+MOV DX, 0003H
+MOV AL, 76H
+OUT DX, AL
+MOV DX, 0001H
+MOV AL, 10H          ; 2710H 低 8 位
+OUT DX, AL
+MOV AL, 27H          ; 2710H 高 8 位
+OUT DX, AL
+; 8255A 初始化（8000H~8003H）
+MOV DX, 8003H
+MOV AL, 8BH
+OUT DX, AL</code></pre>
+          <p style="margin-top:8px;"><strong>（3）I/O 控制子程序（检 PC0=1 后读 PB 波段开关位置 0~7，查表转码送 PA 显示）：</strong></p>
+          <pre><code>DATA SEGMENT
+  BUF DB 00H, 01H, 02H, 03H, 04H, 05H, 06H, 07H ; 0~7 对应送字形译码器的二进制编码
+DATA ENDS
+DISP PROC NEAR
+  PUSH CX
+  PUSH SI
+  MOV DX, 8002H        ; 8255A PC 口地址
+WAIT_PC0:
+  IN  AL, DX
+  TEST AL, 01H         ; 检测 PC0（OUT1 方波）是否为 1
+  JZ  WAIT_PC0
+  MOV DX, 8001H        ; 读 PB 口波段开关（闭合位置接地为 0，其余为 1）
+  IN  AL, DX
+  XOR CX, CX
+FIND_0:
+  SHR AL, 1            ; 逐位右移找值为 0 的开关位（CF=0 时跳出！）
+  JNC FOUND
+  INC CX
+  CMP CX, 7
+  JB  FIND_0
+FOUND:
+  LEA SI, BUF
+  ADD SI, CX
+  MOV AL, [SI]         ; 取出对应 0~7 编码
+  MOV DX, 8000H        ; 送 PA 口经字形译码驱动 LED
+  OUT DX, AL
+  POP SI
+  POP CX
+  RET
+DISP ENDP</code></pre>`
+      },
+      {
+        id: "hw20", type: "设计题", tag: "书面作业 · 第6次",
+        title: "【第6次作业 20、21 · 附原图】8250 串行接口（83A0H~83A7H）硬件连接、查询发送 100B 与中断接收子程序",
+        answer: `
+          <div class="hw-fig"><img src="assets/hw/image8.png" alt="8250内部寄存器寻址表" loading="lazy" /><img src="assets/hw/image9.png" alt="8250片选逻辑式" loading="lazy" style="margin-top:8px;max-height:140px;" /><img src="assets/hw/image10.png" alt="8250与8088系统总线连接图" loading="lazy" style="margin-top:8px;" /><div class="hw-fig-cap">图：作业 20 8250 内部寄存器寻址表、片选逻辑式及与 8088 总线硬件连接图（端口 83A0H～83A7H）</div></div>
+          <p><strong>1）端口分配（83A0H ～ 83A7H，二进制 1000 0011 1010 0xxxB）：</strong></p>
+          <ul class="clean-list">
+            <li><code>83A0H</code>（DLAB=0 读 RBR 接收缓冲 / 写 THR 发送保持；DLAB=1 除数低 8 位 DLL）；</li>
+            <li><code>83A1H</code>（DLAB=0 IER 中断允许；DLAB=1 除数高 8 位 DLM）；<code>83A2H</code>（IIR 中断标识）；</li>
+            <li><code>83A3H</code>（LCR 线路控制，D7=DLAB）；<code>83A5H</code>（LSR 线路状态：<strong>D5=THRE 发送保持空</strong>，<strong>D0=DR 接收数据就绪</strong>）。</li>
+          </ul>
+          <p style="margin-top:8px;"><strong>2）作业 20：查询方式发送数据段 BUFFER 起 100 字节数据：</strong></p>
+          <pre><code>; 初始化 8250（例：1.8432MHz 时钟，1200bps -> 除数 96 = 0060H；8位数据、1停止、无校验）
+MOV DX, 83A3H
+MOV AL, 80H          ; DLAB=1，允许写波特率除数锁存器
+OUT DX, AL
+MOV DX, 83A0H
+MOV AL, 60H          ; 除数低 8 位
+OUT DX, AL
+MOV DX, 83A1H
+MOV AL, 00H          ; 除数高 8 位
+OUT DX, AL
+MOV DX, 83A3H
+MOV AL, 03H          ; DLAB=0，8 位数据、1 停止位、无校验
+OUT DX, AL
+MOV DX, 83A1H
+MOV AL, 00H          ; 查询方式：禁止所有 8250 中断
+OUT DX, AL
+
+; 查询 LSR(83A5H) 的 D5 位逐字节发送 100B
+LEA SI, BUFFER
+MOV CX, 100
+SEND_LP:
+  MOV DX, 83A5H      ; 读线路状态寄存器 LSR
+WAIT_TX:
+  IN  AL, DX
+  TEST AL, 20H       ; 检测 D5 (THRE=1 表示发送保持寄存器空)
+  JZ  WAIT_TX
+  MOV DX, 83A0H      ; 写发送保持寄存器 THR
+  MOV AL, [SI]
+  OUT DX, AL
+  INC SI
+  LOOP SEND_LP</code></pre>
+          <p style="margin-top:8px;"><strong>3）作业 21：中断方式接收数据存入 DATA 单元的中断服务子程序（初始化需向 IER 83A1H 写 01H 允许接收中断）：</strong></p>
+          <pre><code>RECV_ISR PROC FAR
+  PUSH AX
+  PUSH DX
+  PUSH DS
+  MOV AX, SEG DATA
+  MOV DS, AX
+  MOV DX, 83A0H      ; 从接收缓冲寄存器 RBR 读入 1 字节
+  IN  AL, DX
+  MOV DATA, AL       ; 存入数据段 DATA 单元（若连续接收多字节则用指针 [DI] 递增）
+  MOV AL, 20H        ; 向 8259A 发送普通 EOI 结束中断
+  OUT 20H, AL
+  POP DS
+  POP DX
+  POP AX
+  IRET
+RECV_ISR ENDP</code></pre>`
       }
     ];
 
@@ -1888,6 +2805,36 @@ STI               ; 开中断！</code></pre>`
         q: "28. 用 8086 扩展 16 位 RAM 时，某条指令仅向奇地址单元写入 1 个字节（高 8 位数据总线 D15~D8），此时总线信号 (BHE#, A0) 应为？",
         opts: ["A. (0, 0)", "B. (0, 1)", "C. (1, 0)", "D. (1, 1)"],
         ans: 1, exp: "BHE#=0 选通高 8 位奇地址体，A0=1 屏蔽低 8 位偶地址体，故 (BHE#, A0) = (0, 1) 专用于访问高 8 位奇地址字节！"
+      },
+      {
+        q: "29. 【书面作业】带符号数 -86 在微机中所表示的 8 位二进制补码数值是？",
+        opts: ["A. 10101010B", "B. 01100101B", "C. 10011101B", "D. 11001011B"],
+        ans: 0, exp: "86 = 64+16+4+2 = 01010110B；[-86]原 = 11010110B → 反码 10101001B → 补码 10101010B（AAH）。"
+      },
+      {
+        q: "30. 【书面作业】执行 “MOV DL, 2AH” 和 “SHR DL, 1” 两条指令后，DL 寄存器与 CF 标志分别为？",
+        opts: ["A. DL=10110110B, CF=1", "B. DL=00110101B, CF=0", "C. DL=00110100B, CF=1", "D. DL=00010101B, CF=0"],
+        ans: 3, exp: "2AH = 00101010B，逻辑右移 1 位高位补 0 得 DL = 00010101B（15H），最低位 0 移入 CF 得 CF = 0。"
+      },
+      {
+        q: "31. 【书面作业】可将 AX 寄存器中 D0、D5、D8 和 D11 位求反，其余位不变的指令是？",
+        opts: ["A. AND AX, 921H", "B. OR AX, 910H", "C. XOR AX, 0921H", "D. XOR AX, 0110H"],
+        ans: 2, exp: "按位求反用 XOR（对应位置 1，其余置 0）：D11+D8+D5+D0 = 0000 1001 0010 0001B = 0921H，故为 XOR AX, 0921H。"
+      },
+      {
+        q: "32. 【书面作业】某存储单元的物理地址为 3B4FEH，其段地址和偏移地址可分别选为？",
+        opts: ["A. 3B4FH 和 104EH", "B. 3B40H 和 00FEH", "C. 2A00H 和 114FEH", "D. 3B4FEH 和 0"],
+        ans: 1, exp: "3B40H×16 + 00FEH = 3B4FEH；A 得 3C53EH，C 偏移超 16 位，D 段地址超 16 位。"
+      },
+      {
+        q: "33. 【书面作业】两个 8 位二进制数 00110101B 及 10110110B 做“异或”操作后，寄存器 FR 的 PF、SF、ZF 分别为？",
+        opts: ["A. PF=1, SF=0, ZF=0", "B. PF=0, SF=1, ZF=1", "C. PF=0, SF=1, ZF=0", "D. PF=1, SF=1, ZF=1"],
+        ans: 2, exp: "00110101B XOR 10110110B = 10000011B：共 3 个 1（奇数）→ PF=0；最高位为 1 → SF=1；非零 → ZF=0。"
+      },
+      {
+        q: "34. 【书面作业】当执行存储器写指令 “MOV [SI], AX” 时，8086 CPU 的外部管脚状态是？",
+        opts: ["A. WR#=1, RD#=1, M/IO#=0", "B. WR#=0, RD#=1, M/IO#=0", "C. WR#=1, RD#=0, M/IO#=1", "D. WR#=0, RD#=1, M/IO#=1"],
+        ans: 3, exp: "访问存储器则 M/IO#=1，写操作有效则 WR#=0，读无效则 RD#=1。"
       }
     ];
 
@@ -1916,7 +2863,8 @@ STI               ; 开中断！</code></pre>`
       const list = QUESTIONS.filter(q => {
         if (currentFilter === "unmastered" && state.mastered.includes(q.id)) return false;
         if (currentFilter === "starred" && !state.starred.includes(q.id)) return false;
-        if (!["all", "unmastered", "starred"].includes(currentFilter) && q.type !== currentFilter) return false;
+        if (currentFilter === "homework" && !(q.tag || "").includes("书面作业")) return false;
+        if (!["all", "unmastered", "starred", "homework"].includes(currentFilter) && q.type !== currentFilter) return false;
         if (kw) {
           return (q.title + " " + q.type + " " + q.tag + " " + (q.prompt || "") + " " + q.answer).toLowerCase().includes(kw);
         }
