@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 标准代码库：状态机与消抖（2 套）
 
-> 原站代码库：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站代码库：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 每套含模块说明、标准 Verilog-2001 代码（可含 Testbench、真值表/补充说明、考场避坑提示）。
 

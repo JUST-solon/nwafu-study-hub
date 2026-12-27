@@ -1,6 +1,6 @@
 # 微机原理与接口技术 · 分析题（11 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/jiekou/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/jiekou/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/jiekou/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/jiekou/index.md
 
 ## 第 1 题：74LS138 地址译码分析 ①：8 位 I/O 地址求 8253 与 8251A 端口地址
 

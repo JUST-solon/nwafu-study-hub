@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 分析题（6 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 ## 第 1 题：分析下列双 always 块代码能否进行综合，说明原因及改法
 

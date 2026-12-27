@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 论述题（6 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 ## 第 1 题：Moore 型状态机的框架以及各部分的功能（对比 Mealy 型）
 

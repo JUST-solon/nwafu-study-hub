@@ -1,6 +1,6 @@
 # 微机原理与接口技术 · 汇编题（6 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/jiekou/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/jiekou/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/jiekou/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/jiekou/index.md
 
 ## 第 1 题：汇编程序设计 ①：数据分组移位、奇偶分离、正负数分离、小写转大写
 

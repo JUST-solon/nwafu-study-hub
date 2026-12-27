@@ -1,6 +1,6 @@
 # 微机原理与接口技术 · 互动填空参考答案
 
-> 原站互动填空题在网页中作答与批改；这里只保存标准答案，方便自查或让模型核对你的填法。原站：https://nwafu-study-hub.netlify.app/jiekou/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/jiekou/index.md
+> 原站互动填空题在网页中作答与批改；这里只保存标准答案，方便自查或让模型核对你的填法。原站：https://just-solon.github.io/nwafu-study-hub/jiekou/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/jiekou/index.md
 
 ## 1. 8253 / 8255A / 8259A 核心控制字速算填空（8 空）
 

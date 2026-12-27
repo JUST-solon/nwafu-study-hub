@@ -1,6 +1,6 @@
 # 微机原理与接口技术 · 易错速测（34 题，含答案与解析）
 
-> 原站：https://nwafu-study-hub.netlify.app/jiekou/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/jiekou/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/jiekou/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/jiekou/index.md
 
 原站为单选题交互作答，这里保存题目、选项、正确答案与解析。
 

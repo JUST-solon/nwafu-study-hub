@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 易错速测（25 题，含答案与解析）
 
-> 原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 原站为单选题交互作答，这里保存题目、选项、正确答案与解析。
 

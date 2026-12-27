@@ -12,16 +12,16 @@
 
 ## 一、四站点速览与在线访问
 
-- **四合一统一导航门户（Netlify 线上直达）**：https://nwafu-study-hub.netlify.app
+- **四合一统一导航门户（GitHub Pages 线上主站）**：https://just-solon.github.io/nwafu-study-hub/
 - **GitHub 统一仓库**：https://github.com/JUST-solon/nwafu-study-hub
 - **本地离线入口**：打开根目录 [`index.html`](./index.html) 即可进入四合一统一导航门户，或通过下方链接直接进入单科站点：
 
-| 课程网站 | 目录路径 | 线上地址（Netlify） | 核心内容规模 | 特色交互工具 |
+| 课程网站 | 目录路径 | 线上地址（GitHub Pages） | 核心内容规模 | 特色交互工具 |
 | :--- | :--- | :--- | :--- | :--- |
-| **1. 数值分析学习站** | [`./numerical/`](./numerical/) | https://nwafu-numerical-ak.netlify.app | **8 章 · 68 条深度考点 · 194 道高频考题** | KaTeX 数学公式渲染、实习作业全收录、错题本/收藏/随机测验 |
-| **2. OOAD 面向对象分析与设计** | [`./ooad/`](./ooad/) | https://nwafu-ooad-ak.netlify.app | **18 章 · 116 条图文考点 · 101 张课件原图 · 160 道真题** | 图文嵌入式精讲（每图配「结合图解」拆解）、灯箱幻灯片、18 份原版 PDF |
-| **3. 计算机硬件编程 / FPGA 与 Verilog** | [`./fpga/`](./fpga/) | https://nwafu-fpga-ak.netlify.app | **16 大深度考点 · 16 套 Verilog 代码库 · 28 大题 + 25 速测** | 一键复制 Verilog-2001 标准代码与 Testbench、SVG 框图/波形、FSM 12 空填空、名词翻卡 |
-| **4. 微机原理与接口技术** | [`./jiekou/`](./jiekou/) | https://nwafu-jiekou-ak.netlify.app | **16 大深度考点 · 44 道大题与书面作业 + 34 道速测** | 8253 / 8255A / 8251A 实时控制字计算器、控制字互动填空、芯片初始化模板 |
+| **1. 数值分析学习站** | [`./numerical/`](./numerical/) | https://just-solon.github.io/nwafu-study-hub/numerical/ | **8 章 · 68 条深度考点 · 194 道高频考题** | KaTeX 数学公式渲染、实习作业全收录、错题本/收藏/随机测验 |
+| **2. OOAD 面向对象分析与设计** | [`./ooad/`](./ooad/) | https://just-solon.github.io/nwafu-study-hub/ooad/ | **18 章 · 116 条图文考点 · 101 张课件原图 · 160 道真题** | 图文嵌入式精讲（每图配「结合图解」拆解）、灯箱幻灯片、18 份原版 PDF |
+| **3. 计算机硬件编程 / FPGA 与 Verilog** | [`./fpga/`](./fpga/) | https://just-solon.github.io/nwafu-study-hub/fpga/ | **16 大深度考点 · 16 套 Verilog 代码库 · 28 大题 + 25 速测** | 一键复制 Verilog-2001 标准代码与 Testbench、SVG 框图/波形、FSM 12 空填空、名词翻卡 |
+| **4. 微机原理与接口技术** | [`./jiekou/`](./jiekou/) | https://just-solon.github.io/nwafu-study-hub/jiekou/ | **16 大深度考点 · 44 道大题与书面作业 + 34 道速测** | 8253 / 8255A / 8251A 实时控制字计算器、控制字互动填空、芯片初始化模板 |
 
 > **总计**：4 门核心课程 · **58 个知识模块** · **485 道精选考题** · **101 张高清课件原图** · **16 套标准 Verilog 模块**。
 
@@ -143,7 +143,7 @@ nwafu-study-hub/
 
 刷题、看 UML 图、切壁纸仍然用上面的网页；如果想把复习站直接交给大模型当资料，用纯文本版——贴一个链接就能让它读原文，不用上传一堆资料：
 
-- **总索引（推荐先给模型）**：<https://nwafu-study-hub.netlify.app/llms.txt>
+- **总索引（推荐先给模型）**：<https://just-solon.github.io/nwafu-study-hub/llms.txt>
 - **按需贴章节 URL**：`llms.txt` 列出全部 49 个 Markdown 文件。数值分析、OOAD 每章一个文件（同时包含本章考点和本章题目）；FPGA、微机原理按考点精讲 / 分题型题库 / 易错速测 / Verilog 代码库 / 互动填空答案拆分，单文件最大约 35 KB。
 - **同一份内容**：由 `scripts/export-llm.mjs` 直接从各课程现有数据导出（`numerical/data.js`、`ooad/data.js`、`fpga/index.html` + `fpga/verilog-codelib.js`、`jiekou/index.html`），不另维护一套资料。
 - **去噪**：不收录壁纸、Q 版角色、动画、脚本与内嵌 SVG 示意图；保留全部正文、表格、公式（LaTeX 源文）、代码、图注与配文。OOAD 的 101 张 UML 图与看图题以图片绝对地址 + 原站「看图要点 / 图解」呈现：纯文本模型读配文，视觉模型可按地址取图。
@@ -157,4 +157,4 @@ nwafu-study-hub/
 node scripts/export-llm.mjs
 ```
 
-脚本会重写根目录 `llms.txt` 与整个 `llm/` 目录，请将生成结果与数据改动一起提交。`netlify.toml` 已发布仓库根目录，新增文件无需改部署配置。
+脚本会重写根目录 `llms.txt` 与整个 `llm/` 目录，请将生成结果与数据改动一起提交。仓库根目录已包含 `.nojekyll` 并开启 GitHub Pages，推送到 `main` 后会自动发布更新。

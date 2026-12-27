@@ -1,6 +1,6 @@
 # 微机原理与接口技术 · 简答题（9 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/jiekou/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/jiekou/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/jiekou/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/jiekou/index.md
 
 ## 第 1 题：8086 标志寄存器 FR（PSW）的 9 个标志位及运算出错时的标志位变化
 

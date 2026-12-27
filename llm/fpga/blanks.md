@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 互动填空参考答案
 
-> 原站互动填空题在网页中作答与批改；这里只保存标准答案，方便自查或让模型核对你的填法。原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站互动填空题在网页中作答与批改；这里只保存标准答案，方便自查或让模型核对你的填法。原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 ## 1. 按键消抖状态转移图（12 空）
 

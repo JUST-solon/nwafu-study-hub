@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 编程设计题（8 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 ## 第 1 题：8-3 优先编码器（Prio_Encoder）与 4-1 优先编码器代码编写
 

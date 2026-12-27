@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 简答题（8 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 ## 第 1 题：FPGA 可以实现各种功能的原理（含 CLB / LUT / SRAM 工作原理）
 

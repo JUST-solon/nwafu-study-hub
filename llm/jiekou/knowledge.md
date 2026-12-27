@@ -1,6 +1,6 @@
 # 微机原理与接口技术 · 考点精讲
 
-> 期末复习 ｜ 16 个专题 ｜ 原站：https://nwafu-study-hub.netlify.app/jiekou/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/jiekou/index.md
+> 期末复习 ｜ 16 个专题 ｜ 原站：https://just-solon.github.io/nwafu-study-hub/jiekou/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/jiekou/index.md
 
 以下内容由原站 HTML 转为 Markdown，保留全部正文、表格、代码、图注与提示文字；原站内嵌的 SVG 示意图不导出，需要看图请回原站。原站另有 8253 / 8255A / 8251A 控制字与波特率实时计算器，属于交互工具，请回原站使用。
 

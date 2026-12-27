@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 高频名词解释（19 个）
 
-> 原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 - **EDA**：电子设计自动化（Electronic Design Automation）技术
 - **PLD**：可编程逻辑器件（Programmable Logic Device）

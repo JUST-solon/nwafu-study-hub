@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT_DIR = path.join(ROOT, 'llm');
-const SITE_URL = 'https://nwafu-study-hub.netlify.app';
+const SITE_URL = (process.env.SITE_URL || 'https://just-solon.github.io/nwafu-study-hub').replace(/\/+$/, '');
 
 const url = (rel) => `${SITE_URL}/${rel.replace(/^\/+/, '')}`;
 const docUrl = (rel) => url(`llm/${rel}`);

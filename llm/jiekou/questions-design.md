@@ -1,6 +1,6 @@
 # 微机原理与接口技术 · 设计题（18 题，含参考答案）
 
-> 原站：https://nwafu-study-hub.netlify.app/jiekou/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/jiekou/index.md
+> 原站：https://just-solon.github.io/nwafu-study-hub/jiekou/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/jiekou/index.md
 
 ## 第 1 题：综合设计 ①：8253（DDF0H~DDF3H）+ 8259A 级联产生定时中断（画图 + 初始化 + ISR）
 
@@ -452,7 +452,7 @@ RUN_LP:
 
 **参考答案：**
 
-![作业13：8259A与开关/LED硬件连接图](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image1.png)
+![作业13：8259A与开关/LED硬件连接图](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image1.png)
 
 图：作业 13 硬件连接电路图（8259A + 74LS138 译码 + 74LS273 LED 输出 00F0H + 74LS244 开关输入 00F1H）
 
@@ -569,7 +569,7 @@ END START
 
 **参考答案：**
 
-![作业15：三片8259A级联硬件连接图](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image2.png)
+![作业15：三片8259A级联硬件连接图](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image2.png)
 
 图：作业 15 三片 8259A 级联硬件连接电路图（从1接主 IR2，从2接主 IR0）
 
@@ -668,7 +668,7 @@ STI
 
 **参考答案：**
 
-![作业16：8253与8259A定时1秒中断电路图](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image3.png)
+![作业16：8253与8259A定时1秒中断电路图](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image3.png)
 
 图：作业 16 硬件连接电路图（8253 FFF0H~FFF3H + 8259A 20H/21H 每 1 秒定时中断）
 
@@ -751,7 +751,7 @@ OUT DX, AL
 
 **参考答案：**
 
-![作业17：8253三通道级联方波与负脉冲电路图](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image4.png)
+![作业17：8253三通道级联方波与负脉冲电路图](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image4.png)
 
 图：作业 17 硬件连接电路图（OUT0→CLK1→OUT1→CLK2 三级级联）
 
@@ -795,7 +795,7 @@ OUT DX, AL
 
 **参考答案：**
 
-![作业18：8253+8255+8259控制8个指示灯依次闪动电路图](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image5.png)
+![作业18：8253+8255+8259控制8个指示灯依次闪动电路图](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image5.png)
 
 图：作业 18 硬件连接电路图（8253 1Hz 定时触发 8259A 中断，8255A PA 口驱动 8 盏 LED）
 
@@ -866,9 +866,9 @@ END START
 
 **参考答案：**
 
-![教材7.12题目说明](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image6.png)
+![教材7.12题目说明](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image6.png)
 
-![图7-47 I/O接口电路框图](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image7.png)
+![图7-47 I/O接口电路框图](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image7.png)
 
 图：教材 7.12 原题与图 7-47 I/O 接口电路框图
 
@@ -940,11 +940,11 @@ DISP ENDP
 
 **参考答案：**
 
-![8250内部寄存器寻址表](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image8.png)
+![8250内部寄存器寻址表](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image8.png)
 
-![8250片选逻辑式](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image9.png)
+![8250片选逻辑式](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image9.png)
 
-![8250与8088系统总线连接图](https://nwafu-study-hub.netlify.app/jiekou/assets/hw/image10.png)
+![8250与8088系统总线连接图](https://just-solon.github.io/nwafu-study-hub/jiekou/assets/hw/image10.png)
 
 图：作业 20 8250 内部寄存器寻址表、片选逻辑式及与 8088 总线硬件连接图（端口 83A0H～83A7H）
 

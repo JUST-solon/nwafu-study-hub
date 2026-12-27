@@ -1,6 +1,6 @@
 # FPGA 与 Verilog · 考点精讲
 
-> 计算机硬件编程 / FPGA 与 Verilog 期末复习 ｜ 16 个专题 ｜ 原站：https://nwafu-study-hub.netlify.app/fpga/ ｜ 总目录：https://nwafu-study-hub.netlify.app/llm/fpga/index.md
+> 计算机硬件编程 / FPGA 与 Verilog 期末复习 ｜ 16 个专题 ｜ 原站：https://just-solon.github.io/nwafu-study-hub/fpga/ ｜ 总目录：https://just-solon.github.io/nwafu-study-hub/llm/fpga/index.md
 
 以下内容由原站 HTML 转为 Markdown，保留全部正文、表格、代码、图注与提示文字；原站内嵌的 SVG 示意图不导出，需要看图请回原站。
 
