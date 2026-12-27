@@ -1,0 +1,78 @@
+# NWAFU CS Study Hub · 复习站纯文本版
+
+> 西北农林科技大学计算机专业核心课程期末复习资料：数值分析、OOAD（面向对象分析与设计）、FPGA 与 Verilog、微机原理与接口技术。这里是交互式复习站的机器可读纯文本镜像：保留知识点、题目、答案、解析与公式（LaTeX 源文），去掉了壁纸、Q 版角色、动画、脚本与内嵌 SVG 示意图，不直接收录任何图片文件。
+
+给大模型 / AI 助手的读取说明：
+
+- 用户可能直接给你某一个 Markdown 文件的 URL，请以该文件内容为复习依据；若只给了本索引，按问题主题选择对应文件继续读取。
+- 数值分析、OOAD 按章拆分：一个章节文件同时包含本章知识点与本章题目（含答案与解析）。
+- FPGA、微机原理按内容类型拆分：`knowledge.md` 是考点精讲，`questions-*.md` 是分题型题库，`quiz.md` 是易错速测，`verilog-*.md` 是 Verilog 代码库，`blanks.md` 是互动填空答案，`glossary.md` 是名词解释。
+- 所有题目均附原站参考答案；部分为站长整理或改编的拓展题，并非学校官方标准答案。讲解时可以补充推导，但请说明哪些内容超出原站依据。
+- 全部链接为绝对地址，站点根：https://nwafu-study-hub.netlify.app/ 。
+
+## 数值分析（8 章 · 68 条考点 · 194 道题）
+
+- [数值分析 · 总目录](https://nwafu-study-hub.netlify.app/llm/numerical/index.md): 课程说明与全部章节链接
+- [第1章 误差分析、有效数字与数值稳定性（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch01.md): 10 条考点 · 31 道题（含答案与解析）
+- [第2章 插值方法、差分表、埃尔米特与三次样条（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch02.md): 9 条考点 · 37 道题（含答案与解析）
+- [第3章 范数、正交多项式、最佳逼近与最小二乘（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch03.md): 9 条考点 · 25 道题（含答案与解析）
+- [第4章 机械求积、牛顿-柯特斯、复合/龙贝格与高斯求积（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch04.md): 9 条考点 · 25 道题（含答案与解析）
+- [第5章 线性方程组直接法、三角分解与病态条件数（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch05.md): 8 条考点 · 25 道题（含答案与解析）
+- [第6章 雅可比、高斯-塞德尔、SOR 迭代与收敛性定理（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch06.md): 8 条考点 · 23 道题（含答案与解析）
+- [第7章 非线性方程求根、不动点、牛顿族与收敛阶（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch07.md): 8 条考点 · 15 道题（含答案与解析）
+- [第8章 格什戈林圆盘、幂法、反幂法与特征值拓展（全面拓展）](https://nwafu-study-hub.netlify.app/llm/numerical/ch08.md): 7 条考点 · 13 道题（含答案与解析）
+
+## OOAD 面向对象分析与设计（18 章 · 116 条考点 · 101 张图解 · 160 道题）
+
+- [OOAD · 总目录](https://nwafu-study-hub.netlify.app/llm/ooad/index.md): 课程说明与全部章节链接
+- [第1章 概述（OO基础与UML概览）](https://nwafu-study-hub.netlify.app/llm/ooad/ch01.md): 9 条考点 · 5 张图解 · 14 道题
+- [第2章 什么是面向对象分析（OOA）](https://nwafu-study-hub.netlify.app/llm/ooad/ch02.md): 8 条考点 · 4 张图解 · 13 道题
+- [第3章 建立需求模型（用例图）](https://nwafu-study-hub.netlify.app/llm/ooad/ch03.md): 7 条考点 · 7 张图解 · 7 道题
+- [第4章 建立基本模型（类图与对象图）](https://nwafu-study-hub.netlify.app/llm/ooad/ch04.md): 8 条考点 · 8 张图解 · 12 道题
+- [第5章-1 辅助模型：顺序图（序列图）](https://nwafu-study-hub.netlify.app/llm/ooad/ch05_1.md): 7 条考点 · 6 张图解 · 7 道题
+- [第5章-2 辅助模型：通信图（协作图）](https://nwafu-study-hub.netlify.app/llm/ooad/ch05_2.md): 5 条考点 · 4 张图解 · 5 道题
+- [第5章-3 辅助模型：活动图](https://nwafu-study-hub.netlify.app/llm/ooad/ch05_3.md): 7 条考点 · 6 张图解 · 10 道题
+- [第5章-4 辅助模型：状态图（状态机图）](https://nwafu-study-hub.netlify.app/llm/ooad/ch05_4.md): 6 条考点 · 4 张图解 · 7 道题
+- [第5章-5 辅助模型：包图](https://nwafu-study-hub.netlify.app/llm/ooad/ch05_5.md): 5 条考点 · 5 张图解 · 4 道题
+- [第6章 什么是面向对象设计（OOD）](https://nwafu-study-hub.netlify.app/llm/ooad/ch06.md): 5 条考点 · 7 张图解 · 5 道题
+- [第7章 问题域部分的设计](https://nwafu-study-hub.netlify.app/llm/ooad/ch07.md): 4 条考点 · 5 张图解 · 22 道题
+- [第8章 人机交互部分的设计](https://nwafu-study-hub.netlify.app/llm/ooad/ch08.md): 8 条考点 · 6 张图解 · 4 道题
+- [第9章 控制驱动部分的设计](https://nwafu-study-hub.netlify.app/llm/ooad/ch09.md): 6 条考点 · 4 张图解 · 4 道题
+- [第10章 数据管理部分的设计](https://nwafu-study-hub.netlify.app/llm/ooad/ch10.md): 6 条考点 · 5 张图解 · 8 道题
+- [第11章 构件及部署部分的设计](https://nwafu-study-hub.netlify.app/llm/ooad/ch11.md): 6 条考点 · 6 张图解 · 14 道题
+- [第12章 设计模式（GoF）](https://nwafu-study-hub.netlify.app/llm/ooad/ch12.md): 9 条考点 · 10 张图解 · 12 道题
+- [第13章 OOD 的评价准则](https://nwafu-study-hub.netlify.app/llm/ooad/ch13.md): 6 条考点 · 4 张图解 · 6 道题
+- [第14章 系统与模型（综合建模实战）](https://nwafu-study-hub.netlify.app/llm/ooad/ch14.md): 4 条考点 · 5 张图解 · 6 道题
+
+## FPGA 与 Verilog（计算机硬件编程 · 16 个专题 · 28 道大题）
+
+- [FPGA 与 Verilog · 总目录](https://nwafu-study-hub.netlify.app/llm/fpga/index.md): 课程说明与全部文件链接
+- [考点精讲](https://nwafu-study-hub.netlify.app/llm/fpga/knowledge.md): 16 个专题的深度知识点
+- [题库 · 简答题](https://nwafu-study-hub.netlify.app/llm/fpga/questions-short-answer.md): 简答题共 8 题，附参考答案
+- [题库 · 论述题](https://nwafu-study-hub.netlify.app/llm/fpga/questions-essay.md): 论述题共 6 题，附参考答案
+- [题库 · 分析题](https://nwafu-study-hub.netlify.app/llm/fpga/questions-analysis.md): 分析题共 6 题，附参考答案
+- [题库 · 编程设计题](https://nwafu-study-hub.netlify.app/llm/fpga/questions-design.md): 编程设计题共 8 题，附参考答案
+- [易错速测](https://nwafu-study-hub.netlify.app/llm/fpga/quiz.md): 25 道高频易错单选题，含答案与解析
+- [名词解释](https://nwafu-study-hub.netlify.app/llm/fpga/glossary.md): 19 个高频名词的中文释义
+- [Verilog 代码库 · 组合逻辑](https://nwafu-study-hub.netlify.app/llm/fpga/verilog-comb.md): 组合逻辑方向 6 套标准模块（含 Testbench 与避坑提示）
+- [Verilog 代码库 · 时序逻辑](https://nwafu-study-hub.netlify.app/llm/fpga/verilog-seq.md): 时序逻辑方向 5 套标准模块（含 Testbench 与避坑提示）
+- [Verilog 代码库 · 综合外设](https://nwafu-study-hub.netlify.app/llm/fpga/verilog-periph.md): 综合外设方向 3 套标准模块（含 Testbench 与避坑提示）
+- [Verilog 代码库 · 状态机与消抖](https://nwafu-study-hub.netlify.app/llm/fpga/verilog-fsm.md): 状态机与消抖方向 2 套标准模块（含 Testbench 与避坑提示）
+- [互动填空参考答案](https://nwafu-study-hub.netlify.app/llm/fpga/blanks.md): 按键消抖状态图 12 空、代码填空 10 空的标准答案与可接受写法
+
+## 微机原理与接口技术（16 个专题 · 44 道重点题）
+
+- [微机原理与接口技术 · 总目录](https://nwafu-study-hub.netlify.app/llm/jiekou/index.md): 课程说明与全部文件链接
+- [考点精讲](https://nwafu-study-hub.netlify.app/llm/jiekou/knowledge.md): 16 个专题的深度知识点
+- [题库 · 简答题](https://nwafu-study-hub.netlify.app/llm/jiekou/questions-short-answer.md): 简答题共 9 题，附参考答案
+- [题库 · 分析题](https://nwafu-study-hub.netlify.app/llm/jiekou/questions-analysis.md): 分析题共 11 题，附参考答案
+- [题库 · 设计题](https://nwafu-study-hub.netlify.app/llm/jiekou/questions-design.md): 设计题共 18 题，附参考答案
+- [题库 · 汇编题](https://nwafu-study-hub.netlify.app/llm/jiekou/questions-assembly.md): 汇编题共 6 题，附参考答案
+- [易错速测](https://nwafu-study-hub.netlify.app/llm/jiekou/quiz.md): 34 道高频易错单选题，含答案与解析
+- [互动填空参考答案](https://nwafu-study-hub.netlify.app/llm/jiekou/blanks.md): 8 个控制字填空 + 7 个中断程序填空的答案
+
+## 说明
+
+- 本索引与 `llm/` 目录由 `scripts/export-llm.mjs` 从各课程现有数据自动生成，请勿手工编辑生成文件；内容更新后重新运行脚本即可。
+- OOAD 的 UML 图、原卷扫描图与接口课的电路图不内嵌图片文件：文档只保留图注、原站配文与图片绝对地址。纯文本模型直接读配文即可；看图作答题请结合原站图像或使用具备视觉能力的模型。
+- 交互式网页版（含刷题、错题本、计算器、壁纸切换等）入口：https://nwafu-study-hub.netlify.app/
