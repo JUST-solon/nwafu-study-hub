@@ -161,9 +161,16 @@ function renderHtml(html, options = {}) {
     const rows = [];
     collectRows(node, rows);
     if (!rows.length) return '';
-    const matrix = rows.map((row) => row.children
-      .filter((cell) => cell.tag === 'td' || cell.tag === 'th')
-      .map((cell) => renderChildren(cell).replace(/\s*\n+\s*/g, '<br>').trim().replace(/\|/g, '\\|')));
+    const matrix = rows.map((row) => {
+      const cells = [];
+      for (const cell of row.children) {
+        if (cell.tag !== 'td' && cell.tag !== 'th') continue;
+        const text = renderChildren(cell).replace(/\s*\n+\s*/g, '<br>').trim().replace(/\|/g, '\\|');
+        const span = Math.max(1, parseInt(cell.attrs.colspan, 10) || 1);
+        for (let i = 0; i < span; i++) cells.push(text);
+      }
+      return cells;
+    });
     const cols = Math.max(...matrix.map((row) => row.length));
     if (!cols) return '';
     const padded = matrix.map((row) => [...row, ...Array(cols - row.length).fill('')]);
@@ -445,7 +452,7 @@ function buildOoad() {
         const src = url(`ooad/${String(figure.src).replace(/^\.?\//, '')}`);
         lines.push(`**图解：${clean(figure.label)}**`, '', `![${altText(figure.label)}](${src})`, '');
         if (figure.source) lines.push(`*出处：${clean(figure.source)}*`, '');
-        if (figure.walkthrough) lines.push(`**看图要点（原站配文）：** ${tidySource(figure.walkthrough)}`, '');
+        if (figure.walkthrough) lines.push(`**看图要点（原站配文）：** ${tidySource(figure.walkthrough).replace(/^看图要点[：:]\s*/, '')}`, '');
       }
     });
     lines.push('---', '', `## 二、本章题目（${qs.length} 题，含答案与解析）`, '');
